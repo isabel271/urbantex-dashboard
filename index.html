@@ -15,7 +15,9 @@ body{padding:16px}
 <script src="d3.min.js"></script>
 <script>
 window.dash = (function(){
-  const IDS = ["inventario","aprobaciones","resumen","campanas","ads_diario","ads_semanal","ads_anuncios","reels","ranking","comentarios","competidores","competencia_temas","competencia_anuncios","competencia_organico","competencia_preguntas","competencia_huecos","mensaje_semanal","propuestas","proxima_campana","compromisos","piezas","radar_voces","radar_negocios","embudo","alertas"];
+  const EQUIPO = !/github\.io$/.test(location.hostname);
+  const BASE = window.URBANTEX_DATA_BASE || (EQUIPO ? "https://raw.githubusercontent.com/isabel271/urbantex-dashboard/main/data/" : "data/");
+  const IDS = ["equipo_comentarios","equipo_historial","inventario","aprobaciones","resumen","campanas","ads_diario","ads_semanal","ads_anuncios","reels","ranking","comentarios","competidores","competencia_temas","competencia_anuncios","competencia_organico","competencia_preguntas","competencia_huecos","mensaje_semanal","propuestas","proxima_campana","compromisos","piezas","radar_voces","radar_negocios","embudo","alertas"];
   const raw = {}, failed = {}, calcs = {}, draws = {}, hooks = [];
   function data(id){
     if (calcs[id]) {
@@ -33,8 +35,13 @@ window.dash = (function(){
   }
   function load(){
     const v = Date.now();
-    return Promise.all(IDS.map(id => fetch("data/" + id + ".json?v=" + v).then(r => { if (!r.ok) throw 0; return r.json(); })
-      .then(j => { raw[id] = Array.isArray(j) ? j : (j.rows || []); }).catch(() => { failed[id] = 1; }))).then(render);
+    return Promise.all(IDS.map(id => fetch(BASE + id + ".json?v=" + v, {cache: "no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); })
+      .then(j => { raw[id] = Array.isArray(j) ? j : (j.rows || []); }).catch(() => { if (!raw[id]) failed[id] = 1; })))
+      .then(() => EQUIPO && window.EQ ? EQ.refrescar(false) : null).then(render);
+  }
+  function fresh(obj){
+    Object.keys(obj || {}).forEach(id => { if (Array.isArray(obj[id])) { raw[id] = obj[id]; delete failed[id]; } });
+    render();
   }
   document.addEventListener("DOMContentLoaded", () => {
     load();
@@ -43,6 +50,7 @@ window.dash = (function(){
   });
   return {
     data, draw:(n, fn) => { if (typeof fn === "function") { draws[n] = fn; return; } if (draws[n]) document.querySelectorAll('[data-draw="' + n + '"]').forEach(el => { try { draws[n](el); } catch(e) { console.error(n, e); } }); }, calc:(id, d) => { calcs[id] = d; }, onData:fn => hooks.push(fn),
+    fresh, equipo: EQUIPO,
     setLink:id => { try { history.replaceState(null, "", "#" + id); } catch(e) {} }
   };
 })();
@@ -251,6 +259,32 @@ window.dash = (function(){
 .ux-ap-b[disabled]{background:#E9E3DA;border-color:#DDD5C9;color:#9A948B;cursor:not-allowed}
 .ux-ap-b.ghost{background:transparent;color:var(--stone);border-color:var(--sand);font-weight:500}
 .ux-ap-ok{font-size:13px;font-weight:600;color:var(--ok)}
+.eq-bar{margin:0 28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1px solid var(--sand);border-radius:12px;padding:10px 14px;font-size:14px}
+.eq-bar b{font-weight:600}.eq-bar .sp{flex:1}
+.eq-bar select,.eq-bar input,.eq-in,.eq-ta{font:inherit;font-size:14px;border:1px solid var(--sand);border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink);min-width:0}
+.eq-ta{width:100%;box-sizing:border-box;min-height:90px;resize:vertical;line-height:1.45}
+.eq-in{width:100%;box-sizing:border-box}
+.eq-btn{font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:8px 12px;border:1px solid var(--or);background:var(--or);color:#fff;cursor:pointer}
+.eq-btn.ghost{background:transparent;color:var(--txt2);border-color:var(--sand);font-weight:500}
+.eq-btn.dark{background:var(--ink);border-color:var(--ink)}
+.eq-btn[disabled]{opacity:.55;cursor:wait}
+.eq-msg{font-size:13px;margin:0;padding:8px 10px;border-radius:8px;background:#E5F2EA;color:#1F6B43}
+.eq-msg.err{background:#FBE3DF;color:#9A2E20}
+.eq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.eq-who{display:flex;flex-wrap:wrap;gap:6px}
+.eq-tag{font-size:12px;border-radius:999px;padding:3px 9px;background:#EFE9E0;color:var(--txt2)}
+.eq-tag.ok{background:#DDF0E4;color:#1F6B43;font-weight:600}
+.eq-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.eq-list li{font-size:13px;line-height:1.4;color:var(--txt2);display:flex;gap:8px}
+.eq-list li time{color:var(--stone);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq-com{border-left:3px solid var(--sand);padding:4px 0 4px 10px;font-size:13px;line-height:1.45;color:var(--txt2);white-space:pre-line}
+.eq-com b{color:var(--ink)}
+.eq-todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.eq-todo .ux-card h3{margin:0;font-size:15px}
+.eq-todo button.eq-item{all:unset;cursor:pointer;display:block;font-size:13px;line-height:1.4;padding:6px 0;border-top:1px solid var(--sand);color:var(--txt2)}
+.eq-todo button.eq-item b{color:var(--ink);font-weight:600}
+.ux-check .ux-box.eq-click{cursor:pointer;border-radius:6px;outline:1px dashed var(--or2)}
+
 @media (max-width:640px){.ux-week{grid-template-columns:1fr;gap:6px}.ux-week-l{padding-top:0}}
 </style>
 
@@ -270,6 +304,7 @@ window.dash = (function(){
   <button class="ux-tab" role="tab" aria-selected="false" data-tab="comunidad">Comunidad</button>
   <button class="ux-tab" role="tab" aria-selected="false" data-tab="embudo">Embudo</button>
 </nav>
+<div class="eq-bar" id="eq-bar" hidden></div>
 
 <section class="ux-page" id="resumen" data-page="resumen">
   <div class="ux-block" id="esta-semana">
@@ -319,6 +354,15 @@ window.dash = (function(){
 </section>
 
 <section class="ux-page" id="calendario" data-page="calendario" hidden>
+  <div class="ux-block" id="para-ti" data-eq hidden>
+    <h2 class="ux-h">Lo que te toca</h2>
+    <p class="ux-sub">Tus pendientes, en orden de fecha. Toca una pieza para abrir su ficha y usar los botones.</p>
+    <div class="eq-todo" data-draw="eq-parati" data-source="inventario_estado aprobaciones"></div>
+  </div>
+  <div class="ux-block" id="cambios" data-eq hidden>
+    <h2 class="ux-h">Cambios recientes</h2>
+    <div data-draw="eq-historial" data-source="equipo_historial"></div>
+  </div>
   <div class="ux-block" id="cal-mes">
     <h2 class="ux-h">Calendario de contenido</h2>
     <p class="ux-sub">Todo lo que se publica, en un solo lugar: piezas del plan de ferias, lo ya publicado y los espacios reservados para contenido que ya existe. Al tocar una pieza se abre su ficha.</p>
@@ -337,7 +381,7 @@ window.dash = (function(){
 
   <div class="ux-block" id="pieza-ficha">
     <h2 class="ux-h">Ficha de la pieza</h2>
-    <p class="ux-sub">Guion, textos para cada red y aprobaciones. Todos pueden verla; solo aprueba quien tiene acceso de edición en Claude.</p>
+    <p class="ux-sub">Guion, textos para cada red, aprobaciones, producción y comentarios. Cada persona ve los botones de lo que le toca.</p>
     <div data-draw="inv-ficha" data-source="inventario_estado aprobaciones reels"></div>
   </div>
 
@@ -970,7 +1014,13 @@ dash.draw("compromisos", el => {
     g.append(U.el("h3", null, p + " · " + done + " de " + rs.length + " completadas"));
     rs.forEach(r => {
       const i = w.s.data.indexOf(r), st = String(r.estado || "Pendiente"), row = U.el("div", "ux-check " + (EST[st] || "warn"));
-      row.append(U.el("span", "ux-box", ICON[st] || "☐"));
+      const bx = U.el("span", "ux-box", ICON[st] || "☐");
+      if (dash.equipo && window.EQ && EQ.misTareas(r.persona) && (st === "Pendiente" || st === "Hecho")) {
+        bx.classList.add("eq-click"); bx.setAttribute("role", "button"); bx.tabIndex = 0; bx.title = st === "Hecho" ? "Volver a pendiente" : "Marcar como hecha";
+        const go = () => EQ.accion({accion: "tarea", semana: String(r.semana), persona: r.persona, orden: r.orden, hecho: st !== "Hecho"}, st === "Hecho" ? "Tarea vuelta a pendiente." : "¡Tarea hecha!");
+        bx.addEventListener("click", go); bx.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      }
+      row.append(bx);
       const mid = U.el("div", "mid");
       mid.append(U.el("p", "ux-t", r.tarea, ["compromisos", "tarea", i]));
       if (r.listo_cuando) mid.append(U.el("p", "ux-small", "Entrega: " + r.listo_cuando, ["compromisos", "listo_cuando", i]));
@@ -1180,6 +1230,66 @@ dash.draw("embudo", tb => {
     {key:["clave"], sort:(a,b)=>String(b.semana_inicio).localeCompare(String(a.semana_inicio))});
 });
 </script>
+
+<script>
+window.EQ = (function(){
+  const NOMBRES = {coordinacion:"Coordinación (PM)", yeni:"Yeni", domingo:"Domingo", gaby:"Gaby"};
+  let token = null, persona = null, msg = null;
+  try { token = localStorage.getItem("eq_token"); persona = localStorage.getItem("eq_persona"); } catch (e) {}
+  if (!dash.equipo) { token = null; persona = null; }
+  async function api(ruta, body){
+    const r = await fetch("/api/" + ruta, {method: body ? "POST" : "GET", headers: Object.assign({"content-type":"application/json"}, token ? {authorization: "Bearer " + token} : {}), body: body ? JSON.stringify(body) : undefined});
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (r.status === 401 && ruta !== "entrar") { salir(true); }
+    if (!r.ok) throw new Error(j.error || "No se pudo completar.");
+    return j;
+  }
+  function guardar(){ try { if (token) { localStorage.setItem("eq_token", token); localStorage.setItem("eq_persona", persona); } else { localStorage.removeItem("eq_token"); localStorage.removeItem("eq_persona"); } } catch (e) {} }
+  function salir(vencida){ token = null; persona = null; guardar(); msg = vencida ? {t:"Tu sesión venció. Vuelve a entrar con tu clave.", err:true} : null; barra(); dash.fresh({}); }
+  async function refrescar(redibujar){
+    if (!token) return;
+    try { const d = await api("datos"); dash.fresh(d); } catch (e) {}
+  }
+  async function accion(body, ok){
+    try { await api("accion", body); msg = {t: ok || "Guardado."}; await refrescar(); }
+    catch (e) { msg = {t: e.message, err: true}; }
+    barra(); return !msg.err;
+  }
+  function barra(){
+    const b = document.getElementById("eq-bar"); if (!b || !dash.equipo) return;
+    b.hidden = false; b.replaceChildren();
+    const E = U.el;
+    if (persona) {
+      b.append(document.createTextNode("Entraste como "), E("b", null, NOMBRES[persona]), E("span", "sp"));
+      const r = E("button", "eq-btn ghost", "Actualizar"); r.type = "button"; r.onclick = () => refrescar().then(() => { msg = {t:"Datos al día."}; barra(); });
+      const s = E("button", "eq-btn ghost", "Salir"); s.type = "button"; s.onclick = () => salir(false);
+      b.append(r, s);
+    } else {
+      b.append(E("b", null, "Entrar para aprobar, editar y marcar tareas:"));
+      const sel = document.createElement("select"); sel.setAttribute("aria-label", "Quién eres");
+      Object.keys(NOMBRES).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = NOMBRES[k]; sel.appendChild(o); });
+      const inp = document.createElement("input"); inp.type = "password"; inp.placeholder = "Clave"; inp.setAttribute("aria-label", "Clave"); inp.autocomplete = "current-password";
+      const go = E("button", "eq-btn", "Entrar"); go.type = "button";
+      const entrar = async () => {
+        go.disabled = true;
+        try { const j = await api("entrar", {persona: sel.value, clave: inp.value}); token = j.token; persona = j.persona; guardar(); msg = {t: "Hola, " + j.nombre + ". Ya puedes usar los botones."}; await refrescar(); }
+        catch (e) { msg = {t: e.message, err: true}; }
+        go.disabled = false; barra(); dash.fresh({});
+      };
+      go.onclick = entrar; inp.onkeydown = (e) => { if (e.key === "Enter") entrar(); };
+      b.append(sel, inp, go);
+    }
+    if (msg) { const m = E("p", "eq-msg" + (msg.err ? " err" : ""), msg.t); m.style.flexBasis = "100%"; b.append(m); }
+  }
+  document.addEventListener("DOMContentLoaded", barra);
+  return {
+    get persona(){ return persona; }, get nombre(){ return persona ? NOMBRES[persona] : null; }, NOMBRES,
+    puede(a){ const P = {aprobar:["coordinacion","yeni","domingo"], editar:["coordinacion","yeni","domingo"], grabado:["coordinacion","domingo"], entregado:["coordinacion","gaby"], publicar:["coordinacion"], comentar:["coordinacion","yeni","domingo","gaby"]}; return !!persona && (P[a] || []).includes(persona); },
+    accion, refrescar,
+    misTareas(nombre){ const M = {coordinacion:["Coordinación (PM)"], yeni:["Yeni","Yeni y Domingo"], domingo:["Domingo","Yeni y Domingo"], gaby:["Gaby"]}; return !!persona && (persona === "coordinacion" || (M[persona] || []).includes(nombre)); }
+  };
+})();
+</script>
 <script>
 (function(){
   const E = U.el;
@@ -1204,7 +1314,8 @@ dash.draw("embudo", tb => {
   const DAY = 86400000;
   const safeDrive = (u) => typeof u === "string" && /^https:\/\/(drive|docs)\.google\.com\//.test(u) ? u : null;
 
-  let SEL = null, CAN = false, DB = null, UID = null, MSG = null;
+  let SEL = null, CAN = false, DB = null, UID = null, MSG = null, EDIT = null;
+  const EQP = () => dash.equipo && window.EQ && EQ.persona;
 
   (async () => {
     try {
@@ -1221,13 +1332,23 @@ dash.draw("embudo", tb => {
     description: "Estado de cada pieza: el del inventario, ajustado con las aprobaciones guardadas en el dashboard.",
     inputs: ["inventario", "aprobaciones"],
     fn: (inventario, aprobaciones) => {
-      const ok = new Set((aprobaciones || []).map(a => a.codigo + "__" + a.tipo));
+      const aps = aprobaciones || [];
+      const de = (c, t) => aps.filter(a => a.codigo === c && a.tipo === t);
+      const listo = (c, t) => {
+        const l = de(c, t); if (!l.length) return false;
+        if (l.some(a => !a.persona || a.persona === "coordinacion")) return true;
+        if (t === "video") return l.some(a => a.persona === "domingo");
+        return l.some(a => a.persona === "yeni") && l.some(a => a.persona === "domingo");
+      };
       return (inventario || []).map(r => {
         let e = r.estado;
         if (e === "Grabado" || e === "En edición") e = "En producción";
         if (e === "Listo" || e === "Programado") e = "Video listo";
-        if (e === "Guion en revisión" && ok.has(r.codigo + "__guion") && ok.has(r.codigo + "__caption")) e = "Aprobado para grabar";
-        return Object.assign({}, r, {estado_actual: e});
+        const g = listo(r.codigo, "guion"), c = listo(r.codigo, "caption");
+        if ((e === "Guion en revisión" || e === "Idea") && g && c) e = "Aprobado para grabar";
+        if (e !== "Publicado" && e !== "Video listo" && r.grabado && ["Aprobado para grabar", "Guion en revisión", "Idea"].includes(e)) e = "En producción";
+        if (e !== "Publicado" && r.video_final && r.video_final.link) e = "Video listo";
+        return Object.assign({}, r, {estado_actual: e, ok_guion: g, ok_caption: c, ok_video: listo(r.codigo, "video")});
       });
     }
   });
@@ -1319,6 +1440,7 @@ dash.draw("embudo", tb => {
   });
 
   async function approve(code, tipo, undo){
+    if (EQP()) { await EQ.accion({accion: undo ? "deshacer" : "aprobar", codigo: code, tipo}, undo ? "Aprobación quitada." : "Aprobado."); return; }
     if (!CAN || !DB) return;
     const id = code + "__" + tipo;
     try {
@@ -1328,6 +1450,161 @@ dash.draw("embudo", tb => {
     } catch (e) { MSG = "No se guardó la aprobación. Se necesita acceso de edición al dashboard."; }
     dash.draw("inv-ficha");
   }
+
+
+  // ---------- sitio del equipo ----------
+  const CAMPOS = [["titulo","Título",1],["gancho","Gancho",2],["texto_pantalla","Texto en pantalla",1],["desarrollo","Desarrollo",8],["idea","Idea",2],["cierre","Cierre y CTA",2],["material","Material e indicaciones para Gaby",4],
+    ["caption_instagram","Instagram",6],["caption_tiktok","TikTok",2],["titulo_youtube","YouTube · título",1],["texto_linkedin","LinkedIn",4],["estado_whatsapp","Estado de WhatsApp",1]];
+  function editor(r){
+    const box = E("div", "ux-fi-sec");
+    box.appendChild(E("h4", null, "Editando guion y textos"));
+    box.appendChild(E("p", "ux-small", "Al guardar se avisa en «Cambios recientes». Si cambias el guion o los textos, las aprobaciones de los demás se reinician para que lo vuelvan a ver."));
+    const inputs = {};
+    CAMPOS.forEach(([k, label, rows]) => {
+      const lab = E("label", "ux-fi-sec"); lab.appendChild(E("b", "ux-small", label));
+      const t = rows > 1 ? document.createElement("textarea") : document.createElement("input");
+      t.className = rows > 1 ? "eq-ta" : "eq-in"; if (rows > 1) t.rows = rows; t.value = r[k] || "";
+      lab.appendChild(t); box.appendChild(lab); inputs[k] = t;
+    });
+    const row = E("div", "eq-row");
+    const ok = E("button", "eq-btn", "Guardar cambios"); ok.type = "button";
+    const no = E("button", "eq-btn ghost", "Cancelar"); no.type = "button";
+    ok.addEventListener("click", async () => {
+      const campos = {}; CAMPOS.forEach(([k]) => { if ((r[k] || "") !== inputs[k].value) campos[k] = inputs[k].value; });
+      if (!Object.keys(campos).length) { EDIT = null; dash.draw("inv-ficha"); return; }
+      ok.disabled = true;
+      const bien = await EQ.accion({accion: "editar", codigo: r.codigo, campos}, "Cambios guardados en " + r.codigo + ".");
+      ok.disabled = false; if (bien) { EDIT = null; dash.draw("inv-ficha"); }
+    });
+    no.addEventListener("click", () => { EDIT = null; dash.draw("inv-ficha"); });
+    row.append(ok, no); box.appendChild(row);
+    return box;
+  }
+  const QUIEN = {coordinacion: "Coordinación (PM)", yeni: "Yeni", domingo: "Domingo"};
+  function aprobacionesEquipo(r){
+    const ap = dash.data("aprobaciones"); const aps = ap.status === "ok" ? ap.data : [];
+    const w = E("div", "ux-fi-sec"); w.appendChild(E("h4", null, "Aprobaciones"));
+    const grid = E("div", "ux-ap");
+    [{t:"guion", label:"Guion", quienes:["yeni","domingo"], ok:r.ok_guion}, {t:"caption", label:"Textos por red", quienes:["yeni","domingo"], ok:r.ok_caption}, {t:"video", label:"Video final", quienes:["domingo"], ok:r.ok_video}].forEach(tp => {
+      const box = E("div", "ux-ap-i"); box.appendChild(E("b", null, tp.label + (tp.ok ? " ✅" : "")));
+      const who = E("div", "eq-who");
+      tp.quienes.forEach(q => { const a = aps.find(x => x.codigo === r.codigo && x.tipo === tp.t && x.persona === q); who.appendChild(E("span", "eq-tag" + (a ? " ok" : ""), QUIEN[q] + (a ? " ✓ " + U.fecha(String(a.at).slice(0, 10)) : " · pendiente"))); });
+      const pm = aps.find(x => x.codigo === r.codigo && x.tipo === tp.t && x.persona === "coordinacion");
+      if (pm) who.appendChild(E("span", "eq-tag ok", "Coordinación ✓"));
+      box.appendChild(who);
+      const p = EQP() ? EQ.persona : null;
+      if (p && (tp.quienes.includes(p) || p === "coordinacion") && r.estado_actual !== "Publicado") {
+        const mine = aps.find(x => x.codigo === r.codigo && x.tipo === tp.t && x.persona === p);
+        const needsVideo = tp.t === "video" && !(r.video_final && r.video_final.link) && !safeDrive(r.link_drive);
+        const b = E("button", mine ? "ux-ap-b ghost" : "ux-ap-b", mine ? "Quitar mi aprobación" : "Aprobar " + tp.label.toLowerCase()); b.type = "button";
+        b.disabled = !mine && needsVideo;
+        b.addEventListener("click", () => approve(r.codigo, tp.t, !!mine));
+        box.appendChild(b);
+        if (!mine && needsVideo) box.appendChild(E("span", "who", "Se habilita cuando Gaby entregue el video."));
+      } else if (!p) box.appendChild(E("span", "who", "Entra con tu clave para aprobar."));
+      grid.appendChild(box);
+    });
+    w.appendChild(grid);
+    return w;
+  }
+  function campoLink(ph){ const i = document.createElement("input"); i.className = "eq-in"; i.placeholder = ph; i.inputMode = "url"; return i; }
+  function produccion(r){
+    const w = E("div", "ux-fi-sec"); w.appendChild(E("h4", null, "Producción y publicación"));
+    const grid = E("div", "ux-ap"); const p = EQP() ? EQ.persona : null;
+    // Grabación
+    const g = E("div", "ux-ap-i"); g.appendChild(E("b", null, "Grabación (Domingo)"));
+    if (r.grabado) { g.appendChild(E("span", "ux-ap-ok", "Grabado · " + U.fecha(String(r.grabado.at).slice(0, 10)))); const a = safeDrive(r.grabado.link); if (a) { const l = E("a", "ux-link", "Ver lo grabado"); l.href = a; l.target = "_blank"; l.rel = "noopener noreferrer"; g.appendChild(l); } }
+    else if (p && EQ.puede("grabado") && r.estado_actual !== "Publicado") {
+      const i = campoLink("Link del audio o video en el Drive (opcional)"); const b = E("button", "ux-ap-b", "Ya lo grabé"); b.type = "button";
+      b.addEventListener("click", async () => { b.disabled = true; await EQ.accion({accion: "grabado", codigo: r.codigo, link: i.value.trim()}, "Marcado como grabado."); b.disabled = false; });
+      g.append(i, b);
+    } else g.appendChild(E("span", "who", r.graba ? "Graba: " + r.graba : "Sin grabación pendiente."));
+    grid.appendChild(g);
+    // Entrega de Gaby
+    const v = E("div", "ux-ap-i"); v.appendChild(E("b", null, "Video final (Gaby)"));
+    const vf = r.video_final && safeDrive(r.video_final.link);
+    if (vf) { v.appendChild(E("span", "ux-ap-ok", "Entregado · " + U.fecha(String(r.video_final.at).slice(0, 10)))); const l = E("a", "ux-link", "Ver el video final"); l.href = vf; l.target = "_blank"; l.rel = "noopener noreferrer"; v.appendChild(l); }
+    if (p && EQ.puede("entregado") && r.estado_actual !== "Publicado") {
+      const i = campoLink("Pega el link del video final en el Drive"); const b = E("button", "ux-ap-b", vf ? "Cambiar el video" : "Entregar video"); b.type = "button";
+      b.addEventListener("click", async () => { b.disabled = true; await EQ.accion({accion: "entregado", codigo: r.codigo, link: i.value.trim()}, "Video entregado. Domingo ya lo puede aprobar."); b.disabled = false; });
+      v.append(i, b);
+    } else if (!vf) v.appendChild(E("span", "who", r.edita ? "Edita: " + r.edita : "—"));
+    grid.appendChild(v);
+    // Publicar
+    const pu = E("div", "ux-ap-i"); pu.appendChild(E("b", null, "Publicar (Coordinación)"));
+    if (r.estado_actual === "Publicado") pu.appendChild(E("span", "ux-ap-ok", "Publicado"));
+    else if (r.publicar) {
+      pu.appendChild(E("span", "ux-ap-ok", "Aprobado para publicar · " + U.fecha(String(r.publicar.at).slice(0, 10))));
+      pu.appendChild(E("span", "who", "Se programa en Instagram, Facebook, TikTok y YouTube en la siguiente revisión automática."));
+      if (p === "coordinacion") { const b = E("button", "ux-ap-b ghost", "Cancelar publicación"); b.type = "button"; b.addEventListener("click", () => EQ.accion({accion: "publicar", codigo: r.codigo, deshacer: true}, "Publicación cancelada.")); pu.appendChild(b); }
+    } else if (p === "coordinacion") {
+      const hay = vf || safeDrive(r.link_drive);
+      const b = E("button", "ux-ap-b", "Publicar " + fechaCorta(r.fecha)); b.type = "button"; b.disabled = !hay;
+      b.addEventListener("click", () => EQ.accion({accion: "publicar", codigo: r.codigo}, "Listo: se programa para el " + fechaCorta(r.fecha) + "."));
+      pu.appendChild(b);
+      if (!hay) pu.appendChild(E("span", "who", "Se habilita cuando haya video final."));
+      else if (!r.ok_video) pu.appendChild(E("span", "who", "Ojo: Domingo todavía no aprueba el video."));
+    } else pu.appendChild(E("span", "who", "Lo aprueba Coordinación."));
+    grid.appendChild(pu);
+    w.appendChild(grid);
+    return w;
+  }
+  function comentarios(r){
+    const w = E("div", "ux-fi-sec"); w.appendChild(E("h4", null, "Comentarios del equipo"));
+    const s = dash.data("equipo_comentarios"); const cs = (s.status === "ok" ? s.data : []).filter(c => c.codigo === r.codigo);
+    if (!cs.length) w.appendChild(E("p", "ux-small", "Todavía no hay comentarios en esta pieza."));
+    cs.slice(-20).forEach(c => { const d = E("div", "eq-com"); d.append(E("b", null, c.quien), document.createTextNode(" · " + U.fecha(String(c.at).slice(0, 10)) + "\n" + c.texto)); w.appendChild(d); });
+    if (EQP()) {
+      const t = document.createElement("textarea"); t.className = "eq-ta"; t.rows = 2; t.placeholder = "Escribe un comentario o un cambio que pides…";
+      const b = E("button", "eq-btn ghost", "Comentar"); b.type = "button"; b.style.alignSelf = "flex-start";
+      b.addEventListener("click", async () => { if (!t.value.trim()) return; b.disabled = true; await EQ.accion({accion: "comentar", codigo: r.codigo, texto: t.value}, "Comentario guardado."); b.disabled = false; });
+      w.append(t, b);
+    }
+    return w;
+  }
+  window.EQ_SELECT = (code) => select(code);
+
+  dash.draw("eq-parati", (el) => {
+    el.replaceChildren();
+    const box = el.closest("[data-eq]"); if (box) box.hidden = !EQP();
+    if (!EQP()) return;
+    const s = dash.data("inventario_estado"); if (s.status !== "ok") return;
+    const ap = dash.data("aprobaciones"); const aps = ap.status === "ok" ? ap.data : [];
+    const p = EQ.persona;
+    const vivas = s.data.filter(r => r.estado_actual !== "Publicado" && r.estado_actual !== "Por llenar").sort((a, b) => (a.fecha ? toT(a.fecha) : 9e15) - (b.fecha ? toT(b.fecha) : 9e15));
+    const mia = (r, t) => aps.some(a => a.codigo === r.codigo && a.tipo === t && a.persona === p);
+    const grupos = [];
+    if (p === "yeni" || p === "domingo") {
+      grupos.push(["Guiones por aprobar", vivas.filter(r => r.estado_actual === "Guion en revisión" && (!mia(r, "guion") || !mia(r, "caption")))]);
+    }
+    if (p === "domingo") {
+      grupos.push(["Por grabar", vivas.filter(r => r.estado_actual === "Aprobado para grabar" && /domingo/i.test(r.graba || "") && !r.grabado)]);
+      grupos.push(["Videos por aprobar", vivas.filter(r => r.video_final && !mia(r, "video"))]);
+    }
+    if (p === "gaby") {
+      grupos.push(["Por editar y entregar", vivas.filter(r => /gaby/i.test(r.edita || "") && !/ya editado/i.test(r.edita || "") && !(r.video_final && r.video_final.link) && ["Aprobado para grabar", "En producción", "Guion en revisión"].includes(r.estado_actual))]);
+    }
+    if (p === "coordinacion") {
+      grupos.push(["Listo para publicar", vivas.filter(r => !r.publicar && ((r.video_final && r.video_final.link) || (r.estado_actual === "Video listo" && safeDrive(r.link_drive))))]);
+      grupos.push(["Esperando aprobación de guion", vivas.filter(r => r.estado_actual === "Guion en revisión")]);
+    }
+    grupos.forEach(([titulo, items]) => {
+      const c = E("div", "ux-card"); c.appendChild(E("h3", null, titulo + " · " + items.length));
+      if (!items.length) c.appendChild(E("p", "ux-small", "Nada pendiente. 🎉"));
+      items.slice(0, 8).forEach(r => { const b = E("button", "eq-item"); b.type = "button"; b.append(E("b", null, r.titulo || r.codigo), document.createTextNode(" · " + fechaCorta(r.fecha))); b.addEventListener("click", () => select(r.codigo)); c.appendChild(b); });
+      el.appendChild(c);
+    });
+  });
+  dash.draw("eq-historial", (el) => {
+    el.replaceChildren();
+    const box = el.closest("[data-eq]"); if (box) box.hidden = !dash.equipo;
+    const s = dash.data("equipo_historial"); const hs = s.status === "ok" ? s.data.slice(-12).reverse() : [];
+    if (!hs.length) { el.appendChild(E("p", "ux-small", "Aquí aparece cada cambio que hace el equipo: quién, qué y cuándo.")); return; }
+    const ul = E("ul", "eq-list");
+    hs.forEach(h => { const li = E("li"); const t = E("time", null, U.fecha(String(h.at).slice(0, 10)) + " " + String(h.at).slice(11, 16));
+      li.append(t, document.createTextNode((h.quien || "") + " · " + (h.accion || "") + (h.codigo ? " · " + h.codigo : "") + (h.detalle && !/^https?:/.test(h.detalle) ? " — " + h.detalle : ""))); ul.appendChild(li); });
+    el.appendChild(ul);
+  });
 
   function sec(parent, title, text, cl){
     if (!text) return;
@@ -1375,6 +1652,12 @@ dash.draw("embudo", tb => {
     }
     if (r.estado_actual === "Por llenar") { el.appendChild(fi); return; }
 
+    if (EQP() && EDIT === r.codigo) { fi.appendChild(editor(r)); el.appendChild(fi); return; }
+    if (EQP() && EQ.puede("editar")) {
+      const eb = E("button", "eq-btn ghost", "✏️ Editar guion y textos"); eb.type = "button"; eb.style.alignSelf = "flex-start";
+      eb.addEventListener("click", () => { EDIT = r.codigo; dash.draw("inv-ficha"); });
+      fi.appendChild(eb);
+    }
     const g = E("div", "ux-fi-g");
     const left = E("div", "ux-fi-sec");
     sec(left, "Gancho", r.gancho, "ux-fi-q");
@@ -1399,6 +1682,7 @@ dash.draw("embudo", tb => {
     g.appendChild(right);
     fi.appendChild(g);
 
+    if (EQP() || dash.equipo) { fi.appendChild(aprobacionesEquipo(r)); fi.appendChild(produccion(r)); fi.appendChild(comentarios(r)); el.appendChild(fi); return; }
     const apw = E("div", "ux-fi-sec");
     apw.appendChild(E("h4", null, "Aprobaciones"));
     const grid = E("div", "ux-ap");
@@ -1429,6 +1713,6 @@ dash.draw("embudo", tb => {
 })();
 </script>
 
-<p class="ux-copy">Copia del dashboard de Urbantex para el equipo · Se actualiza cada mañana y los lunes · Confidencial: no compartir fuera del equipo</p>
+<p class="ux-copy">Dashboard de Urbantex para el equipo · Los cambios se guardan al momento · Confidencial: no compartir fuera del equipo</p>
 </body>
 </html>
