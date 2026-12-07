@@ -188,6 +188,13 @@
    "tipo": "Gasto acumulado de la cuenta",
    "mensaje": "Gasto desde el 1 oct: $499,58 de un tope de $900. Con dos campañas a $7/día hasta el 20 dic llegaría a unos $700.",
    "accion": "Sin acción: el aviso automático salta desde $800."
+  },
+  {
+   "fecha": "2026-12-07",
+   "nivel": "Alta",
+   "tipo": "Lectura semanal de Instagram sin completar",
+   "mensaje": "La laptop se desconectó a mitad de la lectura (después de revisar Pinchili, All You Can China y China te Espera) y el navegador integrado no volvió a estar disponible en más de 8 minutos. Competencia, preguntas, radares y comentarios siguen con los datos del 30 nov.",
+   "accion": "Dejar la laptop encendida, en línea y con la app de escritorio de Claude abierta, y volver a ejecutar la tarea «Lectura de Instagram»."
   }
  ]
 }
