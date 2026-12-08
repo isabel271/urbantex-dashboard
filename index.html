@@ -57,6 +57,7 @@ window.dash = (function(){
 </script>
 </head>
 <body>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 .ux{--or:#E2661A;--or2:#F3B48A;--ink:#16171A;--cream:#F6F2EC;--sand:#E8DFD2;--slate:#3D4A5C;--stone:#7A766F;--txt2:#4B4A48;--card:#FFFDF9;--ok:#2F8F5B;--bad:#C2402E;--warn:#D9971E;
   display:flex;flex-direction:column;gap:28px;font-family:var(--font-anthropic-sans);color:var(--ink);background:var(--cream);border-radius:18px;padding:0 0 28px;overflow:hidden;max-width:1120px;margin:0 auto}
@@ -259,6 +260,49 @@ window.dash = (function(){
 .ux-ap-b[disabled]{background:#E9E3DA;border-color:#DDD5C9;color:#9A948B;cursor:not-allowed}
 .ux-ap-b.ghost{background:transparent;color:var(--stone);border-color:var(--sand);font-weight:500}
 .ux-ap-ok{font-size:13px;font-weight:600;color:var(--ok)}
+.ti{vertical-align:-2px}
+.eq-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.eq-a-aprobar{background:#FCEFE6;color:#8A3A0B}.eq-a-grabar{background:#E6F1FB;color:#0C447C}.eq-a-entregar{background:#EEEDFE;color:#3C3489}
+.eq-a-publicar{background:#E1F5EE;color:#085041}.eq-a-falta{background:#FAEEDA;color:#633806}.eq-a-neutro{background:#EFE9E0;color:var(--txt2)}
+.eq-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:6px}
+.eq-kpi{background:var(--card);border:1px solid var(--sand);border-radius:12px;padding:12px 14px}
+.eq-kpi span{display:block;font-size:12px;color:var(--stone)}.eq-kpi b{font-size:26px;font-weight:600;line-height:1.2}
+.eq-sec{display:flex;flex-direction:column;gap:8px}
+.eq-sec h3{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.eq-sec h3 small{font-weight:500;color:var(--stone)}
+.eq-card{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--sand);border-radius:12px;padding:12px 14px;cursor:pointer;transition:transform .12s,border-color .12s}
+.eq-card:hover,.eq-card:focus-visible{border-color:var(--or);transform:translateX(3px)}
+.eq-card .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.eq-card .tx b{font-size:15px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq-card .tx span{font-size:12px;color:var(--stone)}
+.eq-card .go{color:var(--stone);font-size:20px}
+.eq-card .eq-btn{flex:0 0 auto}
+.eq-empty{font-size:13px;color:var(--stone);background:var(--card);border:1px dashed var(--sand);border-radius:12px;padding:12px 14px}
+.eq-steps{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
+.eq-steps span{padding:4px 9px;border-radius:999px;background:#EFE9E0;color:var(--stone)}
+.eq-steps span.done{background:#DDF0E4;color:#1F6B43}.eq-steps span.now{background:var(--or);color:#fff;font-weight:600}
+.eq-steps i.sep{color:var(--sand);font-style:normal}
+.eq-h4{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);font-weight:700;border-bottom:2px solid var(--sand);padding-bottom:6px}
+.eq-h4 .ti{color:var(--or);font-size:18px}
+.eq-car{position:relative}
+.eq-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scroll-behavior:smooth}
+.eq-slide{flex:0 0 240px;scroll-snap-align:start;border-radius:14px;border:1px solid var(--sand);background:var(--card);padding:14px;display:flex;flex-direction:column;gap:8px;min-height:170px}
+.eq-slide.portada{border:2px solid var(--or);background:#FFF7F1}.eq-slide.cierre{border:2px solid #1D9E75;background:#F2FBF7}
+.eq-slide .eq-pill{align-self:flex-start}.eq-slide .n{font-size:30px;font-weight:700;color:var(--sand);line-height:1}
+.eq-slide.portada .n{color:var(--or2)}.eq-slide.cierre .n{color:#9FE1CB}
+.eq-slide p{margin:0;font-size:14px;line-height:1.45;color:var(--txt2);white-space:pre-line}
+.eq-carnav{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:2px}
+.eq-arrow{font:inherit;width:38px;height:38px;border-radius:50%;border:1px solid var(--sand);background:var(--card);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.eq-arrow:hover{border-color:var(--or);color:var(--or)}
+.eq-dots{display:flex;gap:6px}.eq-dots b{width:8px;height:8px;border-radius:50%;background:var(--sand)}.eq-dots b.on{background:var(--or)}
+.eq-sled{border:1px solid var(--sand);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.eq-sled.portada{border-color:var(--or)}.eq-sled.cierre{border-color:#1D9E75}
+.ux-check .ux-box.eq-click{outline:none}
+.eq-chk{all:unset;cursor:pointer;width:30px;height:30px;border-radius:9px;border:2px solid var(--or);display:flex;align-items:center;justify-content:center;font-size:18px;color:transparent;box-sizing:border-box}
+.eq-chk:hover{background:#FCEFE6}.eq-chk.on{background:var(--or);color:#fff}
+.eq-chk.lock{border-color:var(--sand);cursor:default}.eq-chk.lock.on{background:#B9DFC6;border-color:#B9DFC6}
+.ux-check .mid .eq-det{display:flex;gap:6px;align-items:flex-start}.ux-check .mid .eq-det .ti{color:var(--stone);font-size:15px;margin-top:2px}
+
 .eq-bar{margin:0 28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1px solid var(--sand);border-radius:12px;padding:10px 14px;font-size:14px}
 .eq-bar b{font-weight:600}.eq-bar .sp{flex:1}
 .eq-bar select,.eq-bar input,.eq-in,.eq-ta{font:inherit;font-size:14px;border:1px solid var(--sand);border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink);min-width:0}
@@ -279,7 +323,7 @@ window.dash = (function(){
 .eq-list li time{color:var(--stone);white-space:nowrap;font-variant-numeric:tabular-nums}
 .eq-com{border-left:3px solid var(--sand);padding:4px 0 4px 10px;font-size:13px;line-height:1.45;color:var(--txt2);white-space:pre-line}
 .eq-com b{color:var(--ink)}
-.eq-todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.eq-todo{display:flex;flex-direction:column;gap:16px}
 .eq-todo .ux-card h3{margin:0;font-size:15px}
 .eq-todo button.eq-item{all:unset;cursor:pointer;display:block;font-size:13px;line-height:1.4;padding:6px 0;border-top:1px solid var(--sand);color:var(--txt2)}
 .eq-todo button.eq-item b{color:var(--ink);font-weight:600}
@@ -1014,8 +1058,10 @@ dash.draw("compromisos", el => {
     g.append(U.el("h3", null, p + " · " + done + " de " + rs.length + " completadas"));
     rs.forEach(r => {
       const i = w.s.data.indexOf(r), st = String(r.estado || "Pendiente"), row = U.el("div", "ux-check " + (EST[st] || "warn"));
-      const bx = U.el("span", "ux-box", ICON[st] || "☐");
-      if (dash.equipo && window.EQ && EQ.misTareas(r.persona) && (st === "Pendiente" || st === "Hecho")) {
+      const puede = dash.equipo && window.EQ && EQ.misTareas(r.persona) && (st === "Pendiente" || st === "Hecho");
+      const bx = dash.equipo ? U.el("span", "eq-chk" + (st === "Hecho" ? " on" : "") + (puede ? "" : " lock")) : U.el("span", "ux-box", ICON[st] || "☐");
+      if (dash.equipo) { const ci = U.el("i", "ti ti-check"); ci.setAttribute("aria-hidden", "true"); bx.appendChild(ci); }
+      if (puede) {
         bx.classList.add("eq-click"); bx.setAttribute("role", "button"); bx.tabIndex = 0; bx.title = st === "Hecho" ? "Volver a pendiente" : "Marcar como hecha";
         const go = () => EQ.accion({accion: "tarea", semana: String(r.semana), persona: r.persona, orden: r.orden, hecho: st !== "Hecho"}, st === "Hecho" ? "Tarea vuelta a pendiente." : "¡Tarea hecha!");
         bx.addEventListener("click", go); bx.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
@@ -1023,9 +1069,10 @@ dash.draw("compromisos", el => {
       row.append(bx);
       const mid = U.el("div", "mid");
       mid.append(U.el("p", "ux-t", r.tarea, ["compromisos", "tarea", i]));
-      if (r.listo_cuando) mid.append(U.el("p", "ux-small", "Entrega: " + r.listo_cuando, ["compromisos", "listo_cuando", i]));
-      if (r.verificacion) mid.append(U.el("p", "ux-small ux-mute", "Verificación: " + r.verificacion, ["compromisos", "verificacion", i]));
-      if (r.evidencia) mid.append(U.el("p", "ux-small", "Evidencia: " + r.evidencia, ["compromisos", "evidencia", i]));
+      const det = (ic, txt, cl, f) => { if (!dash.equipo) { mid.append(U.el("p", cl, txt, ["compromisos", f, i])); return; } const d = U.el("div", "eq-det"); const ii = U.el("i", "ti " + ic); ii.setAttribute("aria-hidden", "true"); d.append(ii, U.el("p", cl, txt, ["compromisos", f, i])); mid.append(d); };
+      if (r.listo_cuando) det("ti-flag", "Entrega: " + r.listo_cuando, "ux-small", "listo_cuando");
+      if (r.verificacion) det("ti-search", "Verificación: " + r.verificacion, "ux-small ux-mute", "verificacion");
+      if (r.evidencia) det("ti-paperclip", "Evidencia: " + r.evidencia, "ux-small", "evidencia");
       const right = U.el("div", "ux-checkr"); right.append(U.el("span", "ux-date", U.fecha(r.fecha), ["compromisos", "fecha", i]), U.el("span", "ux-est " + (EST[st] || "warn"), st, ["compromisos", "estado", i]));
       row.append(mid, right); g.append(row);
     });
@@ -1452,15 +1499,88 @@ window.EQ = (function(){
   }
 
 
+
+  // ---------- progreso, carrusel ----------
+  const PASOS = ["Idea", "Guion", "Aprobado", "Grabado", "Video listo", "Programado", "Publicado"];
+  function pasoDe(r){
+    if (r.estado_actual === "Publicado") return 6;
+    if (r.publicar && r.publicar.programado) return 5;
+    if (r.estado_actual === "Video listo") return 4;
+    if (r.estado_actual === "En producción" || r.grabado) return 3;
+    if (r.estado_actual === "Aprobado para grabar") return 2;
+    if (r.estado_actual === "Guion en revisión") return 1;
+    return 0;
+  }
+  function pasos(r){
+    const n = pasoDe(r), w = E("div", "eq-steps");
+    PASOS.forEach((t, i) => { if (i) w.appendChild(E("i", "sep", "›")); w.appendChild(E("span", i < n ? "done" : i === n ? "now" : "", (i < n ? "✓ " : "") + t)); });
+    return w;
+  }
+  const esCarrusel = r => /carrusel/i.test(r.formato || "");
+  function slidesDe(r){
+    const out = [];
+    String(r.desarrollo || "").split("\n").forEach(l => { const m = l.match(/^\s*D(\d+)\s*:\s*(.*)$/); if (m) out.push(m[2].trim()); else if (out.length && l.trim()) out[out.length - 1] += "\n" + l.trim(); });
+    if (!out.length) { if (r.gancho) out.push(r.gancho); if (r.cierre) out.push(r.cierre); }
+    return out;
+  }
+  function limpiaEtiqueta(t){ return String(t).replace(/^Portada\s*·\s*/i, ""); }
+  function carrusel(r){
+    const sl = slidesDe(r), w = E("div", "ux-fi-sec");
+    const h = E("h4", "eq-h4"); const hi = E("i", "ti ti-layout-columns"); hi.setAttribute("aria-hidden", "true"); h.append(hi, document.createTextNode("Carrusel · " + sl.length + " diapositivas · desliza →"));
+    w.appendChild(h);
+    if (!sl.length) { w.appendChild(E("p", "ux-small", "Todavía no tiene diapositivas.")); return w; }
+    const car = E("div", "eq-car"), tr = E("div", "eq-track");
+    sl.forEach((t, i) => {
+      const tipo = i === 0 ? "portada" : (i === sl.length - 1 ? "cierre" : "");
+      const c = E("div", "eq-slide " + tipo);
+      const lab = i === 0 ? "Portada" : (i === sl.length - 1 ? "Cierre y CTA" : "Slide " + (i + 1));
+      const pill = E("span", "eq-pill " + (i === 0 ? "eq-a-aprobar" : i === sl.length - 1 ? "eq-a-publicar" : "eq-a-neutro"), lab);
+      c.append(E("span", "n", String(i + 1)), pill, E("p", null, i === 0 ? limpiaEtiqueta(t) : t));
+      tr.appendChild(c);
+    });
+    const nav = E("div", "eq-carnav");
+    const prev = E("button", "eq-arrow"); prev.type = "button"; prev.setAttribute("aria-label", "Diapositiva anterior"); prev.textContent = "←";
+    const next = E("button", "eq-arrow"); next.type = "button"; next.setAttribute("aria-label", "Diapositiva siguiente"); next.textContent = "→";
+    const dots = E("div", "eq-dots"); sl.forEach(() => dots.appendChild(E("b")));
+    const marca = () => { const i = Math.round(tr.scrollLeft / 252); [...dots.children].forEach((d, k) => d.className = k === Math.min(i, sl.length - 1) ? "on" : ""); };
+    prev.addEventListener("click", () => { tr.scrollBy({left: -252}); }); next.addEventListener("click", () => { tr.scrollBy({left: 252}); });
+    tr.addEventListener("scroll", () => requestAnimationFrame(marca)); setTimeout(marca, 0);
+    nav.append(prev, dots, next);
+    car.append(tr, nav); w.appendChild(car);
+    if (r.texto_pantalla) w.appendChild(E("p", "ux-small", "Título del carrusel: " + r.texto_pantalla));
+    return w;
+  }
+  function editorCarrusel(r, box){
+    const sl = slidesDe(r); const lista = E("div", "ux-fi-sec"); const areas = [];
+    function pinta(){
+      lista.replaceChildren(); areas.length = 0;
+      sl.forEach((t, i) => {
+        const tipo = i === 0 ? "portada" : (i === sl.length - 1 ? "cierre" : "");
+        const c = E("div", "eq-sled " + tipo);
+        const top = E("div", "eq-row"); top.appendChild(E("b", "ux-small", (i === 0 ? "1 · Portada" : i === sl.length - 1 ? (i + 1) + " · Cierre y CTA" : (i + 1) + " · Slide interna")));
+        if (sl.length > 2) { const x = E("button", "eq-btn ghost", "Quitar"); x.type = "button"; x.addEventListener("click", () => { sync(); sl.splice(i, 1); pinta(); }); top.appendChild(x); }
+        const ta = document.createElement("textarea"); ta.className = "eq-ta"; ta.rows = 3; ta.value = i === 0 ? limpiaEtiqueta(t) : t; areas.push(ta);
+        c.append(top, ta); lista.appendChild(c);
+      });
+      const add = E("button", "eq-btn ghost", "+ Agregar slide interna"); add.type = "button"; add.addEventListener("click", () => { sync(); sl.splice(Math.max(1, sl.length - 1), 0, ""); pinta(); });
+      lista.appendChild(add);
+    }
+    function sync(){ areas.forEach((a, i) => { sl[i] = a.value; }); }
+    pinta(); box.appendChild(lista);
+    return () => { sync(); const limpio = sl.map(x => x.trim()).filter(Boolean);
+      return {desarrollo: limpio.map((t, i) => "D" + (i + 1) + ": " + (i === 0 ? "Portada · " + t : t)).join("\n"), gancho: limpio[0] || "", cierre: limpio[limpio.length - 1] || ""}; };
+  }
   // ---------- sitio del equipo ----------
   const CAMPOS = [["titulo","Título",1],["gancho","Gancho",2],["texto_pantalla","Texto en pantalla",1],["desarrollo","Desarrollo",8],["idea","Idea",2],["cierre","Cierre y CTA",2],["material","Material e indicaciones para Gaby",4],
     ["caption_instagram","Instagram",6],["caption_tiktok","TikTok",2],["titulo_youtube","YouTube · título",1],["texto_linkedin","LinkedIn",4],["estado_whatsapp","Estado de WhatsApp",1]];
   function editor(r){
     const box = E("div", "ux-fi-sec");
-    box.appendChild(E("h4", null, "Editando guion y textos"));
+    box.appendChild(cabeza(esCarrusel(r) ? "Editando carrusel y textos" : "Editando guion y textos", "ti-edit"));
     box.appendChild(E("p", "ux-small", "Al guardar se avisa en «Cambios recientes». Si cambias el guion o los textos, las aprobaciones de los demás se reinician para que lo vuelvan a ver."));
     const inputs = {};
+    const carr = esCarrusel(r) ? editorCarrusel(r, box) : null;
     CAMPOS.forEach(([k, label, rows]) => {
+      if (carr && ["gancho", "desarrollo", "cierre"].includes(k)) return;
       const lab = E("label", "ux-fi-sec"); lab.appendChild(E("b", "ux-small", label));
       const t = rows > 1 ? document.createElement("textarea") : document.createElement("input");
       t.className = rows > 1 ? "eq-ta" : "eq-in"; if (rows > 1) t.rows = rows; t.value = r[k] || "";
@@ -1470,7 +1590,8 @@ window.EQ = (function(){
     const ok = E("button", "eq-btn", "Guardar cambios"); ok.type = "button";
     const no = E("button", "eq-btn ghost", "Cancelar"); no.type = "button";
     ok.addEventListener("click", async () => {
-      const campos = {}; CAMPOS.forEach(([k]) => { if ((r[k] || "") !== inputs[k].value) campos[k] = inputs[k].value; });
+      const campos = {}; CAMPOS.forEach(([k]) => { if (inputs[k] && (r[k] || "") !== inputs[k].value) campos[k] = inputs[k].value; });
+      if (carr) { const c = carr(); ["desarrollo", "gancho", "cierre"].forEach(k => { if ((r[k] || "") !== c[k]) campos[k] = c[k]; }); }
       if (!Object.keys(campos).length) { EDIT = null; dash.draw("inv-ficha"); return; }
       ok.disabled = true;
       const bien = await EQ.accion({accion: "editar", codigo: r.codigo, campos}, "Cambios guardados en " + r.codigo + ".");
@@ -1483,7 +1604,7 @@ window.EQ = (function(){
   const QUIEN = {coordinacion: "Coordinación (PM)", yeni: "Yeni", domingo: "Domingo"};
   function aprobacionesEquipo(r){
     const ap = dash.data("aprobaciones"); const aps = ap.status === "ok" ? ap.data : [];
-    const w = E("div", "ux-fi-sec"); w.appendChild(E("h4", null, "Aprobaciones"));
+    const w = E("div", "ux-fi-sec"); w.appendChild(cabeza("Aprobaciones", "ti-checks"));
     const grid = E("div", "ux-ap");
     [{t:"guion", label:"Guion", quienes:["yeni","domingo"], ok:r.ok_guion}, {t:"caption", label:"Textos por red", quienes:["yeni","domingo"], ok:r.ok_caption}, {t:"video", label:"Video final", quienes:["domingo"], ok:r.ok_video}].forEach(tp => {
       const box = E("div", "ux-ap-i"); box.appendChild(E("b", null, tp.label + (tp.ok ? " ✅" : "")));
@@ -1509,7 +1630,7 @@ window.EQ = (function(){
   }
   function campoLink(ph){ const i = document.createElement("input"); i.className = "eq-in"; i.placeholder = ph; i.inputMode = "url"; return i; }
   function produccion(r){
-    const w = E("div", "ux-fi-sec"); w.appendChild(E("h4", null, "Producción y publicación"));
+    const w = E("div", "ux-fi-sec"); w.appendChild(cabeza("Producción y publicación", "ti-player-play"));
     const grid = E("div", "ux-ap"); const p = EQP() ? EQ.persona : null;
     // Grabación
     const g = E("div", "ux-ap-i"); g.appendChild(E("b", null, "Grabación (Domingo)"));
@@ -1550,7 +1671,7 @@ window.EQ = (function(){
     return w;
   }
   function comentarios(r){
-    const w = E("div", "ux-fi-sec"); w.appendChild(E("h4", null, "Comentarios del equipo"));
+    const w = E("div", "ux-fi-sec"); w.appendChild(cabeza("Comentarios del equipo", "ti-message-circle"));
     const s = dash.data("equipo_comentarios"); const cs = (s.status === "ok" ? s.data : []).filter(c => c.codigo === r.codigo);
     if (!cs.length) w.appendChild(E("p", "ux-small", "Todavía no hay comentarios en esta pieza."));
     cs.slice(-20).forEach(c => { const d = E("div", "eq-com"); d.append(E("b", null, c.quien), document.createTextNode(" · " + U.fecha(String(c.at).slice(0, 10)) + "\n" + c.texto)); w.appendChild(d); });
@@ -1573,26 +1694,44 @@ window.EQ = (function(){
     const p = EQ.persona;
     const vivas = s.data.filter(r => r.estado_actual !== "Publicado" && r.estado_actual !== "Por llenar").sort((a, b) => (a.fecha ? toT(a.fecha) : 9e15) - (b.fecha ? toT(b.fecha) : 9e15));
     const mia = (r, t) => aps.some(a => a.codigo === r.codigo && a.tipo === t && a.persona === p);
+    const sem = (() => { const t = new Date(); const d0 = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()); return [d0, d0 + 7 * 864e5]; })();
     const grupos = [];
-    if (p === "yeni" || p === "domingo") {
-      grupos.push(["Guiones por aprobar", vivas.filter(r => r.estado_actual === "Guion en revisión" && (!mia(r, "guion") || !mia(r, "caption")))]);
-    }
+    const listo = r => !r.publicar && ((r.video_final && r.video_final.link) || (r.estado_actual === "Video listo" && safeDrive(r.link_drive)));
+    if (p === "yeni" || p === "domingo") grupos.push({t: "Guiones por aprobar", ic: "ti-checks", c: "aprobar", l: "Aprobar guion", items: vivas.filter(r => r.estado_actual === "Guion en revisión" && (!mia(r, "guion") || !mia(r, "caption")))});
     if (p === "domingo") {
-      grupos.push(["Por grabar", vivas.filter(r => r.estado_actual === "Aprobado para grabar" && /domingo/i.test(r.graba || "") && !r.grabado)]);
-      grupos.push(["Videos por aprobar", vivas.filter(r => r.video_final && !mia(r, "video"))]);
+      grupos.push({t: "Por grabar", ic: "ti-video", c: "grabar", l: "Grabar", items: vivas.filter(r => r.estado_actual === "Aprobado para grabar" && /domingo/i.test(r.graba || "") && !r.grabado)});
+      grupos.push({t: "Videos por aprobar", ic: "ti-eye-check", c: "aprobar", l: "Aprobar video", items: vivas.filter(r => r.video_final && !mia(r, "video"))});
     }
-    if (p === "gaby") {
-      grupos.push(["Por editar y entregar", vivas.filter(r => /gaby/i.test(r.edita || "") && !/ya editado/i.test(r.edita || "") && !(r.video_final && r.video_final.link) && ["Aprobado para grabar", "En producción", "Guion en revisión"].includes(r.estado_actual))]);
-    }
+    if (p === "gaby") grupos.push({t: "Por editar y entregar", ic: "ti-upload", c: "entregar", l: "Entregar video", items: vivas.filter(r => /gaby/i.test(r.edita || "") && !/ya editado/i.test(r.edita || "") && !(r.video_final && r.video_final.link) && ["Aprobado para grabar", "En producción", "Guion en revisión"].includes(r.estado_actual))});
     if (p === "coordinacion") {
-      grupos.push(["Listo para publicar", vivas.filter(r => !r.publicar && ((r.video_final && r.video_final.link) || (r.estado_actual === "Video listo" && safeDrive(r.link_drive))))]);
-      grupos.push(["Esperando aprobación de guion", vivas.filter(r => r.estado_actual === "Guion en revisión")]);
+      grupos.push({t: "Listo para publicar", ic: "ti-send", c: "publicar", l: "Publicar", items: vivas.filter(listo), pub: true});
+      grupos.push({t: "Falta algo", ic: "ti-alert-triangle", c: "falta", l: "Falta dato", items: vivas.filter(r => !listo(r) && r.estado_actual === "Video listo" && !r.caption_instagram)});
+      grupos.push({t: "Esperando aprobación de guion", ic: "ti-hourglass", c: "neutro", l: "En revisión", items: vivas.filter(r => r.estado_actual === "Guion en revisión")});
     }
-    grupos.forEach(([titulo, items]) => {
-      const c = E("div", "ux-card"); c.appendChild(E("h3", null, titulo + " · " + items.length));
-      if (!items.length) c.appendChild(E("p", "ux-small", "Nada pendiente. 🎉"));
-      items.slice(0, 8).forEach(r => { const b = E("button", "eq-item"); b.type = "button"; b.append(E("b", null, r.titulo || r.codigo), document.createTextNode(" · " + fechaCorta(r.fecha))); b.addEventListener("click", () => select(r.codigo)); c.appendChild(b); });
-      el.appendChild(c);
+    const pend = grupos.reduce((n, g) => n + (g.c === "neutro" ? 0 : g.items.length), 0);
+    const semana = vivas.filter(r => r.fecha && toT(r.fecha) >= sem[0] && toT(r.fecha) < sem[1]).length;
+    const kp = E("div", "eq-kpis");
+    [["Pendientes tuyos", pend], ["Salen en los próximos 7 días", semana], ["Piezas en marcha", vivas.length]].forEach(([k, v]) => { const d = E("div", "eq-kpi"); d.append(E("span", null, k), E("b", null, String(v))); kp.appendChild(d); });
+    el.appendChild(kp);
+    grupos.forEach(g => {
+      const sec = E("div", "eq-sec");
+      const h = E("h3"); const ic = E("i", "ti " + g.ic); ic.setAttribute("aria-hidden", "true"); h.append(ic, document.createTextNode(g.t + " "), E("small", null, "· " + g.items.length)); sec.appendChild(h);
+      if (!g.items.length) sec.appendChild(E("div", "eq-empty", "Nada pendiente aquí."));
+      g.items.slice(0, 12).forEach(r => {
+        const card = E("div", "eq-card"); card.tabIndex = 0; card.setAttribute("role", "button");
+        const pill = E("span", "eq-pill eq-a-" + g.c); const pi = E("i", "ti " + g.ic); pi.setAttribute("aria-hidden", "true"); pill.append(pi, document.createTextNode(g.l));
+        const tx = E("span", "tx"); tx.append(E("b", null, r.titulo || r.codigo), E("span", null, fechaCorta(r.fecha) + " · " + (r.formato || "Pieza") + " · " + r.codigo));
+        card.append(pill, tx);
+        if (g.pub) {
+          const b = E("button", "eq-btn", "Publicar"); b.type = "button";
+          b.addEventListener("click", (e) => { e.stopPropagation(); b.disabled = true; EQ.accion({accion: "publicar", codigo: r.codigo}, "Listo: " + (r.titulo || r.codigo) + " se programa para el " + fechaCorta(r.fecha) + "."); });
+          card.appendChild(b);
+        } else { const go = E("i", "ti ti-chevron-right go"); go.setAttribute("aria-hidden", "true"); card.appendChild(go); }
+        const abrir = () => select(r.codigo);
+        card.addEventListener("click", abrir); card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
+        sec.appendChild(card);
+      });
+      el.appendChild(sec);
     });
   });
   dash.draw("eq-historial", (el) => {
@@ -1606,9 +1745,14 @@ window.EQ = (function(){
     el.appendChild(ul);
   });
 
+  function cabeza(title, icono){
+    if (!dash.equipo) return E("h4", null, title);
+    const h = E("h4", "eq-h4"); const i = E("i", "ti " + (icono || ICONOS_SEC[title] || "ti-point")); i.setAttribute("aria-hidden", "true"); h.append(i, document.createTextNode(title)); return h;
+  }
+  const ICONOS_SEC = {"Gancho":"ti-bolt","Texto en pantalla":"ti-typography","Desarrollo":"ti-list-details","Idea":"ti-bulb","Cierre y CTA":"ti-target-arrow","Material":"ti-movie","Responsables":"ti-users","Textos por red":"ti-brand-instagram"};
   function sec(parent, title, text, cl){
     if (!text) return;
-    const d = E("div", "ux-fi-sec"); d.appendChild(E("h4", null, title)); d.appendChild(E("p", cl || null, text)); parent.appendChild(d);
+    const d = E("div", "ux-fi-sec"); d.appendChild(cabeza(title)); d.appendChild(E("p", cl || null, text)); parent.appendChild(d);
   }
 
   dash.draw("inv-ficha", (el) => {
@@ -1652,26 +1796,29 @@ window.EQ = (function(){
     }
     if (r.estado_actual === "Por llenar") { el.appendChild(fi); return; }
 
+    if (dash.equipo) fi.appendChild(pasos(r));
     if (EQP() && EDIT === r.codigo) { fi.appendChild(editor(r)); el.appendChild(fi); return; }
     if (EQP() && EQ.puede("editar")) {
       const eb = E("button", "eq-btn ghost", "✏️ Editar guion y textos"); eb.type = "button"; eb.style.alignSelf = "flex-start";
       eb.addEventListener("click", () => { EDIT = r.codigo; dash.draw("inv-ficha"); });
       fi.appendChild(eb);
     }
+    if (dash.equipo && esCarrusel(r)) fi.appendChild(carrusel(r));
     const g = E("div", "ux-fi-g");
     const left = E("div", "ux-fi-sec");
-    sec(left, "Gancho", r.gancho, "ux-fi-q");
-    sec(left, "Texto en pantalla", r.texto_pantalla);
-    sec(left, "Desarrollo", r.desarrollo);
+    if (!(dash.equipo && esCarrusel(r))) sec(left, "Gancho", r.gancho, "ux-fi-q");
+    const CARR = dash.equipo && esCarrusel(r);
+    if (!CARR) sec(left, "Texto en pantalla", r.texto_pantalla);
+    if (!CARR) sec(left, "Desarrollo", r.desarrollo);
     sec(left, "Idea", r.idea);
-    sec(left, "Cierre y CTA", r.cierre);
+    if (!CARR) sec(left, "Cierre y CTA", r.cierre);
     sec(left, "Material", r.material);
     const resp = [r.guion_resp ? "Guion: " + r.guion_resp : null, r.graba ? "Graba: " + r.graba : null, r.edita ? "Edita: " + r.edita : null, r.aprueba_video ? "Aprueba el video: " + r.aprueba_video : null].filter(Boolean).join(" · ");
     sec(left, "Responsables", resp);
     g.appendChild(left);
 
     const right = E("div", "ux-fi-sec");
-    right.appendChild(E("h4", null, "Textos por red"));
+    right.appendChild(cabeza("Textos por red"));
     const redes = [["Instagram", r.caption_instagram], ["TikTok", r.caption_tiktok], ["YouTube Shorts · título", r.titulo_youtube], ["LinkedIn", r.texto_linkedin], ["Estado de WhatsApp", r.estado_whatsapp]];
     let any = false;
     redes.forEach(([n, t]) => { if (!t) return; any = true; const b = E("div", "ux-fi-red"); b.appendChild(E("b", null, n)); b.appendChild(E("p", null, t)); right.appendChild(b); });
