@@ -17,7 +17,7 @@ body{padding:16px}
 window.dash = (function(){
   const EQUIPO = !/github\.io$/.test(location.hostname);
   const BASE = window.URBANTEX_DATA_BASE || (EQUIPO ? "https://raw.githubusercontent.com/isabel271/urbantex-dashboard/main/data/" : "data/");
-  const IDS = ["equipo_comentarios","equipo_historial","inventario","aprobaciones","resumen","campanas","ads_diario","ads_semanal","ads_anuncios","reels","ranking","comentarios","competidores","competencia_temas","competencia_anuncios","competencia_organico","competencia_preguntas","competencia_huecos","mensaje_semanal","propuestas","proxima_campana","compromisos","piezas","radar_voces","radar_negocios","embudo","alertas"];
+  const IDS = ["equipo_comentarios","equipo_historial","inventario","aprobaciones","resumen","campanas","ads_diario","ads_semanal","ads_anuncios","reels","ranking","comentarios","competidores","competencia_temas","competencia_anuncios","competencia_organico","competencia_preguntas","competencia_huecos","mensaje_semanal","propuestas","proxima_campana","compromisos","piezas","radar_voces","radar_negocios","embudo","alertas","referencias"];
   const raw = {}, failed = {}, calcs = {}, draws = {}, hooks = [];
   function data(id){
     if (calcs[id]) {
@@ -544,6 +544,12 @@ window.dash = (function(){
   </div>
   </div>
   <div class="ux-subpage" data-subpage="comp-organico" hidden>
+  <div class="ux-block" id="org-referencias">
+    <h2 class="ux-h">Referencias que llegan al Estratega</h2>
+    <p class="ux-sub">Posts y reels que Coordinación (PM) manda para analizar. No se convierten en piezas sueltas: el Estratega de contenido los procesa cada lunes junto con todo lo demás.</p>
+    <p class="ux-empty" data-empty="referencias" hidden>Todavía no hay referencias.</p>
+    <div class="ux-scroll" data-draw="referencias" data-source="referencias"></div>
+  </div>
   <div class="ux-block" id="org-top">
     <h2 class="ux-h">Lo que les funciona en orgánico</h2>
     <p class="ux-sub">Sus posts y reels recientes con más interacción en Instagram, con el porqué y qué tomar. Se actualiza cada lunes.</p>
@@ -1078,6 +1084,23 @@ dash.draw("compromisos", el => {
     });
     el.append(g);
   });
+});
+dash.draw("referencias", el => {
+  el.replaceChildren(); const s = dash.data("referencias"); if (s.status !== "ok" || !s.data.length) return;
+  const rows = s.data.slice().sort((x, y) => String(y.fecha).localeCompare(String(x.fecha)));
+  const t = U.el("table", "ux-tbl"), hr = document.createElement("tr");
+  ["Fecha", "Referencia", "Qué tomar para Urbantex", "Estado"].forEach(x => hr.append(U.el("th", null, x)));
+  const th = document.createElement("thead"); th.append(hr); t.append(th); const tb = document.createElement("tbody");
+  rows.forEach(r => {
+    const tr = document.createElement("tr"), c = U.el("td");
+    const a = document.createElement("a"); a.href = r.link || "#"; a.target = "_blank"; a.rel = "noopener"; a.textContent = r.fuente || "Abrir";
+    c.append(a, U.el("div", "ux-small", r.que_es || ""));
+    const e = U.el("td"); e.append(U.el("span", "ux-chip " + (r.estado === "Pendiente" ? "or" : ""), r.estado || "Pendiente"));
+    if (r.resultado) e.append(U.el("div", "ux-small", r.resultado));
+    tr.append(U.el("td", null, U.fecha(r.fecha)), c, U.el("td", null, r.que_tomar || "—"), e);
+    tb.append(tr);
+  });
+  t.append(tb); el.append(t);
 });
 dash.draw("huecos", el => {
   el.replaceChildren(); const w = weekRows("competencia_huecos"); if (!w) return;
