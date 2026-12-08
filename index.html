@@ -1571,7 +1571,7 @@ window.EQ = (function(){
       return {desarrollo: limpio.map((t, i) => "D" + (i + 1) + ": " + (i === 0 ? "Portada · " + t : t)).join("\n"), gancho: limpio[0] || "", cierre: limpio[limpio.length - 1] || ""}; };
   }
   // ---------- sitio del equipo ----------
-  const CAMPOS = [["titulo","Título",1],["gancho","Gancho",2],["texto_pantalla","Texto en pantalla",1],["desarrollo","Desarrollo",8],["idea","Idea",2],["cierre","Cierre y CTA",2],["material","Material e indicaciones para Gaby",4],
+  const CAMPOS = [["titulo","Título",1],["gancho","Gancho",2],["ganchos_alternativos","Otras opciones de gancho (una por línea; no reemplazan al gancho)",3],["texto_pantalla","Texto en pantalla",1],["desarrollo","Desarrollo",8],["idea","Idea",2],["cierre","Cierre y CTA",2],["material","Material e indicaciones para Gaby",4],
     ["caption_instagram","Instagram",6],["caption_tiktok","TikTok",2],["titulo_youtube","YouTube · título",1],["texto_linkedin","LinkedIn",4],["estado_whatsapp","Estado de WhatsApp",1]];
   function editor(r){
     const box = E("div", "ux-fi-sec");
@@ -1749,7 +1749,7 @@ window.EQ = (function(){
     if (!dash.equipo) return E("h4", null, title);
     const h = E("h4", "eq-h4"); const i = E("i", "ti " + (icono || ICONOS_SEC[title] || "ti-point")); i.setAttribute("aria-hidden", "true"); h.append(i, document.createTextNode(title)); return h;
   }
-  const ICONOS_SEC = {"Gancho":"ti-bolt","Texto en pantalla":"ti-typography","Desarrollo":"ti-list-details","Idea":"ti-bulb","Cierre y CTA":"ti-target-arrow","Material":"ti-movie","Responsables":"ti-users","Textos por red":"ti-brand-instagram"};
+  const ICONOS_SEC = {"Gancho":"ti-bolt","Otras opciones de gancho":"ti-arrows-shuffle","Texto en pantalla":"ti-typography","Desarrollo":"ti-list-details","Idea":"ti-bulb","Cierre y CTA":"ti-target-arrow","Material":"ti-movie","Responsables":"ti-users","Textos por red":"ti-brand-instagram"};
   function sec(parent, title, text, cl){
     if (!text) return;
     const d = E("div", "ux-fi-sec"); d.appendChild(cabeza(title)); d.appendChild(E("p", cl || null, text)); parent.appendChild(d);
@@ -1807,6 +1807,7 @@ window.EQ = (function(){
     const g = E("div", "ux-fi-g");
     const left = E("div", "ux-fi-sec");
     if (!(dash.equipo && esCarrusel(r))) sec(left, "Gancho", r.gancho, "ux-fi-q");
+    if (dash.equipo) sec(left, "Otras opciones de gancho", r.ganchos_alternativos);
     const CARR = dash.equipo && esCarrusel(r);
     if (!CARR) sec(left, "Texto en pantalla", r.texto_pantalla);
     if (!CARR) sec(left, "Desarrollo", r.desarrollo);

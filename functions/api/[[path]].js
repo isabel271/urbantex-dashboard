@@ -24,7 +24,7 @@ const EN_COMPROMISOS = {
 };
 
 export const CAMPOS_EDITABLES = [
-  "titulo", "gancho", "texto_pantalla", "desarrollo", "idea", "cierre", "material",
+  "titulo", "gancho", "ganchos_alternativos", "texto_pantalla", "desarrollo", "idea", "cierre", "material",
   "caption_instagram", "caption_tiktok", "titulo_youtube", "texto_linkedin", "estado_whatsapp",
 ];
 
