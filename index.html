@@ -1667,7 +1667,7 @@ window.EQ = (function(){
     // Entrega de Gaby
     const v = E("div", "ux-ap-i"); v.appendChild(E("b", null, "Video final (Gaby)"));
     const vf = r.video_final && safeDrive(r.video_final.link);
-    if (vf) { v.appendChild(E("span", "ux-ap-ok", "Entregado · " + U.fecha(String(r.video_final.at).slice(0, 10)))); const l = E("a", "ux-link", "Ver el video final"); l.href = vf; l.target = "_blank"; l.rel = "noopener noreferrer"; v.appendChild(l); }
+    if (vf) { v.appendChild(E("span", "ux-ap-ok", "Entregado · " + U.fecha(String(r.video_final.at).slice(0, 10)))); const l = E("a", "ux-link", (/carrusel/i.test((r.formato || "") + (r.titulo || "")) ? "Ver las imágenes" : "Ver el video final")); l.href = vf; l.target = "_blank"; l.rel = "noopener noreferrer"; v.appendChild(l); }
     if (p && EQ.puede("entregado") && r.estado_actual !== "Publicado") {
       const i = campoLink("Pega el link del video final en el Drive"); const b = E("button", "ux-ap-b", vf ? "Cambiar el video" : "Entregar video"); b.type = "button";
       b.addEventListener("click", async () => { b.disabled = true; await EQ.accion({accion: "entregado", codigo: r.codigo, link: i.value.trim()}, "Video entregado. Domingo ya lo puede aprobar."); b.disabled = false; });
@@ -1851,8 +1851,9 @@ window.EQ = (function(){
     redes.forEach(([n, t]) => { if (!t) return; any = true; const b = E("div", "ux-fi-red"); b.appendChild(E("b", null, n)); b.appendChild(E("p", null, t)); right.appendChild(b); });
     if (!any) right.appendChild(E("p", "ux-small", "Los textos por red se generan al pasar la pieza a la ficha nueva."));
     if (r.palabra_clave) right.appendChild(E("p", "ux-small", "Palabra clave para medir en WhatsApp: " + r.palabra_clave));
-    const drive = safeDrive(r.link_drive);
-    if (drive) { const a = E("a", "ux-link", "Ver el video en el Drive"); a.href = drive; a.target = "_blank"; a.rel = "noopener noreferrer"; right.appendChild(a); }
+    const drive = safeDrive(r.link_drive) || (r.video_final && safeDrive(r.video_final.link));
+    const esCarrusel = /carrusel/i.test(r.formato || "") || /carrusel/i.test(r.titulo || "");
+    if (drive) { const a = E("a", "ux-link", esCarrusel ? "Ver las imágenes en el Drive" : "Ver el video en el Drive"); a.href = drive; a.target = "_blank"; a.rel = "noopener noreferrer"; right.appendChild(a); }
     g.appendChild(right);
     fi.appendChild(g);
 
