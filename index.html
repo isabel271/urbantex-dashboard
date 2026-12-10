@@ -1852,8 +1852,8 @@ window.EQ = (function(){
     if (!any) right.appendChild(E("p", "ux-small", "Los textos por red se generan al pasar la pieza a la ficha nueva."));
     if (r.palabra_clave) right.appendChild(E("p", "ux-small", "Palabra clave para medir en WhatsApp: " + r.palabra_clave));
     const drive = safeDrive(r.link_drive) || (r.video_final && safeDrive(r.video_final.link));
-    const esCarrusel = /carrusel/i.test(r.formato || "") || /carrusel/i.test(r.titulo || "");
-    if (drive) { const a = E("a", "ux-link", esCarrusel ? "Ver las imágenes en el Drive" : "Ver el video en el Drive"); a.href = drive; a.target = "_blank"; a.rel = "noopener noreferrer"; right.appendChild(a); }
+    const esCarr = /carrusel/i.test((r.formato || "") + (r.titulo || ""));
+    if (drive) { const a = E("a", "ux-link", esCarr ? "Ver las imágenes en el Drive" : "Ver el video en el Drive"); a.href = drive; a.target = "_blank"; a.rel = "noopener noreferrer"; right.appendChild(a); }
     g.appendChild(right);
     fi.appendChild(g);
 
