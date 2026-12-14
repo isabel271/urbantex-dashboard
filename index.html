@@ -231,6 +231,7 @@ window.dash = (function(){
 .ux-pc:hover{border-color:var(--or)}
 .ux-pc.sel{outline:2px solid var(--or);outline-offset:1px}
 .ux-pc.hueco{background:transparent;border-style:dashed;color:var(--stone)}
+.li-card{margin-bottom:14px}.li-head{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.li-text{white-space:pre-wrap;line-height:1.5;margin:10px 0}.li-acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .ux-pc.prop{border-style:dashed;border-color:#e8a87c;background:#fffaf5}
 .ux-prop{display:inline-block;font-size:11px;font-weight:600;color:#b4531f;background:#fdeadc;border-radius:999px;padding:1px 7px;margin-left:4px}
 .ux-pc .ux-thumb{width:34px;border-radius:6px;font-size:12px}
@@ -349,6 +350,7 @@ window.dash = (function(){
   <button class="ux-tab" role="tab" aria-selected="false" data-tab="competencia">Competencia</button>
   <button class="ux-tab" role="tab" aria-selected="false" data-tab="comunidad">Comunidad</button>
   <button class="ux-tab" role="tab" aria-selected="false" data-tab="embudo">Embudo</button>
+  <button class="ux-tab" role="tab" aria-selected="false" data-tab="linkedin">LinkedIn · Domingo</button>
 </nav>
 <div class="eq-bar" id="eq-bar" hidden></div>
 
@@ -583,6 +585,14 @@ window.dash = (function(){
     <p class="ux-sub">Día 1: seguir y comentar en un post de su cuenta. Días 2 a 5: reaccionar a una o dos historias. Si responde: mensaje privado útil, sin oferta. Sin respuesta en 2 semanas: dejar de seguir.</p>
     <p class="ux-empty" data-empty="radar_negocios" hidden>La primera lista de negocios se genera el lunes.</p>
     <div class="ux-scroll" data-draw="radar-negocios" data-source="radar_negocios"></div>
+  </div>
+</section>
+
+<section class="ux-page" id="linkedin" data-page="linkedin" hidden>
+  <div class="ux-block">
+    <h2 class="ux-h">LinkedIn · perfil de Domingo</h2>
+    <p class="ux-sub">Publicaciones para el perfil personal de Domingo (posicionarlo a él y, con él, a Urbantex). Domingo aprueba el texto; Coordinación le da «Publicar» y sale por Metricool. Separado del calendario de reels.</p>
+    <div data-draw="li-domingo" data-source="inventario_estado aprobaciones"></div>
   </div>
 </section>
 
@@ -1417,8 +1427,11 @@ window.EQ = (function(){
         let e = r.estado;
         if (e === "Grabado" || e === "En edición") e = "En producción";
         if (e === "Listo" || e === "Programado") e = "Video listo";
-        const g = listo(r.codigo, "guion"), c = listo(r.codigo, "caption");
-        if ((e === "Guion en revisión" || e === "Idea") && g && c) e = "Aprobado para grabar";
+        const esLi = /linkedin/i.test(r.formato || "");
+        const liOk = esLi && de(r.codigo, "caption").some(a => a.persona === "domingo" || a.persona === "coordinacion" || !a.persona);
+        const g = esLi ? liOk : listo(r.codigo, "guion"), c = esLi ? liOk : listo(r.codigo, "caption");
+        if (esLi && e !== "Publicado") e = liOk ? "Video listo" : "Guion en revisión";
+        else if ((e === "Guion en revisión" || e === "Idea") && g && c) e = "Aprobado para grabar";
         if (e !== "Publicado" && e !== "Video listo" && r.grabado && ["Aprobado para grabar", "Guion en revisión", "Idea"].includes(e)) e = "En producción";
         if (e !== "Publicado" && r.video_final && r.video_final.link) e = "Video listo";
         // Regla del 11 dic: las piezas sin video muestran su fecha propuesta (fecha_objetivo) en el calendario.
@@ -1471,7 +1484,7 @@ window.EQ = (function(){
     const s = dash.data("inventario_estado");
     el.replaceChildren();
     if (s.status !== "ok") { el.textContent = s.status === "error" ? "No se pudo cargar el calendario." : "—"; return; }
-    const rows = s.data.filter(r => r.fecha).sort((a, b) => toT(a.fecha) - toT(b.fecha) || String(a.codigo).localeCompare(String(b.codigo)));
+    const rows = s.data.filter(r => r.fecha && !/linkedin/i.test(r.formato || "")).sort((a, b) => toT(a.fecha) - toT(b.fecha) || String(a.codigo).localeCompare(String(b.codigo)));
     if (!rows.length) return;
     const today = new Date(); const tUTC = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
     const monday = (t) => { const d = new Date(t); const wd = (d.getUTCDay() + 6) % 7; return t - wd * DAY; };
@@ -1499,7 +1512,7 @@ window.EQ = (function(){
     const s = dash.data("inventario_estado");
     el.replaceChildren();
     if (s.status !== "ok") { el.textContent = s.status === "error" ? "No se pudo cargar el inventario." : "—"; return; }
-    const rows = s.data.filter(r => r.estado_actual !== "Por llenar");
+    const rows = s.data.filter(r => r.estado_actual !== "Por llenar" && !/linkedin/i.test(r.formato || ""));
     ESTADOS.forEach(st => {
       let items = rows.filter(r => r.estado_actual === st.k);
       items.sort((a, b) => (a.fecha ? toT(a.fecha) : 9e15) - (b.fecha ? toT(b.fecha) : 9e15));
@@ -1721,7 +1734,9 @@ window.EQ = (function(){
     const s = dash.data("inventario_estado"); if (s.status !== "ok") return;
     const ap = dash.data("aprobaciones"); const aps = ap.status === "ok" ? ap.data : [];
     const p = EQ.persona;
-    const vivas = s.data.filter(r => r.estado_actual !== "Publicado" && r.estado_actual !== "Por llenar").sort((a, b) => (a.fecha ? toT(a.fecha) : 9e15) - (b.fecha ? toT(b.fecha) : 9e15));
+    const esLi = r => /linkedin/i.test(r.formato || "");
+    const liPend = s.data.filter(r => esLi(r) && r.estado_actual !== "Publicado");
+    const vivas = s.data.filter(r => r.estado_actual !== "Publicado" && r.estado_actual !== "Por llenar" && !esLi(r)).sort((a, b) => (a.fecha ? toT(a.fecha) : 9e15) - (b.fecha ? toT(b.fecha) : 9e15));
     const mia = (r, t) => aps.some(a => a.codigo === r.codigo && a.tipo === t && a.persona === p);
     const sem = (() => { const t = new Date(); const d0 = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()); return [d0, d0 + 7 * 864e5]; })();
     const grupos = [];
@@ -1744,6 +1759,9 @@ window.EQ = (function(){
       grupos.push({t: "Falta algo", ic: "ti-alert-triangle", c: "falta", l: "Falta dato", items: vivas.filter(r => !listo(r) && r.estado_actual === "Video listo" && !r.caption_instagram)});
       grupos.push({t: "Esperando aprobación de guion", ic: "ti-hourglass", c: "neutro", l: "En revisión", items: vivas.filter(r => r.estado_actual === "Guion en revisión")});
     }
+    const irLi = {li: true};
+    if (p === "domingo") grupos.unshift(Object.assign({t: "LinkedIn: posts tuyos por aprobar", ic: "ti-brand-linkedin", c: "aprobar", l: "Aprobar texto", items: liPend.filter(r => !r.ok_caption)}, irLi));
+    if (p === "coordinacion") grupos.unshift(Object.assign({t: "LinkedIn: aprobados por Domingo, listos para publicar", ic: "ti-brand-linkedin", c: "publicar", l: "Publicar", items: liPend.filter(r => r.ok_caption && !r.publicar), pub: true}, irLi));
     const pend = grupos.reduce((n, g) => n + (g.c === "neutro" ? 0 : g.items.length), 0);
     const semana = vivas.filter(r => r.fecha && toT(r.fecha) >= sem[0] && toT(r.fecha) < sem[1]).length;
     const kp = E("div", "eq-kpis");
@@ -1763,11 +1781,49 @@ window.EQ = (function(){
           b.addEventListener("click", (e) => { e.stopPropagation(); b.disabled = true; EQ.accion({accion: "publicar", codigo: r.codigo}, "Listo: " + (r.titulo || r.codigo) + (r.fecha ? " se programa para el " + fechaCorta(r.fecha) + "." : " se programa en el próximo día libre.")); });
           card.appendChild(b);
         } else { const go = E("i", "ti ti-chevron-right go"); go.setAttribute("aria-hidden", "true"); card.appendChild(go); }
-        const abrir = () => select(r.codigo);
+        const abrir = () => { if (g.li) { const t = document.querySelector('[data-tab="linkedin"]'); if (t) t.click(); setTimeout(() => { const x = document.getElementById("li-" + r.codigo); if (x) x.scrollIntoView({behavior: "smooth"}); }, 150); } else select(r.codigo); };
         card.addEventListener("click", abrir); card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
         sec.appendChild(card);
       });
       el.appendChild(sec);
+    });
+  });
+  dash.draw("li-domingo", (el) => {
+    el.replaceChildren();
+    const s = dash.data("inventario_estado"); if (s.status !== "ok") { el.textContent = "—"; return; }
+    const rows = s.data.filter(r => /linkedin/i.test(r.formato || "")).sort((a, b) => String(a.fecha || a.fecha_objetivo || "9").localeCompare(String(b.fecha || b.fecha_objetivo || "9")));
+    if (!rows.length) { el.appendChild(E("p", "ux-empty", "Todavía no hay publicaciones para el perfil de Domingo.")); return; }
+    const p = EQP() ? EQ.persona : null;
+    rows.forEach(r => {
+      const card = E("div", "ux-card li-card"); card.id = "li-" + r.codigo;
+      const head = E("div", "li-head");
+      const st = r.estado_actual === "Publicado" ? "Publicado" : (r.publicar && r.publicar.programado) ? "Programado" : r.publicar ? "Aprobado para publicar" : r.ok_caption ? "Aprobado por Domingo" : "Esperando aprobación de Domingo";
+      head.append(E("span", "ux-chip " + (r.estado_actual === "Publicado" ? "ok" : r.ok_caption ? "sl" : "or"), st), E("b", null, " " + (r.titulo || r.codigo)), E("span", "ux-small", " · " + (r.fecha || r.fecha_objetivo ? fechaCorta(r.fecha || r.fecha_objetivo) : "Sin fecha") + " · 8:30 a. m. Caracas · " + r.codigo));
+      card.appendChild(head);
+      const body = E("div", "li-body");
+      body.appendChild(E("p", "li-text", r.texto_linkedin || "(sin texto)"));
+      const mat = safeDrive(r.material_link);
+      const img = E("p", "ux-small");
+      img.appendChild(document.createTextNode((r.material || "Foto: pendiente") + " "));
+      if (mat) { const a = E("a", "ux-link", /\/folders\/|\.(jpe?g|png)/i.test(mat) || !/\/file\//.test(mat) ? "Ver la foto" : "Ver el video de donde sale la foto"); a.href = mat; a.target = "_blank"; a.rel = "noopener noreferrer"; img.appendChild(a); }
+      body.appendChild(img);
+      if (r.nota) body.appendChild(E("p", "ux-small", r.nota));
+      card.appendChild(body);
+      const acts = E("div", "li-acts");
+      if (p && (p === "domingo" || p === "coordinacion") && r.estado_actual !== "Publicado") {
+        const mia = r.ok_caption;
+        const b = E("button", "eq-btn", mia ? "Quitar aprobación" : "Aprobar texto"); b.type = "button";
+        b.addEventListener("click", async () => { b.disabled = true; await EQ.accion({accion: mia ? "deshacer" : "aprobar", codigo: r.codigo, tipo: "caption"}, mia ? "Aprobación quitada." : "Aprobado."); b.disabled = false; });
+        acts.appendChild(b);
+      }
+      if (p === "coordinacion" && r.ok_caption && !r.publicar && r.estado_actual !== "Publicado") {
+        const b = E("button", "eq-btn", "Publicar"); b.type = "button";
+        b.addEventListener("click", async () => { b.disabled = true; await EQ.accion({accion: "publicar", codigo: r.codigo}, "Listo: se programa en LinkedIn en la siguiente revisión."); b.disabled = false; });
+        acts.appendChild(b);
+      }
+      if (p) { const e = E("button", "ux-ap-b", "Editar o comentar"); e.type = "button"; e.addEventListener("click", () => { const t = document.querySelector('[data-tab="calendario"]'); if (t) t.click(); setTimeout(() => select(r.codigo), 100); }); acts.appendChild(e); }
+      card.appendChild(acts);
+      el.appendChild(card);
     });
   });
   dash.draw("eq-historial", (el) => {

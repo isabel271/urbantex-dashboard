@@ -244,8 +244,9 @@ export async function accion(env, persona, b) {
     const res = await conPieza("Equipo · " + quien + ": " + (deshacer ? "canceló la publicación de " : "aprobó publicar ") + codigo, (r) => {
       if (deshacer) { r.publicar = null; return; }
       if (r.estado === "Publicado") return { error: "La pieza ya está publicada.", status: 409 };
-      const video = (r.video_final && r.video_final.link) || r.link_drive;
-      if (!linkDriveValido(video || "")) return { error: "Falta el video final en el Drive.", status: 409 };
+      const esLinkedin = /linkedin/i.test(r.formato || "");
+      const video = esLinkedin ? (r.material_link || null) : ((r.video_final && r.video_final.link) || r.link_drive);
+      if (!esLinkedin && !linkDriveValido(video || "")) return { error: "Falta el video final en el Drive.", status: 409 };
       r.publicar = { at: ahora(), by: quien, video };
     });
     if (!res.error) await registrar(env, persona, deshacer ? "Canceló la publicación" : "Aprobó publicar", codigo);
