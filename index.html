@@ -231,6 +231,8 @@ window.dash = (function(){
 .ux-pc:hover{border-color:var(--or)}
 .ux-pc.sel{outline:2px solid var(--or);outline-offset:1px}
 .ux-pc.hueco{background:transparent;border-style:dashed;color:var(--stone)}
+.ux-pc.prop{border-style:dashed;border-color:#e8a87c;background:#fffaf5}
+.ux-prop{display:inline-block;font-size:11px;font-weight:600;color:#b4531f;background:#fdeadc;border-radius:999px;padding:1px 7px;margin-left:4px}
 .ux-pc .ux-thumb{width:34px;border-radius:6px;font-size:12px}
 .ux-pc-m{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ux-pc-t{font-size:13px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -437,8 +439,8 @@ window.dash = (function(){
 
   <details class="ux-more" id="como-se-aprueba"><summary>Cómo se aprueba cada pieza</summary>
     <ul>
-      <li>Guion: lo revisan y aprueban Yeni y Domingo.</li>
-      <li>Captions y textos por red: los revisan y aprueban Yeni y Domingo.</li>
+      <li>Guion: lo aprueba Yeni (o Domingo). Basta una aprobación.</li>
+      <li>Captions y textos por red: los aprueba Yeni (o Domingo). Basta una aprobación.</li>
       <li>Video final: Domingo lo aprueba antes de publicar, cuando Gaby lo sube al Drive.</li>
       <li>Con el guion y los textos aprobados, la pieza pasa a «Aprobado para grabar».</li>
       <li>El botón de aprobar funciona en la versión de Claude para quien tiene acceso de edición. En la copia del equipo se ve, pero no se puede usar.</li>
@@ -1373,8 +1375,8 @@ window.EQ = (function(){
   ];
   const cls = (e) => e === "Por llenar" ? "st-hueco" : ((ESTADOS.find(x => x.k === e) || {}).c || "st-idea");
   const TIPOS = [
-    {t:"guion", label:"Guion", who:"Aprueban Yeni y Domingo"},
-    {t:"caption", label:"Captions y textos por red", who:"Aprueban Yeni y Domingo"},
+    {t:"guion", label:"Guion", who:"Basta una aprobación: Yeni o Domingo"},
+    {t:"caption", label:"Captions y textos por red", who:"Basta una aprobación: Yeni o Domingo"},
     {t:"video", label:"Video final", who:"Aprueba Domingo"}
   ];
   const dias = ["dom","lun","mar","mié","jue","vie","sáb"];
@@ -1408,7 +1410,8 @@ window.EQ = (function(){
         const l = de(c, t); if (!l.length) return false;
         if (l.some(a => !a.persona || a.persona === "coordinacion")) return true;
         if (t === "video") return l.some(a => a.persona === "domingo");
-        return l.some(a => a.persona === "yeni") && l.some(a => a.persona === "domingo");
+        // Regla del 14 dic: basta una aprobación (Yeni, Domingo o Coordinación) para guion y textos.
+        return true;
       };
       return (inventario || []).map(r => {
         let e = r.estado;
@@ -1439,7 +1442,7 @@ window.EQ = (function(){
   }
   function card(r){
     const hueco = r.estado_actual === "Por llenar";
-    const b = E("button", "ux-pc" + (hueco ? " hueco" : "") + (SEL === r.codigo ? " sel" : ""));
+    const b = E("button", "ux-pc" + (hueco ? " hueco" : "") + (r.fecha_propuesta ? " prop" : "") + (SEL === r.codigo ? " sel" : ""));
     b.type = "button";
     const rl = reelOf(r.link);
     if (rl) { const t = U.thumb(rl); const img = t.querySelector("img"); const box = E("span", "ux-thumb"); if (img) box.appendChild(img.cloneNode()); else box.textContent = "▶"; b.appendChild(box); }
@@ -1447,7 +1450,8 @@ window.EQ = (function(){
     const m = E("span", "ux-pc-m");
     m.appendChild(E("span", "ux-pc-t", r.titulo || "—"));
     const s = E("span", "ux-pc-s");
-    s.append(document.createTextNode(fechaCorta(r.fecha) + (r.fecha_propuesta ? " (propuesta)" : "") + (r.formato ? " · " + r.formato : "")));
+    s.append(document.createTextNode(fechaCorta(r.fecha) + (r.formato ? " · " + r.formato : "")));
+    if (r.fecha_propuesta) s.append(E("span", "ux-prop", "Fecha propuesta"));
     m.appendChild(s);
     const st = E("span", "ux-pc-s", r.estado_actual, ["inventario_estado", "estado_actual", 0]);
     st.removeAttribute("data-row"); st.setAttribute("data-where", "codigo=" + encodeURIComponent(r.codigo));
@@ -1725,8 +1729,8 @@ window.EQ = (function(){
     // Regla del 9 dic: solo los 3 guiones con prioridad (1-3) se muestran como pendientes; el resto espera en la lista.
     const prio = r => Number(r.prioridad) >= 1 && Number(r.prioridad) <= 3;
     const porPrio = (a, b) => Number(a.prioridad) - Number(b.prioridad);
-    const porAprobar = r => ["Guion en revisión", "Idea"].includes(r.estado_actual) && r.estado_actual !== "Idea" && (!mia(r, "guion") || !mia(r, "caption"));
-    if (p === "yeni" || p === "domingo") {
+    const porAprobar = r => r.estado_actual === "Guion en revisión" && (!r.ok_guion || !r.ok_caption);
+    if (p === "yeni") {
       grupos.push({t: "Prioridad: guiones por aprobar", ic: "ti-checks", c: "aprobar", l: "Aprobar guion", items: vivas.filter(r => prio(r) && porAprobar(r)).sort(porPrio)});
       grupos.push({t: "Otros guiones por aprobar", ic: "ti-file-text", c: "aprobar", l: "Aprobar guion", items: vivas.filter(r => !prio(r) && porAprobar(r))});
     }
