@@ -17,7 +17,7 @@ body{padding:16px}
 window.dash = (function(){
   const EQUIPO = !/github\.io$/.test(location.hostname);
   const BASE = window.URBANTEX_DATA_BASE || (EQUIPO ? "https://raw.githubusercontent.com/isabel271/urbantex-dashboard/main/data/" : "data/");
-  const IDS = ["equipo_comentarios","equipo_historial","inventario","aprobaciones","resumen","campanas","ads_diario","ads_semanal","ads_anuncios","reels","ranking","comentarios","competidores","competencia_temas","competencia_anuncios","competencia_organico","competencia_preguntas","competencia_huecos","mensaje_semanal","propuestas","proxima_campana","compromisos","piezas","radar_voces","radar_negocios","embudo","alertas","referencias"];
+  const IDS = ["equipo_comentarios","equipo_historial","inventario","aprobaciones","resumen","campanas","ads_diario","ads_semanal","ads_anuncios","reels","ranking","comentarios","competidores","competencia_temas","competencia_anuncios","competencia_organico","competencia_preguntas","competencia_huecos","mensaje_semanal","propuestas","proxima_campana","compromisos","piezas","radar_voces","radar_negocios","embudo","alertas","referencias","linkedin_perfil"];
   const raw = {}, failed = {}, calcs = {}, draws = {}, hooks = [];
   function data(id){
     if (calcs[id]) {
@@ -593,6 +593,11 @@ window.dash = (function(){
     <h2 class="ux-h">LinkedIn · perfil de Domingo</h2>
     <p class="ux-sub">Publicaciones para el perfil personal de Domingo (posicionarlo a él y, con él, a Urbantex). Domingo aprueba el texto; Coordinación le da «Publicar» y sale por Metricool. Separado del calendario de reels.</p>
     <div data-draw="li-domingo" data-source="inventario_estado aprobaciones"></div>
+  </div>
+  <div class="ux-block">
+    <h2 class="ux-h">Tu perfil: copiar y pegar</h2>
+    <p class="ux-sub">Domingo: antes del primer post (4 ene), deja tu perfil así. Toca «Copiar» y pégalo en LinkedIn. Lo haces tú, desde tu teléfono o tu computadora.</p>
+    <div data-draw="li-perfil" data-source="linkedin_perfil"></div>
   </div>
 </section>
 
@@ -1823,6 +1828,21 @@ window.EQ = (function(){
       }
       if (p) { const e = E("button", "ux-ap-b", "Editar o comentar"); e.type = "button"; e.addEventListener("click", () => { const t = document.querySelector('[data-tab="calendario"]'); if (t) t.click(); setTimeout(() => select(r.codigo), 100); }); acts.appendChild(e); }
       card.appendChild(acts);
+      el.appendChild(card);
+    });
+  });
+  dash.draw("li-perfil", (el) => {
+    el.replaceChildren();
+    const s = dash.data("linkedin_perfil"); if (s.status !== "ok" || !s.data.length) { el.textContent = "—"; return; }
+    s.data.slice().sort((a, b) => a.orden - b.orden).forEach(r => {
+      const card = E("div", "ux-card li-card");
+      const head = E("div", "li-head"); head.append(E("b", null, r.campo));
+      const b = E("button", "ux-ap-b", "Copiar"); b.type = "button"; b.style.marginLeft = "auto";
+      b.addEventListener("click", () => { const done = () => { b.textContent = "Copiado ✓"; setTimeout(() => b.textContent = "Copiar", 1800); };
+        if (navigator.clipboard) navigator.clipboard.writeText(r.texto).then(done, () => {}); });
+      if (!/^(Foto|Portada|Conexiones)/.test(r.campo)) head.appendChild(b); card.appendChild(head);
+      card.appendChild(E("p", "li-text", r.texto));
+      if (r.nota) card.appendChild(E("p", "ux-small", r.nota));
       el.appendChild(card);
     });
   });
