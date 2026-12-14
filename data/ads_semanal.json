@@ -80,6 +80,15 @@
    "gasto": 6.38,
    "conversaciones": 1,
    "costo_conv": 6.38
+  },
+  {
+   "clave": "2026-12-07|Feria · Dic",
+   "semana_inicio": "2026-12-07",
+   "periodo": "7–13 dic",
+   "campana": "Feria · Dic",
+   "gasto": 47.73,
+   "conversaciones": 35,
+   "costo_conv": 1.36
   }
  ]
 }
