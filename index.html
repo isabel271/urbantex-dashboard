@@ -1941,7 +1941,7 @@ window.EQ = (function(){
     if (mat) { const a = E("a", "ux-link", "Ver material o PDF"); a.href = mat; a.target = "_blank"; a.rel = "noopener noreferrer"; right.appendChild(a); }
     const drive = safeDrive(r.link_drive) || (r.video_final && safeDrive(r.video_final.link));
     const esCarr = /carrusel/i.test((r.formato || "") + (r.titulo || ""));
-    if (drive) { const a = E("a", "ux-link", esCarr ? "Ver las imágenes en el Drive" : "Ver el video en el Drive"); a.href = drive; a.target = "_blank"; a.rel = "noopener noreferrer"; right.appendChild(a); }
+    if (drive) { const a = E("a", "ux-link", /docs\.google\.com\/document/.test(drive) ? "Ver el guion (documento)" : esCarr ? "Ver las imágenes en el Drive" : "Ver el video en el Drive"); a.href = drive; a.target = "_blank"; a.rel = "noopener noreferrer"; right.appendChild(a); }
     g.appendChild(right);
     fi.appendChild(g);
 
