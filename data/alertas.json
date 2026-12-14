@@ -230,6 +230,13 @@
    "tipo": "Competencia: Pinchili con pauta fuerte",
    "mensaje": "Pinchili tiene 79 anuncios activos en su página principal (26 llegan a Venezuela), con tandas el 9, 11 y 12 dic, más 5 anuncios en la página «Pinchili China Service Ltd». La Biblioteca no devolvió el texto de ningún anuncio, por lo que gancho, oferta y temas de la competencia quedan «Sin datos».",
    "accion": null
+  },
+  {
+   "fecha": "2026-12-14",
+   "nivel": "Media",
+   "tipo": "Video con fecha pasada sin publicar: S-1223",
+   "mensaje": "S-1223 «Envío marítimo puerta a puerta» tenía fecha el 12 dic y estaba programado en Metricool, pero falló en Instagram, Facebook, TikTok y YouTube con el error «You have reached your Metricool account limit». El 11 dic, S-1211 tampoco salió en YouTube por el mismo límite. S-1217 (17 dic) y S-1219 (19 dic) dependen de Metricool.",
+   "accion": "Coordinación (PM): resolver el límite de Metricool antes del 17 dic y decidir la fecha nueva de S-1223 (días libres más cercanos: 22 y 26 dic). El Estratega no lo movió."
   }
  ]
 }

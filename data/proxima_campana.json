@@ -143,6 +143,42 @@
    "guion": "S-1211 · ficha en la pestaña Calendario",
    "responsable": "Coordinación (PM) prepara · Domingo aprueba",
    "estado": "Propuesta"
+  },
+  {
+   "semana": "2026-12-14",
+   "orden": 1,
+   "cuando": "Siguiente · desde el 15 dic (desde el 14 dic no hay campañas activas)",
+   "nombre": "Agenda de ferias · Dic-Ene",
+   "contenido_estado": "Ya publicado (3 dic)",
+   "contenido": "F02 «Agenda de ferias diciembre–marzo»",
+   "link": "https://www.instagram.com/reel/DggRNw5B_Yy/",
+   "objetivo": "Conversaciones de WhatsApp con el calendario de ferias (PDF de FERIAS). La pregunta de producto e inversión la hace el equipo a mano.",
+   "publico": "Venezuela (7 ciudades principales + Andes) · 30-65",
+   "presupuesto": "$7/día, 14 días ($98)",
+   "por_que": "F02 es el reel con mejores resultados del año: 2.170 vistas, 56 guardados, 28 compartidos y 12 comentarios, unas 10 veces la media de la cuenta.|«Feria · Dic» cerró el 13 dic con $99,00, 96 conversaciones a $1,03, 10 calificados, 4 llamadas y 5 cotizaciones; su última semana subió a $1,36, así que conviene cambiar de anuncio y mantener el flujo FERIAS.|FERIAS sigue siendo la llamada a la acción con más respuesta (33 comentarios en la lectura del 14 dic) y las 3 llamadas de la semana hablan de viajar a China en el primer trimestre.",
+   "meta": "Menos de $1,00 por conversación y al menos 1 llamada cada 8 conversaciones",
+   "condicion": "Requiere aprobación de Domingo. Si a los 7 días cuesta más de $1 por conversación y no hay llamadas agendadas, se reemplaza.",
+   "guion": "F02 · ficha en la pestaña Calendario",
+   "responsable": "Coordinación (PM) prepara · Domingo aprueba",
+   "estado": "Propuesta"
+  },
+  {
+   "semana": "2026-12-14",
+   "orden": 2,
+   "cuando": "Alternativa · desde el 5 ene",
+   "nombre": "Verificación · Ene",
+   "contenido_estado": "Por publicar (19 dic)",
+   "contenido": "S-1219 «Verificar la maquinaria antes de embarcarla»",
+   "link": null,
+   "objetivo": "Conversaciones de WhatsApp con la pregunta de producto e inversión a mano.",
+   "publico": "Venezuela (7 ciudades principales + Andes) · 30-65",
+   "presupuesto": "$7/día, 14 días ($98)",
+   "por_que": "Verificar al proveedor antes de pagar o embarcar aparece en 3 de 3 llamadas de la semana.|Ningún competidor muestra la verificación de maquinaria en sus anuncios (huecos del 7 y 14 dic).|Equipamiento industrial es rubro prioritario y el video ya está editado.|S-1211 (maquinaria) quedó por debajo de la media (338 vistas, 0 guardados), así que no se pauta.",
+   "meta": "Menos de $1,00 por conversación y al menos 1 llamada cada 8 conversaciones",
+   "condicion": "Solo si S-1219 supera la media de la cuenta en sus primeras 48 horas (unos 4 guardados y 2 comentarios), o si «Agenda de ferias» no se aprueba. Requiere aprobación de Domingo. Máximo 2 campañas a la vez.",
+   "guion": "S-1219 · ficha en la pestaña Calendario",
+   "responsable": "Coordinación (PM) prepara · Domingo aprueba",
+   "estado": "Propuesta"
   }
  ]
 }
