@@ -649,7 +649,7 @@ window.dash = (function(){
     <h2 class="ux-h">Crecimiento de seguidores</h2>
     <div data-draw="qf-crec" data-source="que_funciona"></div>
   </div>
-  <div class="ux-block">
+  <div class="ux-block" id="qf-publico-blk">
     <h2 class="ux-h">Público de Instagram</h2>
     <div class="qf-3" data-draw="qf-publico" data-source="que_funciona"></div>
   </div>
@@ -2002,7 +2002,7 @@ window.EQ = (function(){
   let QF_P = "90", QF_R = "ig", QF_M = "vistas";
   const qfDesde = d => { const m = d.find(r => r.tipo === "meta") || {}; if (QF_P === "90") return m.desde || "2000-01-01"; const h = new Date((m.hasta || "2026-12-17") + "T00:00:00"); h.setDate(h.getDate() - 29); return h.toISOString().slice(0, 10); };
   const qfPubs = (d, red) => d.filter(r => (red ? r.tipo === red : (QF_R === "ambas" ? (r.tipo === "ig" || r.tipo === "tiktok") : r.tipo === QF_R)) && r.fecha >= qfDesde(d));
-  const redrawQF = () => ["qf-ctrl", "qf-kpis", "qf-crec", "qf-temas", "qf-top", "qf-tabla"].forEach(k => dash.draw(k));
+  const redrawQF = () => ["qf-ctrl", "qf-kpis", "qf-crec", "qf-publico", "qf-temas", "qf-top", "qf-tabla"].forEach(k => dash.draw(k));
   const seg = (opts, cur, set) => { const w = U.el("div", "qf-seg"); opts.forEach(([k, l]) => { const b = U.el("button", cur === k ? "on" : "", l); b.type = "button"; b.addEventListener("click", () => { set(k); redrawQF(); }); w.append(b); }); return w; };
   dash.draw("qf-ctrl", el => {
     el.replaceChildren(); const d = QF(); if (!d) return;
@@ -2061,11 +2061,11 @@ window.EQ = (function(){
           wrap.append(box); });
         card.append(wrap);
       }
-      if (red === "tiktok") card.append(U.el("p", "ux-small", "Metricool solo tiene el historial de TikTok desde el 29 nov."));
       el.append(card);
     });
   });
   dash.draw("qf-publico", el => {
+    const blk = document.getElementById("qf-publico-blk"); if (blk) blk.hidden = QF_R === "tiktok";
     el.replaceChildren(); const d = QF(); if (!d) return;
     const bars = (titulo, items, mx) => { const c = U.el("div", "ux-card"); c.append(U.el("p", "ux-t", titulo)); items.forEach(([l, v]) => { const r = U.el("div", "qf-bar"); r.append(U.el("span", null, l)); const b = U.el("div", "ux-barrow"); const f = document.createElement("i"); f.style.width = Math.round(100 * v / mx) + "%"; b.append(f); r.append(b, U.el("b", null, pct(v))); c.append(r); }); return c; };
     const pa = d.filter(r => r.tipo === "pais").slice(0, 5);
@@ -2076,7 +2076,6 @@ window.EQ = (function(){
     const sp = U.el("div", "qf-split"); const col = {"Hombres": "#e8590c", "Mujeres": "#334155", "Sin dato": "#d9cfc4"};
     ge.forEach(r => { const i = document.createElement("i"); i.style.width = r.valor + "%"; i.style.background = col[r.nombre] || "#ccc"; sp.append(i); }); c3.append(sp);
     ge.forEach(r => { const row = U.el("div", "qf-leg"); const dot = U.el("span", "dot"); dot.style.background = col[r.nombre] || "#ccc"; row.append(dot, U.el("span", null, r.nombre), U.el("b", null, pct(r.valor))); c3.append(row); });
-    c3.append(U.el("p", "ux-small", "TikTok: Metricool no entrega el público de esta cuenta."));
     el.append(c3);
   });
   const MET_QF = () => (QF_R === "tiktok" ? [["vistas", "Vistas"], ["likes", "Me gusta"], ["compartidos", "Compartidos"]] : [["vistas", "Vistas"], ["guardados", "Guardados"], ["compartidos", "Compartidos"]]);
