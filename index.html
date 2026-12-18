@@ -104,6 +104,21 @@ window.dash = (function(){
 .ux-stats{display:flex;flex-wrap:wrap;gap:6px}
 .ux-stat{font-size:12px;background:var(--cream);border:1px solid var(--sand);border-radius:8px;padding:3px 8px;color:var(--txt2);font-variant-numeric:tabular-nums}
 .ux-stat b{color:var(--ink)}
+.qf-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.qf-seg{display:inline-flex;border:1px solid var(--sand);border-radius:999px;overflow:hidden;background:#fff}.qf-seg button{border:0;background:none;padding:7px 14px;font-size:13px;cursor:pointer}.qf-seg button.on{background:var(--ink);color:#fff}
+.qf-kpirow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}.qf-redlbl{grid-column:1/-1;margin:0;font-weight:600;font-size:13px;color:var(--txt2)}
+.qf-kpi{background:#fff;border:1px solid var(--sand);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}.qf-kpi .l{font-size:12.5px;color:var(--txt2)}.qf-kpi b{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.qf-kpi b.up{color:#15803d}.qf-kpi b.down{color:#b42318}.qf-kpi .s{font-size:12px;color:var(--txt2)}
+.qf-chart{padding:14px 16px}.qf-picoslbl{font-size:12px;color:var(--txt2);margin:8px 0 4px}.qf-picos{margin:0;padding-left:18px;font-size:13px;line-height:1.6}
+.qf-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.qf-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:800px){.qf-3,.qf-2,.qf-kpirow{grid-template-columns:1fr 1fr}}
+.qf-bar{display:grid;grid-template-columns:110px 1fr 52px;gap:8px;align-items:center;font-size:13px;margin:9px 0}.qf-bar b{text-align:right;font-variant-numeric:tabular-nums}.qf-bar-t{grid-template-columns:180px 1fr 60px}.qf-bar .ux-barrow{height:10px;border-radius:5px}.qf-bar .ux-barrow i{border-radius:5px}
+.qf-pyr{display:grid;grid-template-columns:1fr 54px 1fr;align-items:center;gap:6px;margin:7px 0;font-size:12px}.qf-pyr .e{text-align:center;color:var(--txt2)}.qf-pyr .l,.qf-pyr .r{display:flex;align-items:center;gap:6px}.qf-pyr .l{justify-content:flex-end}
+.qf-pyr i{display:block;height:12px;border-radius:3px;flex:none}.qf-pyr .l i{background:#e8590c}.qf-pyr .r i{background:#334155}.qf-pyr em{font-style:normal;font-variant-numeric:tabular-nums;min-width:50px;white-space:nowrap}.qf-pyr .l em{text-align:right}.qf-pyrh{font-weight:600;color:var(--txt2)}.qf-pyrh span:first-child{text-align:right}
+.qf-split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 12px}.qf-split i{display:block;height:100%}
+.qf-leg{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}.qf-leg b{margin-left:auto}.qf-leg .dot{width:10px;height:10px;border-radius:50%}
+.qf-pub{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--sand);color:var(--ink);text-decoration:none}.qf-pub .n{margin:0;font-size:13.5px;font-weight:500}.qf-pub b{font-size:13px;color:#c2410c;white-space:nowrap}
+.qf-th{width:40px;height:56px;border-radius:6px;background:var(--sand);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--txt2)}.qf-th img{width:100%;height:100%;object-fit:cover}
+.qf-concl{margin:0;padding-left:20px;font-size:15px;line-height:1.8}
 .ux-rkh{display:flex;align-items:baseline;gap:6px;margin-top:2px}.ux-rkh b{font-size:30px;font-weight:600;color:#c2410c;line-height:1;font-variant-numeric:tabular-nums}.ux-rkh span{font-size:13px;color:#c2410c}
 .ux-herosub{font-size:12px;color:var(--txt2);margin:0}
 .ux-inline{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--sand);padding-top:8px}.ux-inline b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
@@ -626,29 +641,28 @@ window.dash = (function(){
 
 <section class="ux-page" id="funciona" data-page="funciona" hidden>
   <div class="ux-block">
-    <h2 class="ux-h">Qué funciona</h2>
-    <p class="ux-sub" data-draw="qf-sub" data-source="que_funciona">—</p>
-    <div class="ux-grid" data-draw="qf-kpis" data-source="que_funciona"></div>
+    <div class="qf-ctrl" data-draw="qf-ctrl" data-source="que_funciona"></div>
+    <div class="qf-kpis" data-draw="qf-kpis" data-source="que_funciona"></div>
   </div>
   <div class="ux-block">
-    <h2 class="ux-h">Lo que dicen los números</h2>
-    <ul class="ux-ideas" data-draw="qf-lectura" data-source="que_funciona"></ul>
-  </div>
-  <div class="ux-block">
-    <h2 class="ux-h">Por tema · reels de Instagram</h2>
-    <p class="ux-sub">Promedio por reel. Las vistas dicen cuánto se movió; los guardados y compartidos, cuánto le sirvió a la gente.</p>
-    <div data-draw="qf-temas" data-source="que_funciona"></div>
+    <h2 class="ux-h">Crecimiento de seguidores</h2>
+    <div data-draw="qf-crec" data-source="que_funciona"></div>
   </div>
   <div class="ux-block">
     <h2 class="ux-h">Público de Instagram</h2>
-    <p class="ux-sub">Seguidores de @mingoguzman86 por país, edad y género (Metricool, diciembre).</p>
-    <div class="ux-grid2" data-draw="qf-publico" data-source="que_funciona"></div>
+    <div class="qf-3" data-draw="qf-publico" data-source="que_funciona"></div>
   </div>
   <div class="ux-block">
-    <h2 class="ux-h">Todo lo publicado desde el 1 nov</h2>
-    <p class="ux-sub">Instagram (reels y carruseles) y TikTok. Toca una columna para ordenar.</p>
-    <div class="ux-subtabs" data-draw="qf-red" data-source="que_funciona"></div>
-    <div class="ux-scroll" data-draw="qf-tabla" data-source="que_funciona"></div>
+    <h2 class="ux-h">Qué contenido funciona</h2>
+    <div data-draw="qf-temas" data-source="que_funciona"></div>
+    <div class="qf-2" data-draw="qf-top" data-source="que_funciona"></div>
+  </div>
+  <div class="ux-block">
+    <h2 class="ux-h">Conclusiones</h2>
+    <ol class="qf-concl" data-draw="qf-concl" data-source="que_funciona"></ol>
+  </div>
+  <div class="ux-block">
+    <details class="ux-hist"><summary>Ver todas las publicaciones</summary><div class="ux-scroll" data-draw="qf-tabla" data-source="que_funciona"></div></details>
   </div>
 </section>
 
@@ -1983,73 +1997,107 @@ window.EQ = (function(){
   const QF = () => { const s = dash.data("que_funciona"); return s.status === "ok" ? s.data : null; };
   const avg = a => a.length ? a.reduce((x, y) => x + (+y || 0), 0) / a.length : 0;
   const n0 = v => v == null ? "—" : Math.round(v).toLocaleString("es-VE");
-  let QF_RED = "ig", QF_SORT = "vistas";
-  dash.draw("qf-sub", el => { const d = QF(); if (!d) return; const m = d.find(r => r.tipo === "meta") || {}; el.textContent = "Periodo: " + (m.periodo || "—") + ". Datos de Metricool, actualizados el " + U.fecha(m.actualizado) + "."; });
+  const pct = v => String(Math.round(v * 10) / 10).replace(".", ",") + " %";
+  let QF_P = "90", QF_R = "ig", QF_M = "vistas";
+  const qfDesde = d => { const m = d.find(r => r.tipo === "meta") || {}; if (QF_P === "90") return m.desde || "2000-01-01"; const h = new Date((m.hasta || "2026-12-17") + "T00:00:00"); h.setDate(h.getDate() - 29); return h.toISOString().slice(0, 10); };
+  const qfPubs = (d, red) => d.filter(r => (red ? r.tipo === red : (QF_R === "ambas" ? (r.tipo === "ig" || r.tipo === "tiktok") : r.tipo === QF_R)) && r.fecha >= qfDesde(d));
+  const redrawQF = () => ["qf-ctrl", "qf-kpis", "qf-crec", "qf-temas", "qf-top", "qf-tabla"].forEach(k => dash.draw(k));
+  const seg = (opts, cur, set) => { const w = U.el("div", "qf-seg"); opts.forEach(([k, l]) => { const b = U.el("button", cur === k ? "on" : "", l); b.type = "button"; b.addEventListener("click", () => { set(k); redrawQF(); }); w.append(b); }); return w; };
+  dash.draw("qf-ctrl", el => {
+    el.replaceChildren(); const d = QF(); if (!d) return;
+    el.append(seg([["30", "Últimos 30 días"], ["90", "Últimos 3 meses"]], QF_P, v => QF_P = v), seg([["ig", "Instagram"], ["tiktok", "TikTok"], ["ambas", "Ambas"]], QF_R, v => QF_R = v));
+    const m = d.find(r => r.tipo === "meta") || {}; el.append(U.el("span", "ux-small", "Metricool · al " + U.fecha(m.hasta)));
+  });
   dash.draw("qf-kpis", el => {
     el.replaceChildren(); const d = QF(); if (!d) return;
-    const ig = d.filter(r => r.tipo === "ig"), tk = d.filter(r => r.tipo === "tiktok"), sg = d.find(r => r.tipo === "seguidores");
-    const card = (l, v, sub) => { const c = U.el("div", "ux-card ux-kpi"); c.append(U.el("span", "ux-k", l), U.el("span", "ux-big", v)); if (sub) c.append(U.el("span", "ux-chg", sub)); el.append(c); };
-    card("Publicaciones en Instagram", String(ig.length), ig.filter(r => r.formato === "Reel").length + " reels · " + ig.filter(r => r.formato !== "Reel").length + " carruseles");
-    card("Vistas en Instagram", n0(ig.reduce((a, r) => a + (r.vistas || 0), 0)), "promedio " + n0(avg(ig.filter(r => r.formato === "Reel").map(r => r.vistas))) + " por reel");
-    card("Vistas en TikTok", n0(tk.reduce((a, r) => a + (r.vistas || 0), 0)), tk.length + " videos · promedio " + n0(avg(tk.map(r => r.vistas))));
-    if (sg) card("Seguidores en Instagram", n0(sg.fin), (sg.fin - sg.inicio >= 0 ? "+" : "") + (sg.fin - sg.inicio) + " desde el " + U.fecha(sg.inicio_fecha));
+    const reds = QF_R === "ambas" ? ["ig", "tiktok"] : [QF_R], desde = qfDesde(d);
+    reds.forEach(red => {
+      const row = U.el("div", "qf-kpirow"); if (reds.length > 1) row.append(U.el("p", "qf-redlbl", red === "ig" ? "Instagram" : "TikTok"));
+      const sg = d.find(r => r.tipo === "seguidores" && r.red === red) || {};
+      const cr = d.filter(r => r.tipo === "crec" && r.red === red && r.fecha >= desde);
+      let neto, sub;
+      if (red === "ig") { neto = cr.reduce((a, r) => a + (r.ganados || 0) - (r.perdidos || 0), 0); sub = "en el periodo"; }
+      else { const con = cr.filter(r => r.seguidores); neto = con.length ? sg.actual - con[0].seguidores : null; sub = "desde el " + U.fecha(con.length ? con[0].fecha : sg.desde); }
+      const pubs = qfPubs(d, red);
+      const card = (l, v, sb, cls) => { const c = U.el("div", "qf-kpi"); c.append(U.el("span", "l", l), U.el("b", cls || "", v)); if (sb) c.append(U.el("span", "s", sb)); row.append(c); };
+      card("Seguidores", n0(sg.actual));
+      card("Crecimiento", neto == null ? "—" : (neto >= 0 ? "+" : "") + n0(neto), sub, neto > 0 ? "up" : neto < 0 ? "down" : "");
+      card("Vistas", n0(pubs.reduce((a, r) => a + (r.vistas || 0), 0)), "promedio " + n0(avg(pubs.map(r => r.vistas))));
+      card("Publicaciones", String(pubs.length), red === "ig" ? pubs.filter(r => r.formato === "Reel").length + " reels · " + pubs.filter(r => r.formato !== "Reel").length + " carruseles" : "videos");
+      el.append(row);
+    });
   });
-  dash.draw("qf-temas", el => {
+  const pubNear = (d, red, fecha) => { const f = new Date(fecha + "T00:00:00"); return d.filter(r => r.tipo === red && r.fecha).map(r => ({r, dd: (f - new Date(r.fecha + "T00:00:00")) / 864e5})).filter(x => x.dd >= 0 && x.dd <= 2).sort((a, b) => a.dd - b.dd).map(x => x.r)[0]; };
+  dash.draw("qf-crec", el => {
     el.replaceChildren(); const d = QF(); if (!d) return;
-    const ig = d.filter(r => r.tipo === "ig" && r.formato === "Reel");
-    const temas = [...new Set(ig.map(r => r.tema))].map(t => { const g = ig.filter(r => r.tema === t); return {t, n: g.length, v: avg(g.map(r => r.vistas)), u: avg(g.map(r => (r.guardados || 0) + (r.compartidos || 0)))}; }).sort((a, b) => b.v - a.v);
-    const mv = Math.max(...temas.map(x => x.v)), mu = Math.max(...temas.map(x => x.u));
-    const t = U.el("table", "ux-rtbl"); const hr = document.createElement("tr");
-    ["Tema", "Reels", "Vistas promedio", "Guardados + compartidos promedio"].forEach((h, i) => { const th = U.el("th", null, h); th.style.cursor = "default"; if (i > 1) th.style.width = "32%"; hr.append(th); });
-    const th = document.createElement("thead"); th.append(hr); t.append(th); const tb = document.createElement("tbody");
-    const barCell = (v, m, txt) => { const td = U.el("td"); const w = U.el("div"); w.style.display = "flex"; w.style.alignItems = "center"; w.style.gap = "8px"; const b = U.el("div", "ux-barrow"); b.style.flex = "1"; const f = document.createElement("i"); f.style.width = Math.round(100 * v / (m || 1)) + "%"; b.append(f); const sp = U.el("b", null, txt); sp.style.minWidth = "48px"; sp.style.textAlign = "right"; w.append(b, sp); td.append(w); return td; };
-    temas.forEach(x => { const tr = document.createElement("tr"); tr.append(U.el("td", null, x.t), U.el("td", null, String(x.n)), barCell(x.v, mv, n0(x.v)), barCell(x.u, mu, x.u.toFixed(1).replace(".", ","))); tb.append(tr); });
-    t.append(tb); el.append(t);
+    const reds = QF_R === "ambas" ? ["ig", "tiktok"] : [QF_R], desde = qfDesde(d), NS = "http://www.w3.org/2000/svg";
+    reds.forEach(red => {
+      const cr = d.filter(r => r.tipo === "crec" && r.red === red && r.fecha >= desde).sort((a, b) => a.fecha.localeCompare(b.fecha));
+      const card = U.el("div", "ux-card qf-chart"); if (reds.length > 1) card.append(U.el("p", "qf-redlbl", red === "ig" ? "Instagram" : "TikTok"));
+      const vals = cr.map(r => red === "ig" ? (r.ganados || 0) - (r.perdidos || 0) : (r.neto == null ? 0 : r.neto));
+      if (!cr.length) { card.append(U.el("p", "ux-small", "Sin datos en este periodo.")); el.append(card); return; }
+      const W = 900, H = 200, P = 28, mp = Math.max(1, ...vals), mn = Math.max(0, ...vals.map(v => -v)), bw = (W - 2 * P) / cr.length, sc = (H - 30) / (mp + mn), y0 = 24 + mp * sc;
+      const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 36)); svg.style.width = "100%";
+      const ln = document.createElementNS(NS, "line"); [["x1", P], ["x2", W - P], ["y1", y0], ["y2", y0], ["stroke", "#d9cfc4"]].forEach(([k, v]) => ln.setAttribute(k, v)); svg.append(ln);
+      cr.forEach((r, i) => { const v = vals[i], rc = document.createElementNS(NS, "rect"); const h = Math.max(1, Math.abs(v) * sc); rc.setAttribute("x", P + i * bw + bw * 0.15); rc.setAttribute("width", Math.max(1, bw * 0.7)); rc.setAttribute("y", v >= 0 ? y0 - h : y0); rc.setAttribute("height", h); rc.setAttribute("fill", v >= 0 ? "#e8590c" : "#9aa5b1"); rc.setAttribute("rx", "1.5"); const tt = document.createElementNS(NS, "title"); tt.textContent = U.fecha(r.fecha) + ": " + (v >= 0 ? "+" : "") + v; rc.append(tt); svg.append(rc); });
+      const lbl = (x, y, t, anchor) => { const tx = document.createElementNS(NS, "text"); tx.setAttribute("x", x); tx.setAttribute("y", y); tx.setAttribute("font-size", "12"); tx.setAttribute("fill", "#6b6158"); if (anchor) tx.setAttribute("text-anchor", anchor); tx.textContent = t; svg.append(tx); };
+      lbl(P, H + 30, U.fecha(cr[0].fecha)); lbl(W - P, H + 30, U.fecha(cr[cr.length - 1].fecha), "end");
+      const picos = vals.map((v, i) => [v, i]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 3);
+      picos.forEach(([v, i]) => { const x = P + i * bw + bw / 2; const t = document.createElementNS(NS, "text"); t.setAttribute("x", x); t.setAttribute("y", y0 - v * sc - 6); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "13"); t.setAttribute("font-weight", "700"); t.setAttribute("fill", "#c2410c"); t.textContent = "+" + v; svg.append(t); });
+      card.append(svg);
+      const ul = U.el("ul", "qf-picos");
+      picos.forEach(([v, i]) => { const r = cr[i], pb = pubNear(d, red, r.fecha); const li = U.el("li"); li.append(U.el("b", null, "+" + v + " · " + U.fecha(r.fecha)), document.createTextNode(pb ? " — publicaste «" + pb.nombre + "»" : "")); ul.append(li); });
+      if (picos.length) { card.append(U.el("p", "qf-picoslbl", "Días con más seguidores nuevos")); card.append(ul); }
+      if (red === "tiktok") card.append(U.el("p", "ux-small", "Metricool solo tiene el historial de TikTok desde el 29 nov."));
+      el.append(card);
+    });
   });
   dash.draw("qf-publico", el => {
     el.replaceChildren(); const d = QF(); if (!d) return;
-    const box = (titulo, items, mx) => { const c = U.el("div", "ux-card"); c.append(U.el("p", "ux-t", titulo)); items.forEach(([l, v, sub]) => { const r = U.el("div"); r.style.margin = "8px 0"; const top = U.el("div"); top.style.display = "flex"; top.style.justifyContent = "space-between"; top.style.fontSize = "13px"; top.append(U.el("span", null, l), U.el("b", null, String(v).replace(".", ",") + " %")); const b = U.el("div", "ux-barrow"); const f = document.createElement("i"); f.style.width = Math.round(100 * v / mx) + "%"; b.append(f); r.append(top, b); c.append(r); }); return c; };
-    const pa = d.filter(r => r.tipo === "pais").slice(0, 7);
-    el.append(box("País", pa.map(r => [r.nombre, r.valor]), Math.max(...pa.map(r => r.valor))));
-    const ed = ["18-24", "25-34", "35-44", "45-54", "55-64", "65+"].map(e => { const g = d.filter(r => r.tipo === "edad" && r.nombre === e); const h = (g.find(r => r.grupo === "Hombres") || {}).valor || 0, m = (g.find(r => r.grupo === "Mujeres") || {}).valor || 0; return [e + " años", Math.round((h + m) * 10) / 10]; });
-    const c2 = box("Edad (hombres y mujeres)", ed, Math.max(...ed.map(x => x[1])));
-    const ge = d.filter(r => r.tipo === "genero"); if (ge.length) c2.append(U.el("p", "ux-small", ge.map(r => r.nombre + " " + String(r.valor).replace(".", ",") + " %").join(" · ")));
-    el.append(c2);
+    const bars = (titulo, items, mx) => { const c = U.el("div", "ux-card"); c.append(U.el("p", "ux-t", titulo)); items.forEach(([l, v]) => { const r = U.el("div", "qf-bar"); r.append(U.el("span", null, l)); const b = U.el("div", "ux-barrow"); const f = document.createElement("i"); f.style.width = Math.round(100 * v / mx) + "%"; b.append(f); r.append(b, U.el("b", null, pct(v))); c.append(r); }); return c; };
+    const pa = d.filter(r => r.tipo === "pais").slice(0, 5);
+    el.append(bars("Dónde están", pa.map(r => [r.nombre, r.valor]), Math.max(...pa.map(r => r.valor))));
+    const eds = ["65+", "55-64", "45-54", "35-44", "25-34", "18-24"], g = (e, gr) => ((d.find(r => r.tipo === "edad" && r.nombre === e && r.grupo === gr) || {}).valor || 0);
+    const mx = Math.max(...eds.map(e => Math.max(g(e, "Hombres"), g(e, "Mujeres"))));
+    const c = U.el("div", "ux-card"); c.append(U.el("p", "ux-t", "Edad y sexo"));
+    const hd = U.el("div", "qf-pyr qf-pyrh"); hd.append(U.el("span", null, "Hombres"), U.el("span"), U.el("span", null, "Mujeres")); c.append(hd);
+    eds.forEach(e => { const row = U.el("div", "qf-pyr"); const L = U.el("div", "l"), R = U.el("div", "r"); const bl = document.createElement("i"); bl.style.width = Math.max(2, Math.round(80 * g(e, "Hombres") / mx)) + "px"; const br = document.createElement("i"); br.style.width = Math.max(2, Math.round(80 * g(e, "Mujeres") / mx)) + "px"; L.append(U.el("em", null, pct(g(e, "Hombres"))), bl); R.append(br, U.el("em", null, pct(g(e, "Mujeres")))); row.append(L, U.el("span", "e", e), R); c.append(row); });
+    el.append(c);
+    const ge = d.filter(r => r.tipo === "genero"), c3 = U.el("div", "ux-card"); c3.append(U.el("p", "ux-t", "Sexo"));
+    const sp = U.el("div", "qf-split"); const col = {"Hombres": "#e8590c", "Mujeres": "#334155", "Sin dato": "#d9cfc4"};
+    ge.forEach(r => { const i = document.createElement("i"); i.style.width = r.valor + "%"; i.style.background = col[r.nombre] || "#ccc"; sp.append(i); }); c3.append(sp);
+    ge.forEach(r => { const row = U.el("div", "qf-leg"); const dot = U.el("span", "dot"); dot.style.background = col[r.nombre] || "#ccc"; row.append(dot, U.el("span", null, r.nombre), U.el("b", null, pct(r.valor))); c3.append(row); });
+    c3.append(U.el("p", "ux-small", "TikTok: Metricool no entrega el público de esta cuenta."));
+    el.append(c3);
   });
-  dash.draw("qf-lectura", el => {
+  const MET_QF = () => (QF_R === "tiktok" ? [["vistas", "Vistas"], ["likes", "Me gusta"], ["compartidos", "Compartidos"]] : [["vistas", "Vistas"], ["guardados", "Guardados"], ["compartidos", "Compartidos"]]);
+  dash.draw("qf-temas", el => {
     el.replaceChildren(); const d = QF(); if (!d) return;
-    const L = [
-      ["Casos reales", "Son los reels que más se ven y se comparten: «Cuando una orden cambia» (2.380 vistas, también fue anuncio) y el capítulo 3/3 de la fábrica venezolana (1.434 vistas, 15 compartidos). Contar un caso con nombre y final funciona mejor que explicar el servicio."],
-      ["Ferias", "Es el tema que más se guarda, pero por una sola pieza: «Ferias de diciembre a marzo · guarda esto» (56 guardados, 28 compartidos). Las demás de ferias quedan en 140 a 579 vistas. Funciona la lista útil para guardar, no la feria en general."],
-      ["Criterio de compra", "Molde, «premium», bajar el precio, la misma máquina más barata: un piso estable de 400 a 1.350 vistas, pero se guardan poco. En TikTok, «bajar el precio» fue el video más visto (2.135)."],
-      ["Cómo trabajamos", "Lo que explica el servicio (envío marítimo, por qué decimos que no, cómo buscamos fábricas) es lo más flojo: 342 vistas en promedio y casi nada guardado."],
-      ["Lo personal", "Los carruseles personales de Domingo alcanzan más que la mayoría de los reels (1.582 a 2.889 vistas). La cara y la historia de Domingo atraen; conviene usarlas para llevar a los casos y las ferias."],
-      ["El público", "Tres de cada cuatro seguidores están en Venezuela, 6 de cada 10 son hombres y el grueso tiene entre 35 y 54 años: coincide con el cliente ideal (empresario de 40 a 60)."]
-    ];
-    L.forEach(([t, x]) => { const li = U.el("li"); li.append(U.el("small", null, t), document.createTextNode(x)); el.append(li); });
-    const nt = U.el("li"); nt.append(U.el("small", null, "Límites"), document.createTextNode("Metricool no entrega el público de TikTok (edad, país) para esta cuenta ni el texto de sus comentarios: para ver qué se repite allá hay que leerlos en la app.")); el.append(nt);
+    const mets = MET_QF(); if (!mets.some(m => m[0] === QF_M)) QF_M = "vistas";
+    el.append(seg(mets, QF_M, v => QF_M = v));
+    const pubs = qfPubs(d), temas = [...new Set(pubs.map(r => r.tema))].map(t => { const g = pubs.filter(r => r.tema === t); return {t, n: g.length, v: avg(g.map(r => r[QF_M]))}; }).sort((a, b) => b.v - a.v);
+    const mx = Math.max(1, ...temas.map(x => x.v)), box = U.el("div", "ux-card");
+    box.append(U.el("p", "ux-small", "Promedio por publicación"));
+    temas.forEach(x => { const r = U.el("div", "qf-bar qf-bar-t"); r.append(U.el("span", null, x.t + " (" + x.n + ")")); const b = U.el("div", "ux-barrow"); const f = document.createElement("i"); f.style.width = Math.round(100 * x.v / mx) + "%"; b.append(f); r.append(b, U.el("b", null, x.v >= 10 ? n0(x.v) : String(Math.round(x.v * 10) / 10).replace(".", ","))); box.append(r); });
+    el.append(box);
   });
-  dash.draw("qf-red", el => {
+  dash.draw("qf-top", el => {
+    el.replaceChildren(); const d = QF(); if (!d) return;
+    const pubs = qfPubs(d).filter(r => r[QF_M] != null).sort((a, b) => (b[QF_M] || 0) - (a[QF_M] || 0)), lbl = (MET_QF().find(m => m[0] === QF_M) || [, "Vistas"])[1].toLowerCase();
+    const lista = (t, rs) => { const c = U.el("div", "ux-card"); c.append(U.el("p", "ux-t", t)); rs.forEach(r => { const row = U.el("a", "qf-pub"); if (typeof r.link === "string" && /^https:\/\/(www\.)?(instagram|tiktok)\.com\//.test(r.link)) { row.href = r.link; row.target = "_blank"; row.rel = "noopener noreferrer"; } const th = U.el("div", "qf-th"); if (typeof r.miniatura === "string" && r.miniatura.startsWith("data:image/")) { const im = document.createElement("img"); im.src = r.miniatura; im.alt = ""; th.append(im); } else th.textContent = r.tipo === "tiktok" ? "♪" : "▶"; const mid = U.el("div"); mid.append(U.el("p", "n", r.nombre), U.el("p", "ux-small", U.fecha(r.fecha) + " · " + r.tema + (r.tipo === "tiktok" && QF_R === "ambas" ? " · TikTok" : ""))); row.append(th, mid, U.el("b", null, n0(r[QF_M]) + " " + lbl)); c.append(row); }); return c; };
+    el.append(lista("Las 3 mejores", pubs.slice(0, 3)), lista("Las 3 más flojas", pubs.slice(-3).reverse()));
+  });
+  dash.draw("qf-concl", el => {
     el.replaceChildren();
-    [["ig", "Instagram"], ["tiktok", "TikTok"]].forEach(([k, l]) => { const b = U.el("button", "ux-subtab" + (QF_RED === k ? " on" : ""), l); b.type = "button"; b.addEventListener("click", () => { QF_RED = k; dash.draw("qf-red"); dash.draw("qf-tabla"); }); el.append(b); });
+    ["Los casos reales con nombre y final son lo que más se comparte.", "Las listas útiles para guardar (ferias por fecha) son lo que más se guarda; las ferias en general, no.", "Explicar el servicio es lo que menos funciona; lo personal de Domingo atrae más que la mayoría de los reels."].forEach(t => el.append(U.el("li", null, t)));
   });
   dash.draw("qf-tabla", el => {
     el.replaceChildren(); const d = QF(); if (!d) return;
-    const rows = d.filter(r => r.tipo === QF_RED).sort((a, b) => QF_SORT === "fecha" ? String(b.fecha).localeCompare(String(a.fecha)) : (+b[QF_SORT] || 0) - (+a[QF_SORT] || 0));
-    const cols = QF_RED === "ig" ? [["fecha","Publicación"],["vistas","Vistas"],["guardados","Guardados"],["compartidos","Compartidos"],["comentarios","Comentarios"],["seg_promedio","Seg. vistos"]] : [["fecha","Video"],["vistas","Vistas"],["likes","Me gusta"],["compartidos","Compartidos"],["comentarios","Comentarios"],["duracion","Duración (s)"]];
+    const rows = qfPubs(d).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
     const t = U.el("table", "ux-rtbl"), hr = document.createElement("tr");
-    cols.forEach(([f, l]) => { const th = U.el("th", QF_SORT === f ? "on" : "", l); th.style.cursor = "pointer"; th.addEventListener("click", () => { QF_SORT = f; dash.draw("qf-tabla"); }); hr.append(th); });
-    const th = document.createElement("thead"); th.append(hr); t.append(th);
-    const mx = {}; cols.slice(1).forEach(([f]) => mx[f] = Math.max(0, ...rows.map(r => +r[f] || 0)));
-    const tb = document.createElement("tbody");
-    rows.forEach(r => {
-      const tr = document.createElement("tr"), c0 = U.el("td"), a = document.createElement("a"); a.className = "tt"; a.textContent = r.nombre || "—"; a.style.color = "var(--ink)"; a.style.fontWeight = "500"; a.style.textDecoration = "none";
-      if (typeof r.link === "string" && /^https:\/\/(www\.)?(instagram|tiktok)\.com\//.test(r.link)) { a.href = r.link; a.target = "_blank"; a.rel = "noopener noreferrer"; }
-      c0.append(a, U.el("div", "ux-small", U.fecha(r.fecha) + (r.formato ? " · " + r.formato : "") + (r.tema ? " · " + r.tema : "") + (r.nota ? " · " + r.nota : "")));
-      tr.append(c0);
-      cols.slice(1).forEach(([f]) => { const v = r[f]; tr.append(U.el("td", (v != null && +v > 0 && +v === mx[f] && f !== "duracion") ? "best" : "", v == null ? "—" : (f === "seg_promedio" ? (+v).toFixed(1).replace(".", ",") : n0(v)))); });
-      tb.append(tr);
-    });
+    ["Publicación", "Red", "Vistas", "Guardados", "Compartidos", "Comentarios"].forEach(h => { const th = U.el("th", null, h); th.style.cursor = "default"; hr.append(th); });
+    const th = document.createElement("thead"); th.append(hr); t.append(th); const tb = document.createElement("tbody");
+    rows.forEach(r => { const tr = document.createElement("tr"), c0 = U.el("td"); c0.append(U.el("div", null, r.nombre), U.el("div", "ux-small", U.fecha(r.fecha) + " · " + (r.formato || "") + " · " + r.tema)); tr.append(c0, U.el("td", null, r.tipo === "ig" ? "IG" : "TikTok")); ["vistas", "guardados", "compartidos", "comentarios"].forEach(f => tr.append(U.el("td", null, r[f] == null ? "—" : n0(r[f])))); tb.append(tr); });
     t.append(tb); el.append(t);
   });
   dash.draw("eq-historial", (el) => {
