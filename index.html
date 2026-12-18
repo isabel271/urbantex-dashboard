@@ -104,6 +104,31 @@ window.dash = (function(){
 .ux-stats{display:flex;flex-wrap:wrap;gap:6px}
 .ux-stat{font-size:12px;background:var(--cream);border:1px solid var(--sand);border-radius:8px;padding:3px 8px;color:var(--txt2);font-variant-numeric:tabular-nums}
 .ux-stat b{color:var(--ink)}
+.ux-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:2px 0}
+.ux-kpi{background:var(--cream);border:1px solid var(--sand);border-radius:10px;padding:7px 9px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.ux-kpi b{font-size:19px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.ux-kpi span{font-size:11px;color:var(--txt2)}
+.ux-kpi.hi{background:#fff1e8;border-color:#f3c3a5}.ux-kpi.hi b{color:#c2410c}
+.ux-acts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+.ux-act{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--sand);background:#fff;font-weight:600;font-size:13.5px;color:var(--ink);text-decoration:none}
+.ux-act.main{background:#e8590c;border-color:#e8590c;color:#fff}
+.ux-act:hover{filter:brightness(.96)}
+.ux-hist{border:1px solid var(--sand);border-radius:10px;padding:8px 12px;background:#fffdf9}
+.ux-hist[open] > .ux-fi-g{margin-top:10px}
+.ux-hist summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--txt2)}
+.ux-hist > p{white-space:pre-wrap;font-size:13px;line-height:1.5;margin:8px 0 0}
+.ux-flag{font-size:12px;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:3px 10px;align-self:flex-start}
+.ux-sortbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.ux-sortbar button{border:1px solid var(--sand);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.ux-sortbar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ux-barrow{height:6px;border-radius:3px;background:var(--sand);overflow:hidden}.ux-barrow i{display:block;height:100%;background:#e8590c;border-radius:3px}
+.ux-topics{display:flex;flex-direction:column;gap:8px}
+.ux-topic{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--sand);border-radius:12px;padding:10px 14px}
+.ux-topic .n{font-size:20px;font-weight:700;color:#c2410c;text-align:right;font-variant-numeric:tabular-nums;line-height:1.2}
+.ux-topic .t{font-weight:600;font-size:14px;margin:0 0 6px}
+.ux-topic .idea{display:inline-block;font-size:12.5px;background:#fff1e8;color:#9a3412;border-radius:8px;padding:4px 9px;margin-top:6px}
+.ux-topic details{margin-top:4px}.ux-topic summary{cursor:pointer;font-size:12px;color:var(--txt2)}
+.ux-topic details p{font-size:12.5px;color:var(--txt2);margin:6px 0 0;line-height:1.45}
 .ux-camp{border-left:6px solid var(--ok)}
 .ux-prop{padding:0;overflow:hidden;gap:0}
 .ux-prop .band{height:6px;background:var(--or)}
@@ -497,7 +522,7 @@ window.dash = (function(){
   </div>
   <div class="ux-block" id="reels-galeria">
     <h2 class="ux-h">Todos los reels del mes</h2>
-    <p class="ux-sub">Instagram, últimos 30 días, de más a menos vistas.</p>
+    <p class="ux-sub">Instagram, últimos 30 días. Ordena por la métrica que quieras comparar.</p>
     <div class="ux-grid3" data-draw="galeria" data-source="reels"></div>
     <details class="ux-more"><summary>Ver tabla completa</summary>
       <div class="ux-scroll"><table class="ux-tbl" data-source="reels" data-row-key="fecha,reel">
@@ -514,7 +539,7 @@ window.dash = (function(){
   <div class="ux-block" id="comentarios">
     <h2 class="ux-h">Lo que más pregunta la gente</h2>
     <p class="ux-empty" data-empty="comentarios" hidden>Se llena el lunes con los comentarios de Instagram agrupados por tema.</p>
-    <div class="ux-grid2" data-draw="comentarios" data-source="comentarios"></div>
+    <div data-draw="comentarios" data-source="comentarios"></div>
   </div>
 </section>
 
@@ -818,6 +843,21 @@ function reelFor(r){
   const m = rs.data.find(x => x.link === r.link);
   return m ? Object.assign({}, r, {miniatura: m.miniatura}) : r;
 }
+function reelStats(r){
+  const rs = dash.data("reels");
+  if (rs.status !== "ok" || !r || !r.link) return null;
+  return rs.data.find(x => x.link === r.link) || null;
+}
+function kpis(m, hi){
+  const box = U.el("div", "ux-kpis");
+  [["vistas","Vistas"],["guardados","Guardados"],["compartidos","Compartidos"],["comentarios","Comentarios"],["seguidores","Seguidores"]].forEach(([k, l]) => {
+    if (m[k] == null) return;
+    const d = U.el("div", "ux-kpi" + (hi === k ? " hi" : ""));
+    d.append(U.el("b", null, U.fmt(m[k], "int")), U.el("span", null, l));
+    box.appendChild(d);
+  });
+  return box;
+}
 function rankCard(r, i, big){
   const c = U.el("div", big ? "" : "ux-card");
   c.style.display = "flex"; c.style.flexDirection = "column"; c.style.gap = "10px";
@@ -827,7 +867,9 @@ function rankCard(r, i, big){
   const head = U.el("div", "ux-row"); head.style.alignItems = "center";
   if (!big) head.append(U.el("span", "ux-num", String(r.posicion)));
   head.append(U.el("p", "ux-t", r.contenido, ["ranking", "contenido", i]));
-  info.append(head, U.el("p", "ux-small", r.metrica, ["ranking", "metrica", i]));
+  const m = reelStats(r);
+  info.append(head);
+  if (m) info.append(kpis(m)); else info.append(U.el("p", "ux-small", r.metrica, ["ranking", "metrica", i]));
   const a = U.link(r.link, "Ver en Instagram ↗"); if (a) info.append(a);
   row.append(info);
   c.append(row, U.el("p", "ux-p", r.por_que, ["ranking", "por_que", i]));
@@ -849,17 +891,28 @@ dash.draw("ranking", el => {
   rows.filter(r => String(r.fecha) === f).sort((a, b) => a.posicion - b.posicion).forEach(r => el.appendChild(rankCard(r, s.data.indexOf(r), false)));
 });
 
+let GAL_SORT = "vistas";
 dash.draw("galeria", el => {
   const s = dash.data("reels"); el.replaceChildren();
   if (s.status !== "ok") return;
-  s.data.slice().filter(r => r.vistas != null).sort((a, b) => b.vistas - a.vistas).forEach(r => {
+  const bar = U.el("div", "ux-sortbar"); bar.style.gridColumn = "1/-1";
+  [["vistas","Más vistas"],["guardados","Más guardados"],["compartidos","Más compartidos"],["comentarios","Más comentarios"],["seguidores","Más seguidores"],["fecha","Más recientes"]].forEach(([k, l]) => {
+    const b = U.el("button", GAL_SORT === k ? "on" : "", l); b.type = "button";
+    b.addEventListener("click", () => { GAL_SORT = k; dash.draw("galeria"); });
+    bar.appendChild(b);
+  });
+  el.appendChild(bar);
+  const rows = s.data.slice().filter(r => r.vistas != null);
+  if (GAL_SORT === "fecha") rows.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  else rows.sort((a, b) => (+b[GAL_SORT] || 0) - (+a[GAL_SORT] || 0));
+  const mx = Math.max(1, ...rows.map(r => +r[GAL_SORT === "fecha" ? "vistas" : GAL_SORT] || 0));
+  rows.forEach(r => {
     const i = s.data.indexOf(r), c = U.el("div", "ux-card");
-    c.style.padding = "12px";
+    c.style.padding = "12px"; c.style.display = "flex"; c.style.flexDirection = "column"; c.style.gap = "8px";
     c.append(U.thumb(r, true), U.el("p", "ux-t", r.reel, ["reels", "reel", i]), U.el("p", "ux-small", U.fecha(r.fecha)));
-    const st = U.el("div", "ux-stats");
-    st.append(U.stat("vistas", r.vistas), U.stat("guardados", r.guardados), U.stat("compartidos", r.compartidos));
-    if (r.seguidores != null) st.append(U.stat("seguidores", r.seguidores));
-    c.append(st);
+    const k = GAL_SORT === "fecha" ? "vistas" : GAL_SORT;
+    const br = U.el("div", "ux-barrow"); const fill = document.createElement("i"); fill.style.width = Math.round(100 * (+r[k] || 0) / mx) + "%"; br.appendChild(fill);
+    c.append(kpis(r, k), br);
     const a = U.link(r.link, "Ver en Instagram ↗"); if (a) c.append(a);
     el.appendChild(c);
   });
@@ -888,11 +941,18 @@ dash.draw("propuestas-tbl", tb => U.table(tb, "propuestas", [{f:"semana",kind:"d
 dash.draw("comentarios", el => {
   const s = dash.data("comentarios"); el.replaceChildren();
   if (s.status !== "ok") return;
-  s.data.slice().sort((a, b) => (b.frecuencia || 0) - (a.frecuencia || 0)).forEach(r => {
-    const i = s.data.indexOf(r), c = U.el("div", "ux-card");
-    c.append(U.el("span", "ux-chip or", U.fmt(r.frecuencia, "int") + " comentarios"), U.el("p", "ux-t", r.tema, ["comentarios", "tema", i]),
-      U.el("p", "ux-small", r.ejemplos, ["comentarios", "ejemplos", i]), U.el("p", "ux-do", "Idea: " + r.idea_contenido, ["comentarios", "idea_contenido", i]));
-    el.appendChild(c);
+  el.className = "ux-topics";
+  const rows = s.data.slice().sort((a, b) => (b.frecuencia || 0) - (a.frecuencia || 0));
+  const mx = Math.max(1, ...rows.map(r => +r.frecuencia || 0));
+  rows.forEach(r => {
+    const i = s.data.indexOf(r), c = U.el("div", "ux-topic");
+    c.append(U.el("div", "n", U.fmt(r.frecuencia, "int")));
+    const body = U.el("div");
+    body.append(U.el("p", "t", r.tema, ["comentarios", "tema", i]));
+    const br = U.el("div", "ux-barrow"); const fill = document.createElement("i"); fill.style.width = Math.round(100 * (+r.frecuencia || 0) / mx) + "%"; br.appendChild(fill); body.append(br);
+    if (r.idea_contenido) body.append(U.el("span", "idea", "Idea: " + r.idea_contenido, ["comentarios", "idea_contenido", i]));
+    if (r.ejemplos) { const d = U.el("details"); d.append(U.el("summary", null, "Ver qué dice la gente"), U.el("p", null, r.ejemplos, ["comentarios", "ejemplos", i])); body.append(d); }
+    c.append(body); el.appendChild(c);
   });
 });
 
@@ -1894,8 +1954,27 @@ window.EQ = (function(){
     hd.appendChild(ht);
     fi.appendChild(hd);
 
-    if (r.nota) fi.appendChild(E("p", "ux-do", r.nota));
-    if (r.falta_dato) fi.appendChild(E("p", "ux-fi-warn", "Falta dato real: " + r.falta_dato));
+    const acts = E("div", "ux-acts");
+    const addAct = (href, txt, main) => { if (!href) return; const a = E("a", "ux-act" + (main ? " main" : ""), txt); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; acts.appendChild(a); };
+    const vf = r.video_final && safeDrive(r.video_final.link);
+    const ld = safeDrive(r.link_drive);
+    const ldDoc = ld && /docs\.google\.com\/document/.test(ld);
+    const ig = rl ? rl.link : (typeof r.link === "string" && /^https:\/\/(www\.)?instagram\.com\//.test(r.link) ? r.link : null);
+    addAct(ig, "▶ Ver en Instagram", true);
+    addAct(vf, "▶ Video final", !ig);
+    if (!vf && ld && !ldDoc) addAct(ld, /carrusel/i.test((r.formato || "") + (r.titulo || "")) ? "▦ Imágenes en el Drive" : "▶ Video en el Drive", !ig);
+    addAct(r.grabado && safeDrive(r.grabado.link), "🎬 Lo grabado");
+    addAct(ldDoc ? ld : null, "📄 Guion");
+    addAct(safeDrive(r.material_link), "📁 Material o PDF");
+    if (acts.children.length) fi.appendChild(acts);
+    if (r.falta_dato && r.estado_actual !== "Publicado" && !r.grabado && !r.video_final) fi.appendChild(E("span", "ux-flag", "Falta un dato real antes de grabar · ver «Historia y notas»"));
+    if (r.nota || r.falta_dato) {
+      const h = E("details", "ux-hist");
+      h.appendChild(E("summary", null, "Historia y notas de la pieza"));
+      if (r.falta_dato) h.appendChild(E("p", null, "Falta dato real: " + r.falta_dato));
+      if (r.nota) h.appendChild(E("p", null, r.nota));
+      fi.appendChild(h);
+    }
 
     if (r.estado_actual === "Publicado") {
       if (rl) {
@@ -1943,9 +2022,15 @@ window.EQ = (function(){
     const esCarr = /carrusel/i.test((r.formato || "") + (r.titulo || ""));
     if (drive) { const a = E("a", "ux-link", /docs\.google\.com\/document/.test(drive) ? "Ver el guion (documento)" : esCarr ? "Ver las imágenes en el Drive" : "Ver el video en el Drive"); a.href = drive; a.target = "_blank"; a.rel = "noopener noreferrer"; right.appendChild(a); }
     g.appendChild(right);
+    const enGuion = ["Idea", "Guion en revisión", "Aprobado para grabar"].includes(r.estado_actual);
+    if (EQP() || dash.equipo) {
+      fi.appendChild(aprobacionesEquipo(r)); fi.appendChild(produccion(r));
+      const gd = E("details", "ux-hist"); if (enGuion || (EQP() && EDIT === r.codigo)) gd.open = true;
+      gd.appendChild(E("summary", null, "Guion y textos por red"));
+      gd.appendChild(g); fi.appendChild(gd);
+      fi.appendChild(comentarios(r)); el.appendChild(fi); return;
+    }
     fi.appendChild(g);
-
-    if (EQP() || dash.equipo) { fi.appendChild(aprobacionesEquipo(r)); fi.appendChild(produccion(r)); fi.appendChild(comentarios(r)); el.appendChild(fi); return; }
     const apw = E("div", "ux-fi-sec");
     apw.appendChild(E("h4", null, "Aprobaciones"));
     const grid = E("div", "ux-ap");
