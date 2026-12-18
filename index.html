@@ -384,7 +384,7 @@ window.dash = (function(){
   <button class="ux-tab" role="tab" aria-selected="false" data-tab="ads">Ads</button>
   <button class="ux-tab" role="tab" aria-selected="false" data-tab="contenido">Contenido</button>
   <button class="ux-tab" role="tab" aria-selected="false" data-tab="competencia">Competencia</button>
-  <button class="ux-tab" role="tab" aria-selected="false" data-tab="comunidad">Comunidad</button>
+  <button class="ux-tab" role="tab" aria-selected="false" data-tab="comunidad" hidden>Comunidad</button>
   <button class="ux-tab" role="tab" aria-selected="false" data-tab="embudo">Embudo</button>
   <button class="ux-tab" role="tab" aria-selected="false" data-tab="linkedin">LinkedIn · Domingo</button>
 </nav>
@@ -397,12 +397,6 @@ window.dash = (function(){
     <div class="ux-people" data-draw="semana-score" data-source="compromisos"></div>
     <div class="ux-checks" data-draw="compromisos" data-source="compromisos"></div>
     <p class="ux-small">Cada tarea se marca como hecha cuando el sistema encuentra la evidencia (reel publicado, campaña en Meta, embudo lleno). Lo que no se puede verificar queda «Sin confirmar».</p>
-  </div>
-
-  <div class="ux-block" id="piezas-semana">
-    <h2 class="ux-h">Piezas de la semana</h2>
-    <p class="ux-sub">Sugerencia de contenido, nombre del video, script por tomas y caption listo para publicar, en el formato que hoy usa la cuenta.</p>
-    <div class="ux-pieces" data-draw="piezas" data-source="piezas"></div>
   </div>
 
   <div class="ux-block" id="campanas-hoy">
@@ -496,6 +490,11 @@ window.dash = (function(){
     <h2 class="ux-h">Próximas campañas sugeridas</h2>
     <p class="ux-sub">Se recalcula cada lunes a partir de reels, ads, embudo y competencia. Requiere aprobación antes de activarse.</p>
     <div class="ux-next" data-draw="proxima" data-source="proxima_campana reels"></div>
+  </div>
+  <div class="ux-block" id="ideas-campana">
+    <h2 class="ux-h">Ideas de campaña</h2>
+    <p class="ux-sub">Ideas guardadas para próximas campañas y para la estrategia de ads. Ninguna se activa sin aprobación de Coordinación (PM).</p>
+    <div class="ux-grid2" data-draw="propuestas" data-source="propuestas"></div>
   </div>
   <div class="ux-block" id="ads-dia">
     <h2 class="ux-h">Día a día</h2>
@@ -1197,7 +1196,13 @@ dash.draw("compromisos", el => {
       row.append(d);
       return row;
     };
-    rs.filter(r => r.estado !== "Hecho").forEach(r => g.append(fila(r)));
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0); const lim = new Date(hoy); lim.setDate(lim.getDate() + 7);
+    const fd = r => { const m = String(r.fecha || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+    const pend = rs.filter(r => r.estado !== "Hecho").sort((a, b) => String(a.fecha || "9").localeCompare(String(b.fecha || "9")));
+    const ya = pend.filter(r => { const d = fd(r); return !d || d <= lim; }), luego = pend.filter(r => !ya.includes(r));
+    ya.forEach(r => { const row = fila(r); const d = fd(r); if (d && d < hoy && r.estado === "Pendiente") { const dt = row.querySelector(".rt span"); if (dt) { dt.textContent = "Vencida · " + dt.textContent; dt.style.color = "#b42318"; dt.style.fontWeight = "600"; } } g.append(row); });
+    if (!ya.length) g.append(U.el("p", "ux-small", "Nada pendiente para esta semana."));
+    if (luego.length) { const dl = U.el("details"); dl.append(U.el("summary", "ux-small", "Más adelante (" + luego.length + ")")); luego.forEach(r => dl.append(fila(r))); g.append(dl); }
     if (done.length) { const dd = U.el("details"); dd.append(U.el("summary", "ux-small", "Ver " + done.length + " hecha" + (done.length > 1 ? "s" : ""))); done.forEach(r => dd.append(fila(r))); g.append(dd); }
     el.append(g);
   });
