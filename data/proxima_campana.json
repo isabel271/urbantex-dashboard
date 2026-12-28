@@ -215,6 +215,42 @@
    "guion": "S-1219 · ficha en la pestaña Calendario",
    "responsable": "Coordinación (PM) prepara · Domingo aprueba",
    "estado": "Propuesta"
+  },
+  {
+   "semana": "2026-12-28",
+   "orden": 1,
+   "cuando": "Ahora · en cuanto Domingo apruebe; si no hay decisión antes del 30 dic, desde el 2 ene (sin anuncios desde el 13 dic)",
+   "nombre": "Agenda de ferias · Ene",
+   "contenido_estado": "Ya publicado (3 dic)",
+   "contenido": "F02 «Agenda de ferias diciembre–marzo»",
+   "link": "https://www.instagram.com/reel/DggRNw5B_Yy/",
+   "objetivo": "Conversaciones de WhatsApp con el calendario de ferias (PDF de FERIAS). La pregunta de producto e inversión la hace el equipo a mano.",
+   "publico": "Venezuela (7 ciudades principales + Andes) · 30-65",
+   "presupuesto": "$7/día, 14 días ($98)",
+   "por_que": "F02 sigue siendo nuestro mejor reel de los últimos 30 días: 2.219 vistas, 57 guardados, 28 compartidos y 12 comentarios (ranking del 28 dic).|FERIAS es lo que más nos comentan: 33 esta semana y otras 6 personas preguntan por la feria de su rubro (lectura de comentarios, 28 dic).|«Feria · Dic» cerró con $99,02, 96 conversaciones a $1,03, 11 calificados, 4 llamadas y 5 cotizaciones. Las ferias de febrero y marzo pierden vigencia cada semana.",
+   "meta": "Menos de $1,00 por conversación y al menos 1 llamada cada 8 conversaciones",
+   "condicion": "Requiere aprobación de Domingo. Si a los 7 días cuesta más de $1 por conversación y no hay llamadas agendadas, se reemplaza. Gasto desde el 1 oct por debajo del aviso de $800.",
+   "guion": "F02 · ficha en la pestaña Calendario",
+   "responsable": "Coordinación (PM) prepara · Domingo aprueba",
+   "estado": "Propuesta"
+  },
+  {
+   "semana": "2026-12-28",
+   "orden": 2,
+   "cuando": "Segunda campaña · desde el 5 ene",
+   "nombre": "Verificación · Ene",
+   "contenido_estado": "Ya publicado (19 dic)",
+   "contenido": "S-1219 «Verificar la maquinaria antes de embarcarla»",
+   "link": "https://www.instagram.com/reel/DhJdlUkzBK3/",
+   "objetivo": "Conversaciones de WhatsApp con empresas que planean comprar maquinaria. La pregunta de producto e inversión la hace el equipo a mano.",
+   "publico": "Venezuela (7 ciudades principales + Andes) · 30-65",
+   "presupuesto": "$7/día, 14 días ($98)",
+   "por_que": "En nueve días suma 1.537 vistas, 10 guardados y 6 seguidores: más del triple de la mediana de los últimos 10 reels (478 vistas).|Verificar la maquinaria antes del embarque es el hueco n.º 1 frente a la competencia (28 dic) y pedir el contacto o la información del proveedor es su pregunta más repetida (34).|Equipamiento industrial es rubro prioritario.",
+   "meta": "Menos de $1,00 por conversación y al menos 1 llamada cada 8 conversaciones",
+   "condicion": "Revisado el 28 dic: supera la media en guardados (10) pero sigue con 0 comentarios. El video muestra a un cliente real: confirmar que autoriza usarlo en un anuncio. Requiere aprobación de Domingo. Máximo 2 campañas a la vez.",
+   "guion": "S-1219 · ficha en la pestaña Calendario",
+   "responsable": "Coordinación (PM) prepara · Domingo aprueba",
+   "estado": "Propuesta"
   }
  ]
 }
