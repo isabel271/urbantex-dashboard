@@ -17,7 +17,7 @@ body{padding:16px}
 window.dash = (function(){
   const EQUIPO = !/github\.io$/.test(location.hostname);
   const BASE = window.URBANTEX_DATA_BASE || (EQUIPO ? "https://raw.githubusercontent.com/isabel271/urbantex-dashboard/main/data/" : "data/");
-  const IDS = ["equipo_comentarios","equipo_historial","inventario","aprobaciones","resumen","campanas","ads_diario","ads_semanal","ads_anuncios","reels","ranking","comentarios","competidores","competencia_temas","competencia_anuncios","competencia_organico","competencia_preguntas","competencia_huecos","mensaje_semanal","propuestas","proxima_campana","compromisos","piezas","radar_voces","radar_negocios","embudo","alertas","referencias","linkedin_perfil","que_funciona"];
+  const IDS = ["equipo_comentarios","equipo_historial","inventario","aprobaciones","resumen","campanas","ads_diario","ads_semanal","ads_anuncios","reels","ranking","comentarios","competidores","competencia_temas","competencia_anuncios","competencia_organico","competencia_preguntas","competencia_huecos","mensaje_semanal","propuestas","proxima_campana","compromisos","piezas","radar_voces","radar_negocios","embudo","alertas","referencias","linkedin_perfil","que_funciona","campana_propuesta"];
   const raw = {}, failed = {}, calcs = {}, draws = {}, hooks = [];
   function data(id){
     if (calcs[id]) {
@@ -120,6 +120,7 @@ window.dash = (function(){
 .qf-pub{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--sand);color:var(--ink);text-decoration:none}.qf-pub .n{margin:0;font-size:13.5px;font-weight:500}.qf-pub b{font-size:13px;color:#c2410c;white-space:nowrap}
 .qf-th{width:40px;height:56px;border-radius:6px;background:var(--sand);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--txt2)}.qf-th img{width:100%;height:100%;object-fit:cover}
 .qf-concl{margin:0;padding-left:20px;font-size:15px;line-height:1.8}
+.cp-camp{padding:18px 20px}.cp-top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.cp-name{font-size:22px;margin:8px 0 4px}.cp-obj{margin:0;font-size:14px;color:var(--txt2);max-width:560px}.cp-kpis{display:flex;gap:10px}.cp-kpi{border:1px solid var(--sand);border-radius:12px;padding:8px 14px;background:#fff;min-width:90px}.cp-kpi small{display:block;font-size:12px;color:var(--txt2)}.cp-kpi b{font-size:22px}.cp-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--txt2);margin:16px 0 6px}.cp-fechas{display:flex;gap:8px;flex-wrap:wrap}.cp-f{border-radius:10px;padding:6px 12px;font-size:13px;display:flex;flex-direction:column}.cp-f.on{background:#fde7d8;color:#9a3412}.cp-f.off{background:#eceae6;color:#6b6158}.cp-grupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}@media(max-width:860px){.cp-grupos{grid-template-columns:1fr}}.cp-g{border:1px solid var(--sand);border-radius:14px;padding:14px;background:#fff}.cp-gh{display:flex;gap:12px;align-items:flex-start}.cp-th{flex:0 0 auto;width:84px;height:150px;border-radius:10px;overflow:hidden;background:#222;display:block}.cp-th img{width:100%;height:100%;object-fit:cover}.cp-gn{font-weight:700;font-size:16px;margin:0 0 4px}.cp-ver{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:#c2410c;text-decoration:none}.cp-dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;font-size:13px;margin:12px 0 0}.cp-dl dt{color:var(--txt2)}.cp-dl dd{margin:0}.cp-cap{background:#faf8f5;border-radius:10px;padding:2px 12px 10px;margin-top:10px}.cp-new{color:#c2410c;font-weight:600;margin:0 0 6px;font-size:14px}.cp-txt{white-space:pre-line;font-size:13px;margin:0 0 6px;line-height:1.5}.cp-why{font-size:13px;margin:0;line-height:1.5}.cp-porque ul{margin:0;padding-left:20px;font-size:14px;line-height:1.6}.cp-rev,.cp-next{font-size:13px;margin:12px 0 0;padding:8px 12px;border-radius:10px;background:#faf8f5}
 .ux-rkh{display:flex;align-items:baseline;gap:6px;margin-top:2px}.ux-rkh b{font-size:30px;font-weight:600;color:#c2410c;line-height:1;font-variant-numeric:tabular-nums}.ux-rkh span{font-size:13px;color:#c2410c}
 .ux-herosub{font-size:12px;color:var(--txt2);margin:0}
 .ux-inline{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12.5px;color:var(--txt2);border-top:1px solid var(--sand);padding-top:8px}.ux-inline b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
@@ -499,6 +500,11 @@ window.dash = (function(){
 </section>
 
 <section class="ux-page" id="ads" data-page="ads" hidden>
+  <div class="ux-block" id="campana-propuesta">
+    <h2 class="ux-h">Propuesta de campaña para el equipo</h2>
+    <p class="ux-sub">Se revisa con el equipo antes de arrancar. Solo usa videos que ya existen. Nada se sube a Meta sin aprobación de Coordinación (PM).</p>
+    <div data-draw="camp-prop" data-source="campana_propuesta"></div>
+  </div>
   <div class="ux-block" id="ads-camp">
     <h2 class="ux-h">Campañas activas</h2>
     <div class="ux-grid2" data-draw="campanas" data-source="campanas"></div>
@@ -983,6 +989,39 @@ dash.draw("galeria", el => {
 });
 
 const INI = n => String(n || "?").split(/[\s\/]+/).filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+dash.draw("camp-prop", el => {
+  el.replaceChildren(); const s = dash.data("campana_propuesta"); if (s.status !== "ok" || !s.data.length) return;
+  const money = n => "$" + Number(n).toLocaleString("es");
+  s.data.filter(r => r.tipo === "campana").forEach(c => {
+    const card = U.el("div", "ux-card cp-camp"), top = U.el("div", "cp-top");
+    const h = U.el("div"); h.append(U.el("span", "ux-chip or", c.estado), U.el("h3", "cp-name", c.nombre), U.el("p", "cp-obj", c.objetivo)); top.append(h);
+    const k = U.el("div", "cp-kpis");
+    [["Presupuesto total", money(c.presupuesto_total)], ["Por día", money(c.presupuesto_dia)], ["Días activos", c.dias_activos]].forEach(([a, b]) => { const x = U.el("div", "cp-kpi"); x.append(U.el("small", null, a), U.el("b", null, String(b))); k.append(x); });
+    top.append(k); card.append(top);
+    const f = U.el("div", "cp-fechas"); (c.fechas || []).forEach(x => { const t = U.el("div", "cp-f " + (x.que === "Activa" ? "on" : "off")); t.append(U.el("b", null, U.fecha(x.desde) + (x.hasta !== x.desde ? " – " + U.fecha(x.hasta) : "")), U.el("span", null, x.que)); f.append(t); });
+    card.append(U.el("p", "cp-lbl", "Fechas"), f);
+    const gs = U.el("div", "cp-grupos");
+    s.data.filter(g => g.tipo === "grupo" && g.campana === c.id).sort((a, b) => a.orden - b.orden).forEach(g => {
+      const gc = U.el("div", "cp-g"), hd = U.el("div", "cp-gh");
+      const th = U.el("a", "cp-th"); if (/^https:\/\/(www\.)?instagram\.com\//.test(g.link)) { th.href = g.link; th.target = "_blank"; th.rel = "noopener noreferrer"; }
+      if (typeof g.miniatura === "string" && g.miniatura.startsWith("data:image/")) { const im = document.createElement("img"); im.src = g.miniatura; im.alt = ""; th.append(im); }
+      const info = U.el("div"); info.append(U.el("p", "cp-gn", "Grupo " + g.orden + " · " + g.nombre), U.el("p", "ux-small", g.codigo + " «" + g.video + "» · publicado el " + U.fecha(g.publicado)));
+      const lk = U.el("a", "cp-ver", "▶ Ver el video"); lk.href = th.href || "#"; lk.target = "_blank"; lk.rel = "noopener noreferrer"; info.append(lk);
+      hd.append(th, info); gc.append(hd);
+      const dl = U.el("dl", "cp-dl");
+      [["Audiencia", g.audiencia], ["Presupuesto", money(g.presupuesto_dia) + "/día · " + money(g.presupuesto_total) + " en total"], ["Palabra para el bot", g.palabra], ["Lo que responde el bot", g.respuesta_bot]].forEach(([a, b]) => dl.append(U.el("dt", null, a), U.el("dd", null, b)));
+      gc.append(dl);
+      const cap = U.el("div", "cp-cap"); cap.append(U.el("p", "cp-lbl", "Texto del anuncio"), U.el("p", "cp-new", g.linea_nueva), U.el("p", "cp-txt", g.caption), U.el("p", "ux-small", "En naranja, la línea nueva aprobada por Coordinación (PM). El resto es el texto publicado con el video, tal cual."));
+      gc.append(cap, U.el("p", "cp-lbl", "Por qué"), U.el("p", "cp-why", g.por_que));
+      gs.append(gc);
+    });
+    card.append(gs);
+    const w = U.el("div", "cp-porque"); w.append(U.el("p", "cp-lbl", "Por qué esta campaña y por qué ahora")); const ul = U.el("ul"); (c.por_que || []).forEach(t => ul.append(U.el("li", null, t))); w.append(ul);
+    card.append(w, U.el("p", "cp-rev", "Revisión: " + c.revision));
+    if (c.despues) card.append(U.el("p", "cp-next", "Después: " + c.despues));
+    el.append(card);
+  });
+});
 dash.draw("propuestas", el => {
   const s = dash.data("propuestas"); el.replaceChildren();
   if (s.status !== "ok" || !s.data.length) return;
