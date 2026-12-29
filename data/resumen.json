@@ -1,11 +1,6 @@
 {
  "rows": [
   {
-   "fecha": "2026-11-29",
-   "tipo": "Diario",
-   "texto": "«Orden cambia · Nov» costó $2,11 por conversación el 28 nov (día anterior), por encima del límite de $1, con un acumulado de 49 conversaciones a $1,63 cada una, 3 calificados, 2 llamadas agendadas y 1 cotización; el reemplazo por «Feria · Dic» está previsto desde mañana, 30 nov, y requiere aprobación."
-  },
-  {
    "fecha": "2026-11-30",
    "tipo": "Diario",
    "texto": "«Feria · Dic» empezó a entregar el 29 nov (día anterior) con 3 conversaciones a $1,03 cada una, mientras «Orden cambia · Nov» sigue activa y ese día costó $3,18 por conversación, con un acumulado de 51 conversaciones a $1,69, 3 calificados, 2 llamadas agendadas, 1 cotización y 1 cliente."
@@ -174,6 +169,11 @@
    "fecha": "2026-12-28",
    "tipo": "Semanal Ads",
    "texto": "En la semana del 21 al 27 dic la cuenta volvió a tener $0 de gasto y ninguna conversación por anuncios, segunda semana seguida sin campañas en entrega desde que «Feria · Dic» cerró el 13 dic con 96 conversaciones a $1,03 y 11 calificados. En la competencia, Pinchili relanzó su pauta con tandas del 22 y 23 dic (de 14 a 136 anuncios activos, 48 en Venezuela), mientras Royer Herazo se mantiene en 27 y los demás siguen sin anuncios."
+  },
+  {
+   "fecha": "2026-12-29",
+   "tipo": "Diario",
+   "texto": "La campaña «Antes del cierre · Ene» empezó a entregar hoy, 29 dic, tras quince días sin anuncios (el 28 dic, día anterior, no hubo gasto), con $0,53 y aún ninguna conversación en sus primeras horas, mientras el reel del 28 dic con una llamada real con un proveedor en chino suma 969 vistas en su primer día, cerca del doble de lo habitual."
   }
  ]
 }

@@ -1,41 +1,6 @@
 {
  "rows": [
   {
-   "fecha": "2026-12-15",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su segundo día sin anuncios en entrega: «Feria · Dic» terminó el 13 dic y el 14 dic no hubo gasto ni conversaciones nuevas por pauta.",
-   "accion": "Coordinación (PM): definir la próxima campaña o la extensión de «Feria · Dic», y cerrar su fila en el embudo (quitar «parcial»)."
-  },
-  {
-   "fecha": "2026-12-15",
-   "nivel": "Info",
-   "tipo": "Reel del 14 dic publicado dos veces",
-   "mensaje": "El reel «Envío marítimo puerta a puerta» (S-1223) se publicó el 14 dic. Según el registro del calendario, salió duplicado en Instagram, Facebook y TikTok. La lectura de Instagram solo muestra una versión, con 88 vistas y 66 de alcance en su primer día.",
-   "accion": "Revisar si las segundas versiones siguen publicadas y cuál debe conservarse."
-  },
-  {
-   "fecha": "2026-12-16",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su tercer día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 15 dic no hubo gasto ni conversaciones nuevas por pauta. La decisión sobre la campaña de reemplazo («Agenda de ferias · Dic-Ene») tenía fecha del 15 dic y en la cuenta no figura ninguna campaña nueva.",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo la fila de «Feria · Dic» (quitar «parcial»)."
-  },
-  {
-   "fecha": "2026-12-17",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su cuarto día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 16 dic no hubo gasto ni conversaciones nuevas por pauta. La decisión sobre «Agenda de ferias · Dic-Ene» vencía el 15 dic y en la cuenta no figura ninguna campaña nueva.",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial»)."
-  },
-  {
-   "fecha": "2026-12-18",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su quinto día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 17 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva.",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial»)."
-  },
-  {
    "fecha": "2026-12-18",
    "nivel": "Info",
    "tipo": "Reel nuevo del 17 dic",
@@ -44,24 +9,10 @@
   },
   {
    "fecha": "2026-12-19",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su sexto día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 18 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva. La fila de «Feria · Dic» en el embudo sigue marcada como «parcial» (96 conversaciones, 11 calificados, 4 llamadas, 5 cotizaciones, 0 clientes).",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo la fila de «Feria · Dic» (quitar «parcial» y completar los resultados finales)."
-  },
-  {
-   "fecha": "2026-12-19",
    "nivel": "Info",
    "tipo": "Reel del 17 dic a 48 horas",
    "mensaje": "El reel del 17 dic sobre los casos en que Urbantex no acepta un encargo suma 248 vistas, 242 de alcance, 0 guardados y 0 comentarios en sus primeras 48 horas, por debajo de la mediana de los últimos 10 reels (418 vistas). No aparecen reels publicados el 18 dic.",
    "accion": null
-  },
-  {
-   "fecha": "2026-12-20",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su séptimo día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 19 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva. La fila de «Feria · Dic» en el embudo sigue marcada como «parcial» (96 conversaciones, 11 calificados, 4 llamadas, 5 cotizaciones, 0 clientes).",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo la fila de «Feria · Dic» (quitar «parcial» y completar los resultados finales)."
   },
   {
    "fecha": "2026-12-20",
@@ -76,13 +27,6 @@
    "tipo": "Reel que despega",
    "mensaje": "El reel del 19 dic sobre la verificación de maquinaria antes del embarque (S-1219) pasó de 281 a 1.410 vistas en un día: más del triple de la mediana de los últimos 10 reels (422 vistas) en sus primeras 48 horas. Suma 1.253 de alcance, 9 guardados, 2 compartidos y 0 comentarios, con 9,6 s de reproducción promedio.",
    "accion": "Evaluar pautarlo como anuncio de maquinaria; requiere aprobación antes de publicar cualquier campaña."
-  },
-  {
-   "fecha": "2026-12-21",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su octavo día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 20 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva. Las filas de «Feria · Dic» y «Orden cambia · Nov» en el embudo siguen marcadas como «parcial».",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial» y completar los resultados finales)."
   },
   {
    "fecha": "2026-12-21",
@@ -108,13 +52,6 @@
   {
    "fecha": "2026-12-22",
    "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su noveno día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 21 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva. Las filas de «Feria · Dic» y «Orden cambia · Nov» en el embudo siguen marcadas como «parcial».",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial» y completar los resultados finales)."
-  },
-  {
-   "fecha": "2026-12-22",
-   "nivel": "Media",
    "tipo": "Embudo sin actualizar",
    "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (8 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente.",
    "accion": "Coordinación (PM): confirmar si hubo llamadas, cotizaciones o clientes nuevos desde el 14 dic y registrarlos en la hoja del embudo."
@@ -125,13 +62,6 @@
    "tipo": "Reel nuevo del 21 dic",
    "mensaje": "La lectura de @mingoguzman86 muestra un reel nuevo del 21 dic sobre el Año Nuevo Chino y el cierre de las fábricas: 325 vistas, 277 de alcance, 0 guardados, 2 compartidos y 0 comentarios en su primer día, por debajo de la mediana de los últimos 10 reels (430 vistas). El reel del 19 dic sobre verificación de maquinaria llega a 1.446 vistas y 6 seguidores. No aparecen reels publicados el 20 dic.",
    "accion": null
-  },
-  {
-   "fecha": "2026-12-23",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su décimo día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 22 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva. Las filas de «Feria · Dic» y «Orden cambia · Nov» en el embudo siguen marcadas como «parcial».",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial» y completar los resultados finales)."
   },
   {
    "fecha": "2026-12-23",
@@ -150,30 +80,9 @@
   {
    "fecha": "2026-12-24",
    "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su undécimo día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 23 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva. Las filas de «Feria · Dic» y «Orden cambia · Nov» en el embudo siguen marcadas como «parcial».",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial» y completar los resultados finales)."
-  },
-  {
-   "fecha": "2026-12-24",
-   "nivel": "Media",
    "tipo": "Embudo sin actualizar",
    "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (10 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente.",
    "accion": "Coordinación (PM): confirmar si hubo llamadas, cotizaciones o clientes nuevos desde el 14 dic y registrarlos en la hoja del embudo."
-  },
-  {
-   "fecha": "2026-12-24",
-   "nivel": "Info",
-   "tipo": "Sin reels nuevos desde el 21 dic",
-   "mensaje": "La lectura de @mingoguzman86 no muestra reels publicados el 22 ni el 23 dic. El reel del 21 dic sobre el Año Nuevo Chino llega a 473 vistas y 2 compartidos, cerca de la mediana de los últimos 10 reels (459 vistas), y el del 19 dic sobre verificación de maquinaria suma 1.485 vistas.",
-   "accion": null
-  },
-  {
-   "fecha": "2026-12-25",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su duodécimo día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 24 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva. Las filas de «Feria · Dic» y «Orden cambia · Nov» en el embudo siguen marcadas como «parcial».",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial» y completar los resultados finales)."
   },
   {
    "fecha": "2026-12-25",
@@ -183,39 +92,11 @@
    "accion": "Coordinación (PM): confirmar si hubo llamadas, cotizaciones o clientes nuevos desde el 14 dic y registrarlos en la hoja del embudo."
   },
   {
-   "fecha": "2026-12-25",
-   "nivel": "Info",
-   "tipo": "Sin reels nuevos desde el 21 dic",
-   "mensaje": "La lectura de @mingoguzman86 no muestra reels publicados del 22 al 24 dic. El reel del 21 dic sobre el Año Nuevo Chino llega a 486 vistas y 2 compartidos, en línea con la mediana de los últimos 10 reels (467 vistas), y el del 19 dic sobre verificación de maquinaria suma 1.499 vistas.",
-   "accion": null
-  },
-  {
-   "fecha": "2026-12-26",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su decimotercer día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 25 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva. Las filas de «Feria · Dic» y «Orden cambia · Nov» en el embudo siguen marcadas como «parcial».",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial» y completar los resultados finales)."
-  },
-  {
    "fecha": "2026-12-26",
    "nivel": "Media",
    "tipo": "Embudo sin actualizar",
    "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (12 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente.",
    "accion": "Coordinación (PM): confirmar si hubo llamadas, cotizaciones o clientes nuevos desde el 14 dic y registrarlos en la hoja del embudo."
-  },
-  {
-   "fecha": "2026-12-26",
-   "nivel": "Info",
-   "tipo": "Sin reels nuevos desde el 21 dic",
-   "mensaje": "La lectura de @mingoguzman86 no muestra reels publicados del 22 al 25 dic. El reel del 21 dic sobre el Año Nuevo Chino llega a 495 vistas y 2 compartidos, en línea con la mediana de los últimos 10 reels (472 vistas), y el del 19 dic sobre verificación de maquinaria suma 1.518 vistas y 10 guardados.",
-   "accion": null
-  },
-  {
-   "fecha": "2026-12-27",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su decimocuarto día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 26 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva. Las filas de «Feria · Dic» y «Orden cambia · Nov» en el embudo siguen marcadas como «parcial».",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial» y completar los resultados finales)."
   },
   {
    "fecha": "2026-12-27",
@@ -225,32 +106,11 @@
    "accion": "Coordinación (PM): confirmar si hubo llamadas, cotizaciones o clientes nuevos desde el 14 dic y registrarlos en la hoja del embudo."
   },
   {
-   "fecha": "2026-12-27",
-   "nivel": "Info",
-   "tipo": "Sin reels nuevos desde el 21 dic",
-   "mensaje": "La lectura de @mingoguzman86 no muestra reels publicados del 22 al 26 dic. El reel del 21 dic sobre el Año Nuevo Chino llega a 503 vistas y 2 compartidos, en línea con la mediana de los últimos 10 reels (476 vistas), y el del 19 dic sobre verificación de maquinaria suma 1.527 vistas y 10 guardados.",
-   "accion": null
-  },
-  {
-   "fecha": "2026-12-28",
-   "nivel": "Media",
-   "tipo": "Sin campañas activas",
-   "mensaje": "La cuenta cumple su decimoquinto día sin anuncios en entrega desde que «Feria · Dic» terminó el 13 dic: el 27 dic no hubo gasto ni conversaciones nuevas por pauta y en la cuenta no figura ninguna campaña nueva. Las filas de «Feria · Dic» y «Orden cambia · Nov» en el embudo siguen marcadas como «parcial».",
-   "accion": "Coordinación (PM): confirmar la decisión sobre «Agenda de ferias · Dic-Ene» y cerrar en el embudo las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial» y completar los resultados finales)."
-  },
-  {
    "fecha": "2026-12-28",
    "nivel": "Media",
    "tipo": "Embudo sin actualizar",
    "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (14 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente.",
    "accion": "Coordinación (PM): confirmar si hubo llamadas, cotizaciones o clientes nuevos desde el 14 dic y registrarlos en la hoja del embudo."
-  },
-  {
-   "fecha": "2026-12-28",
-   "nivel": "Info",
-   "tipo": "Sin reels nuevos desde el 21 dic",
-   "mensaje": "La lectura de @mingoguzman86 no muestra reels publicados del 22 al 27 dic. El reel del 21 dic sobre el Año Nuevo Chino llega a 517 vistas y 2 compartidos, en línea con la mediana de los últimos 10 reels (478 vistas), y el del 19 dic sobre verificación de maquinaria suma 1.537 vistas y 10 guardados.",
-   "accion": null
   },
   {
    "fecha": "2026-12-28",
@@ -264,6 +124,27 @@
    "nivel": "Info",
    "tipo": "Competencia: Pinchili relanza su pauta",
    "mensaje": "Pinchili pasó de 14 a 136 anuncios activos sin filtro de país (conteo estimado de la Biblioteca), 48 de ellos con alcance en Venezuela, con tandas nuevas el 22 y el 23 dic. Royer Herazo sigue con los mismos 27 anuncios del 7 y 8 dic. All You Can China, China te Espera y Asesorcomex siguen sin pauta. La Biblioteca no devolvió el texto de los anuncios: gancho, oferta y temas quedan sin datos.",
+   "accion": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "nivel": "Info",
+   "tipo": "Campaña nueva en entrega",
+   "mensaje": "«Antes del cierre · Ene» empezó a entregar hoy, 29 dic, con los conjuntos de Envío a Venezuela (S-1223) y Verificación de proveedores (S-1219) a $5 por día cada uno; en sus primeras horas suma $0,53, 170 impresiones y ninguna conversación. El conjunto de Ferias (F01) está programado del 16 al 31 ene y la campaña queda en pausa programada el 31 dic y el 1 ene.",
+   "accion": null
+  },
+  {
+   "fecha": "2026-12-29",
+   "nivel": "Media",
+   "tipo": "Embudo sin actualizar",
+   "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (15 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente. Ambas filas siguen marcadas como «parcial».",
+   "accion": "Coordinación (PM): registrar en la hoja del embudo las llamadas, cotizaciones o clientes nuevos desde el 14 dic y cerrar las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial»)."
+  },
+  {
+   "fecha": "2026-12-29",
+   "nivel": "Info",
+   "tipo": "Reel nuevo del 28 dic",
+   "mensaje": "La lectura de @mingoguzman86 muestra un reel nuevo del 28 dic con una llamada real con un proveedor en chino: 969 vistas, 747 de alcance, 5 guardados, 7 compartidos y 0 comentarios en su primer día, con 16,3 s de reproducción promedio. Queda justo por debajo del doble de la mediana de los últimos 10 reels (486 vistas); se revisará al cumplir 48 horas.",
    "accion": null
   }
  ]
