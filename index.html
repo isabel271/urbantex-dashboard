@@ -1005,7 +1005,7 @@ dash.draw("camp-prop", el => {
       const gc = U.el("div", "cp-g"), hd = U.el("div", "cp-gh");
       const th = U.el("a", "cp-th"); if (/^https:\/\/(www\.)?instagram\.com\//.test(g.link)) { th.href = g.link; th.target = "_blank"; th.rel = "noopener noreferrer"; }
       if (typeof g.miniatura === "string" && g.miniatura.startsWith("data:image/")) { const im = document.createElement("img"); im.src = g.miniatura; im.alt = ""; th.append(im); }
-      const info = U.el("div"); info.append(U.el("p", "cp-gn", "Grupo " + g.orden + " · " + g.nombre), U.el("p", "ux-small", g.codigo + " «" + g.video + "» · publicado el " + U.fecha(g.publicado)));
+      const info = U.el("div"); info.append(U.el("p", "cp-gn", "Grupo " + g.orden + " · " + g.nombre), U.el("p", "ux-small", g.codigo + " «" + g.video + "» · publicado el " + U.fecha(g.publicado) + (g.fechas_grupo ? " · solo del " + g.fechas_grupo : "")));
       const lk = U.el("a", "cp-ver", "▶ Ver el video"); lk.href = th.href || "#"; lk.target = "_blank"; lk.rel = "noopener noreferrer"; info.append(lk);
       hd.append(th, info); gc.append(hd);
       const dl = U.el("dl", "cp-dl");
@@ -1017,7 +1017,7 @@ dash.draw("camp-prop", el => {
     });
     card.append(gs);
     const w = U.el("div", "cp-porque"); w.append(U.el("p", "cp-lbl", "Por qué esta campaña y por qué ahora")); const ul = U.el("ul"); (c.por_que || []).forEach(t => ul.append(U.el("li", null, t))); w.append(ul);
-    card.append(w, U.el("p", "cp-rev", "Revisión: " + c.revision));
+    card.append(w, U.el("p", "cp-rev", "Revisión: " + c.revision)); if (c.seguimiento) card.append(U.el("p", "cp-rev", "Seguimiento: " + c.seguimiento));
     if (c.despues) card.append(U.el("p", "cp-next", "Después: " + c.despues));
     el.append(card);
   });
