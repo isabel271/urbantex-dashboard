@@ -1011,7 +1011,7 @@ dash.draw("camp-prop", el => {
       const dl = U.el("dl", "cp-dl");
       [["Audiencia", g.audiencia], ["Presupuesto", money(g.presupuesto_dia) + "/día · " + money(g.presupuesto_total) + " en total"], ["Palabra para el bot", g.palabra], ["Lo que responde el bot", g.respuesta_bot]].forEach(([a, b]) => dl.append(U.el("dt", null, a), U.el("dd", null, b)));
       gc.append(dl);
-      const cap = U.el("div", "cp-cap"); cap.append(U.el("p", "cp-lbl", "Texto del anuncio"), U.el("p", "cp-new", g.linea_nueva), U.el("p", "cp-txt", g.caption), U.el("p", "ux-small", "En naranja, la línea nueva aprobada por Coordinación (PM). El resto es el texto publicado con el video, tal cual."));
+      const cap = U.el("div", "cp-cap"); cap.append(U.el("p", "cp-lbl", "Texto del anuncio")); if (g.linea_nueva) cap.append(U.el("p", "cp-new", g.linea_nueva)); cap.append(U.el("p", "cp-txt", g.caption), U.el("p", "ux-small", g.nota_texto || "En naranja, la línea nueva aprobada por Coordinación (PM). El resto es el texto publicado con el video, tal cual."));
       gc.append(cap, U.el("p", "cp-lbl", "Por qué"), U.el("p", "cp-why", g.por_que));
       gs.append(gc);
     });
