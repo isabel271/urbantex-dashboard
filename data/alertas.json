@@ -38,13 +38,6 @@
   {
    "fecha": "2026-12-21",
    "nivel": "Info",
-   "tipo": "Semana sin gasto en anuncios",
-   "mensaje": "Del 14 al 20 dic la cuenta registró $0 de gasto en todas las campañas, por lo que «Ads por semana» no suma filas nuevas. La semana anterior (7–13 dic) fueron $47,73 y 35 conversaciones a $1,36.",
-   "accion": null
-  },
-  {
-   "fecha": "2026-12-21",
-   "nivel": "Info",
    "tipo": "Competencia: Pinchili y Royer Herazo reducen su pauta",
    "mensaje": "Pinchili pasó de 79 a 14 anuncios activos en su página principal, todos creados desde el 15 dic, más 5 en «Pinchili China Service Ltd». Royer Herazo pasó de 53 a 27 y ya no aparecen los anuncios de su evento del 19 dic. All You Can China, China te Espera y Asesorcomex siguen sin pauta. La Biblioteca no devolvió el texto de los anuncios: gancho, oferta y temas quedan sin datos.",
    "accion": null
@@ -115,13 +108,6 @@
   {
    "fecha": "2026-12-28",
    "nivel": "Info",
-   "tipo": "Semana sin gasto en anuncios",
-   "mensaje": "Del 21 al 27 dic la cuenta registró $0 de gasto en todas las campañas, segunda semana seguida, por lo que «Ads por semana» no suma filas nuevas. El último gasto fue el 13 dic, cuando terminó «Feria · Dic».",
-   "accion": null
-  },
-  {
-   "fecha": "2026-12-28",
-   "nivel": "Info",
    "tipo": "Competencia: Pinchili relanza su pauta",
    "mensaje": "Pinchili pasó de 14 a 136 anuncios activos sin filtro de país (conteo estimado de la Biblioteca), 48 de ellos con alcance en Venezuela, con tandas nuevas el 22 y el 23 dic. Royer Herazo sigue con los mismos 27 anuncios del 7 y 8 dic. All You Can China, China te Espera y Asesorcomex siguen sin pauta. La Biblioteca no devolvió el texto de los anuncios: gancho, oferta y temas quedan sin datos.",
    "accion": null
@@ -146,6 +132,34 @@
    "tipo": "Reel nuevo del 28 dic",
    "mensaje": "La lectura de @mingoguzman86 muestra un reel nuevo del 28 dic con una llamada real con un proveedor en chino: 969 vistas, 747 de alcance, 5 guardados, 7 compartidos y 0 comentarios en su primer día, con 16,3 s de reproducción promedio. Queda justo por debajo del doble de la mediana de los últimos 10 reels (486 vistas); se revisará al cumplir 48 horas.",
    "accion": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "nivel": "Alta",
+   "tipo": "Costo por conversación alto",
+   "mensaje": "El 29 dic, primer día completo de «Antes del cierre · Ene», la campaña gastó $10,22 con 9 conversaciones: $1,14 por conversación, por encima del límite de $1,00. Por conjunto: Verificación de proveedores (S-1219) $5,36 y 6 conversaciones ($0,89); Envío a Venezuela (S-1223) $4,86 y 3 conversaciones ($1,62). No hay días previos con gasto para comparar con el promedio de 7 días.",
+   "accion": "Sin cambios manuales: la campaña queda en pausa programada el 31 dic y el 1 ene, y la regla aprobada para «Antes del cierre · Ene» evalúa los conjuntos desde el 4 ene con los datos desde el 2 ene."
+  },
+  {
+   "fecha": "2026-12-30",
+   "nivel": "Info",
+   "tipo": "Reel que despega",
+   "mensaje": "El reel del 28 dic con una llamada real con un proveedor en chino pasó de 969 a 2.506 vistas en sus primeras 48 horas, por encima del umbral de 2.278 vistas y del doble de la mediana de los últimos 10 reels. Suma 2.022 de alcance, 15 guardados, 9 compartidos y 0 comentarios, con 17,3 s de reproducción promedio.",
+   "accion": "Evaluar pautarlo como anuncio; requiere aprobación antes de publicar cualquier campaña."
+  },
+  {
+   "fecha": "2026-12-30",
+   "nivel": "Info",
+   "tipo": "Reel nuevo del 29 dic",
+   "mensaje": "La lectura de @mingoguzman86 muestra un reel nuevo del 29 dic sobre cómo preparar desde ahora un viaje a una feria de marzo o abril: 374 vistas, 279 de alcance, 0 guardados, 4 compartidos y 0 comentarios en su primer día, con 12,3 s de reproducción promedio; se revisará al cumplir 48 horas.",
+   "accion": null
+  },
+  {
+   "fecha": "2026-12-30",
+   "nivel": "Media",
+   "tipo": "Embudo sin actualizar",
+   "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (16 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente. Se agregó la fila de «Antes del cierre · Ene» con 9 conversaciones del 29 dic; calificados, llamadas, cotizaciones y clientes quedan vacíos.",
+   "accion": "Coordinación (PM): registrar en la hoja del embudo las llamadas, cotizaciones o clientes nuevos desde el 14 dic, completar la fila de «Antes del cierre · Ene» y cerrar las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial»)."
   }
  ]
 }

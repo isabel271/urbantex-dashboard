@@ -3,19 +3,19 @@
   {
    "anuncio": "S-1223 · Envío marítimo puerta a puerta",
    "campana": "Antes del cierre · Ene",
-   "periodo": "29 dic (inicio, parcial)",
-   "conversaciones": 0,
-   "costo_conv": null,
-   "frecuencia": 1.19,
+   "periodo": "29 dic",
+   "conversaciones": 3,
+   "costo_conv": 1.62,
+   "frecuencia": 1.22,
    "estado": "Activo"
   },
   {
    "anuncio": "S-1219 · Keramix: verificar la maquinaria",
    "campana": "Antes del cierre · Ene",
-   "periodo": "29 dic (inicio, parcial)",
-   "conversaciones": 0,
-   "costo_conv": null,
-   "frecuencia": 2.27,
+   "periodo": "29 dic",
+   "conversaciones": 6,
+   "costo_conv": 0.89,
+   "frecuencia": 1.16,
    "estado": "Activo"
   },
   {

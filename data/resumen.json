@@ -1,16 +1,6 @@
 {
  "rows": [
   {
-   "fecha": "2026-11-30",
-   "tipo": "Diario",
-   "texto": "«Feria · Dic» empezó a entregar el 29 nov (día anterior) con 3 conversaciones a $1,03 cada una, mientras «Orden cambia · Nov» sigue activa y ese día costó $3,18 por conversación, con un acumulado de 51 conversaciones a $1,69, 3 calificados, 2 llamadas agendadas, 1 cotización y 1 cliente."
-  },
-  {
-   "fecha": "2026-11-30",
-   "tipo": "Semanal",
-   "texto": "En la semana del 23 al 29 nov se publicaron S-1124 y F01; «Orden cambia · Nov» gastó $51,88 en 22 conversaciones ($2,36 cada una) y «Feria · Dic» empezó el 29 nov con 3 a $1,03. Esta semana salen F02, F05, F03 y S-1206, y Domingo decide el 2 dic si se apaga «Orden cambia · Nov»."
-  },
-  {
    "fecha": "2026-12-01",
    "tipo": "Diario",
    "texto": "«Feria · Dic» cerró el 30 nov (día anterior) con 12 conversaciones a $0,89 cada una, por debajo del límite de $1, mientras «Orden cambia · Nov» dejó de entregar y cerró el periodo 17–30 nov con 52 conversaciones a $1,78, 3 calificados, 2 llamadas, 1 cotización y 1 cliente."
@@ -174,6 +164,11 @@
    "fecha": "2026-12-29",
    "tipo": "Diario",
    "texto": "La campaña «Antes del cierre · Ene» empezó a entregar hoy, 29 dic, tras quince días sin anuncios (el 28 dic, día anterior, no hubo gasto), con $0,53 y aún ninguna conversación en sus primeras horas, mientras el reel del 28 dic con una llamada real con un proveedor en chino suma 969 vistas en su primer día, cerca del doble de lo habitual."
+  },
+  {
+   "fecha": "2026-12-30",
+   "tipo": "Diario",
+   "texto": "En su primer día completo (29 dic, día anterior), la campaña «Antes del cierre · Ene» sumó $10,22 y 9 conversaciones a $1,14 cada una, por encima del límite de $1, con el anuncio de verificación de maquinaria a $0,89 y el de envío a Venezuela a $1,62, mientras el reel del 28 dic con una llamada real con un proveedor en chino llegó a 2.506 vistas, el mejor resultado orgánico de los últimos 30 días."
   }
  ]
 }
