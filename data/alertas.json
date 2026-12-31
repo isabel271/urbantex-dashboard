@@ -160,6 +160,13 @@
    "tipo": "Embudo sin actualizar",
    "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (16 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente. Se agregó la fila de «Antes del cierre · Ene» con 9 conversaciones del 29 dic; calificados, llamadas, cotizaciones y clientes quedan vacíos.",
    "accion": "Coordinación (PM): registrar en la hoja del embudo las llamadas, cotizaciones o clientes nuevos desde el 14 dic, completar la fila de «Antes del cierre · Ene» y cerrar las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial»)."
+  },
+  {
+   "fecha": "2026-12-31",
+   "nivel": "Info",
+   "tipo": "Pausa programada de campaña",
+   "mensaje": "Campaña Antes del cierre · Ene en pausa programada el 31 dic y el 1 ene; vuelve sola el 2 ene",
+   "accion": null
   }
  ]
 }
