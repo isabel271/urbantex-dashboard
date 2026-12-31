@@ -322,13 +322,35 @@
   {
    "fecha": "2026-12-29",
    "campana": "Antes del cierre · Ene",
-   "gasto": 10.22,
+   "gasto": 10.23,
    "conversaciones": 9,
    "costo_conv": 1.14,
-   "impresiones": 2769,
+   "impresiones": 2770,
    "alcance": 2177,
    "ctr": 2.53,
    "frecuencia_acumulada": 1.27
+  },
+  {
+   "fecha": "2026-12-30",
+   "campana": "Antes del cierre · Ene",
+   "gasto": 8.36,
+   "conversaciones": 8,
+   "costo_conv": 1.05,
+   "impresiones": 2288,
+   "alcance": 1926,
+   "ctr": 1.92,
+   "frecuencia_acumulada": 1.47
+  },
+  {
+   "fecha": "2026-12-31",
+   "campana": "Antes del cierre · Ene",
+   "gasto": 0.53,
+   "conversaciones": 1,
+   "costo_conv": 0.53,
+   "impresiones": 159,
+   "alcance": 155,
+   "ctr": 1.89,
+   "frecuencia_acumulada": 1.47
   }
  ]
 }

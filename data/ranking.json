@@ -1,66 +1,6 @@
 {
  "rows": [
   {
-   "fecha": "2026-12-17",
-   "tipo": "Anuncio",
-   "posicion": 1,
-   "contenido": "F1 · La feria correcta 29 nov · histórico",
-   "metrica": "29 nov–13 dic: $99,02 · 96 conversaciones · $1,03 por conversación · CTR 1,69 % · frecuencia 1,51 · 11 calificados · 4 llamadas agendadas/hechas (0,04 por conversación) · 5 cotizaciones",
-   "por_que": "Cerró su entrega el 13 dic con 96 conversaciones a $1,03 y 11 calificados a $9,00 cada uno, el mayor número de calificados registrado por campaña.",
-   "que_hacer": null,
-   "link": "https://www.instagram.com/reel/DgVwXx0MiTj/"
-  },
-  {
-   "fecha": "2026-12-17",
-   "tipo": "Anuncio",
-   "posicion": 2,
-   "contenido": "N1 · Orden cambia 9 nov · histórico",
-   "metrica": "17–30 nov: $92,50 · 52 conversaciones · $1,78 por conversación · frecuencia 1,29 · 3 calificados · 2 llamadas agendadas/hechas (0,04 por conversación) · 1 cotización · 1 cliente",
-   "por_que": "Es el único anuncio reciente con un cliente registrado, aunque su costo por conversación ($1,78) superó el límite de $1.",
-   "que_hacer": null,
-   "link": "https://www.instagram.com/reel/Dfif7CPxOX1/"
-  },
-  {
-   "fecha": "2026-12-17",
-   "tipo": "Anuncio",
-   "posicion": 3,
-   "contenido": "V2 · Juan Carlos MDF · histórico",
-   "metrica": "81 conv · $0,60 (19–26 oct)",
-   "por_que": "Sigue siendo el costo por conversación más bajo registrado en la cuenta ($0,60).",
-   "que_hacer": null,
-   "link": null
-  },
-  {
-   "fecha": "2026-12-17",
-   "tipo": "Reel",
-   "posicion": 1,
-   "contenido": "Ferias en China de diciembre a marzo · guarda esto (3 dic)",
-   "metrica": "2.198 vistas · 1.737 alcance · 56 guardados · 28 compartidos · 12 comentarios · 21 seguidores",
-   "por_que": "Suma 56 guardados, 28 compartidos, 12 comentarios y 21 seguidores, los valores más altos de los últimos 30 días.",
-   "que_hacer": null,
-   "link": "https://www.instagram.com/reel/DggRNw5B_Yy/"
-  },
-  {
-   "fecha": "2026-12-17",
-   "tipo": "Reel",
-   "posicion": 2,
-   "contenido": "Capítulo 3/3 · cierre del negocio (22 nov)",
-   "metrica": "1.434 vistas · 1.148 alcance · 7 guardados · 15 compartidos · 2 comentarios · 3 seguidores",
-   "por_que": "Es el segundo reel más compartido de los últimos 30 días (15), con 7 guardados y 3 seguidores.",
-   "que_hacer": null,
-   "link": "https://www.instagram.com/reel/DgDRcjCRcz5/"
-  },
-  {
-   "fecha": "2026-12-17",
-   "tipo": "Reel",
-   "posicion": 3,
-   "contenido": "Clústeres: dónde se fabrica cada producto (26 nov)",
-   "metrica": "508 vistas · 401 alcance · 6 guardados · 2 compartidos · 0 comentarios · 2 seguidores",
-   "por_que": "Es el tercer reel con más guardados de los últimos 30 días (6) y suma 2 seguidores con 508 vistas.",
-   "que_hacer": null,
-   "link": "https://www.instagram.com/reel/DgNzFDlSvC-/"
-  },
-  {
    "fecha": "2026-12-18",
    "tipo": "Anuncio",
    "posicion": 1,
@@ -837,6 +777,66 @@
    "contenido": "Verificación de maquinaria antes del embarque (19 dic)",
    "metrica": "1.569 vistas · 1.411 alcance · 10 guardados · 2 compartidos · 0 comentarios · 6 seguidores",
    "por_que": "Suma 10 guardados y 6 seguidores, y como anuncio S-1219 dio las conversaciones más baratas de la campaña actual ($0,89).",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/DhJdlUkzBK3/"
+  },
+  {
+   "fecha": "2026-12-31",
+   "tipo": "Anuncio",
+   "posicion": 1,
+   "contenido": "S-1219 · Keramix: verificar la maquinaria",
+   "metrica": "29–30 dic: $10,01 · 11 conversaciones · $0,91 por conversación · CTR 2,50 % · frecuencia 1,30",
+   "por_que": "En sus dos primeros días completos sumó 11 conversaciones a $0,91 cada una, el único anuncio de «Antes del cierre · Ene» por debajo del límite de $1; aún no hay calificados ni llamadas registrados.",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/DhJdlUkzBK3/"
+  },
+  {
+   "fecha": "2026-12-31",
+   "tipo": "Anuncio",
+   "posicion": 2,
+   "contenido": "F1 · La feria correcta 29 nov · histórico",
+   "metrica": "29 nov–13 dic: $99,02 · 96 conversaciones · $1,03 por conversación · 11 calificados · 4 llamadas agendadas/hechas (0,04 por conversación) · 5 cotizaciones",
+   "por_que": "Sigue siendo la referencia reciente con más calificados (11) y cotizaciones (5), con $1,03 por conversación.",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/DgVwXx0MiTj/"
+  },
+  {
+   "fecha": "2026-12-31",
+   "tipo": "Anuncio",
+   "posicion": 3,
+   "contenido": "S-1223 · Envío marítimo puerta a puerta",
+   "metrica": "29–30 dic: $8,58 · 6 conversaciones · $1,43 por conversación · CTR 1,83 % · frecuencia 1,39",
+   "por_que": "Bajó de $1,62 a $1,24 por conversación el 30 dic, pero en el acumulado de dos días sigue a $1,43, por encima del límite de $1.",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/Dg8Ffelu95G/"
+  },
+  {
+   "fecha": "2026-12-31",
+   "tipo": "Reel",
+   "posicion": 1,
+   "contenido": "Ferias en China de diciembre a marzo · guarda esto (3 dic)",
+   "metrica": "2.239 vistas · 1.765 alcance · 59 guardados · 28 compartidos · 12 comentarios · 21 seguidores",
+   "por_que": "Mantiene los valores más altos de los últimos 30 días en guardados (59), compartidos (28), comentarios (12) y seguidores (21).",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/DggRNw5B_Yy/"
+  },
+  {
+   "fecha": "2026-12-31",
+   "tipo": "Reel",
+   "posicion": 2,
+   "contenido": "Llamada real con un proveedor en chino (28 dic)",
+   "metrica": "2.580 vistas · 2.066 alcance · 17 guardados · 12 compartidos · 0 comentarios · seguidores sin datos",
+   "por_que": "Es el reel con más vistas de los últimos 30 días (2.580) y sigue sumando guardados (17) y compartidos (12), con 17,4 s de reproducción promedio.",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/Dhgo5dYsQjF/"
+  },
+  {
+   "fecha": "2026-12-31",
+   "tipo": "Reel",
+   "posicion": 3,
+   "contenido": "Verificación de maquinaria antes del embarque (19 dic)",
+   "metrica": "1.585 vistas · 1.422 alcance · 10 guardados · 2 compartidos · 0 comentarios · 6 seguidores",
+   "por_que": "Suma 10 guardados y 6 seguidores, y como anuncio S-1219 da las conversaciones más baratas de la campaña actual ($0,91).",
    "que_hacer": null,
    "link": "https://www.instagram.com/reel/DhJdlUkzBK3/"
   }

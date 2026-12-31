@@ -3,20 +3,20 @@
   {
    "anuncio": "S-1223 · Envío marítimo puerta a puerta",
    "campana": "Antes del cierre · Ene",
-   "periodo": "29 dic",
-   "conversaciones": 3,
-   "costo_conv": 1.62,
-   "frecuencia": 1.22,
-   "estado": "Activo"
+   "periodo": "29–30 dic",
+   "conversaciones": 6,
+   "costo_conv": 1.43,
+   "frecuencia": 1.39,
+   "estado": "Apagado"
   },
   {
    "anuncio": "S-1219 · Keramix: verificar la maquinaria",
    "campana": "Antes del cierre · Ene",
-   "periodo": "29 dic",
-   "conversaciones": 6,
-   "costo_conv": 0.89,
-   "frecuencia": 1.16,
-   "estado": "Activo"
+   "periodo": "29–30 dic",
+   "conversaciones": 11,
+   "costo_conv": 0.91,
+   "frecuencia": 1.3,
+   "estado": "Apagado"
   },
   {
    "anuncio": "F01 · ¿A qué feria voy?",
@@ -25,7 +25,7 @@
    "conversaciones": null,
    "costo_conv": null,
    "frecuencia": null,
-   "estado": "Activo"
+   "estado": "Apagado"
   },
   {
    "anuncio": "V2 · Juan Carlos MDF",

@@ -167,6 +167,34 @@
    "tipo": "Pausa programada de campaña",
    "mensaje": "Campaña Antes del cierre · Ene en pausa programada el 31 dic y el 1 ene; vuelve sola el 2 ene",
    "accion": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "nivel": "Alta",
+   "tipo": "Costo por conversación alto",
+   "mensaje": "El 30 dic, segundo día completo de «Antes del cierre · Ene», la campaña gastó $8,36 con 8 conversaciones: $1,05 por conversación, levemente por encima del límite de $1,00 (el 29 dic fue $1,14). Por conjunto: Verificación de proveedores (S-1219) $4,64 y 5 conversaciones ($0,93); Envío a Venezuela (S-1223) $3,72 y 3 conversaciones ($1,24). No supera el doble del promedio de los días previos.",
+   "accion": "Sin cambios manuales: la campaña está en pausa programada el 31 dic y el 1 ene, y la regla aprobada para «Antes del cierre · Ene» evalúa los conjuntos desde el 4 ene con los datos desde el 2 ene."
+  },
+  {
+   "fecha": "2026-12-31",
+   "nivel": "Info",
+   "tipo": "Reel nuevo del 30 dic",
+   "mensaje": "La lectura de @mingoguzman86 muestra un reel nuevo del 30 dic de cierre de año sobre el equipo detrás de cada búsqueda: 855 vistas, 624 de alcance, 6 guardados, 2 compartidos y 3 comentarios en su primer día, con 12,0 s de reproducción promedio, por encima de la mediana de los últimos 10 reels (564 vistas); se revisará al cumplir 48 horas.",
+   "accion": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "nivel": "Info",
+   "tipo": "Reel del 29 dic a 48 horas",
+   "mensaje": "El reel del 29 dic sobre cómo preparar desde ahora un viaje a una feria de marzo o abril suma 613 vistas, 469 de alcance, 0 guardados, 5 compartidos y 0 comentarios en sus primeras 48 horas, con 14,6 s de reproducción promedio, en línea con la mediana de los últimos 10 reels (564 vistas).",
+   "accion": null
+  },
+  {
+   "fecha": "2026-12-31",
+   "nivel": "Media",
+   "tipo": "Embudo sin actualizar",
+   "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (17 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente. La fila de «Antes del cierre · Ene» suma 17 conversaciones del 29 y 30 dic; calificados, llamadas, cotizaciones y clientes siguen vacíos.",
+   "accion": "Coordinación (PM): registrar en la hoja del embudo las llamadas, cotizaciones o clientes nuevos desde el 14 dic, completar la fila de «Antes del cierre · Ene» y cerrar las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial»)."
   }
  ]
 }
