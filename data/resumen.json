@@ -1,11 +1,6 @@
 {
  "rows": [
   {
-   "fecha": "2026-12-02",
-   "tipo": "Diario",
-   "texto": "«Feria · Dic» cerró el 1 dic (día anterior) con 13 conversaciones a $0,61 cada una, su mejor costo desde el inicio, y suma 28 conversaciones a $0,78 en tres días; el embudo aún no registra calificados ni llamadas de esta campaña."
-  },
-  {
    "fecha": "2026-12-03",
    "tipo": "Diario",
    "texto": "«Feria · Dic» cerró el 2 dic (día anterior) con 7 conversaciones a $0,85 cada una, por debajo del límite de $1, y suma 35 conversaciones a $0,79 en cuatro días; el embudo aún no registra calificados ni llamadas de esta campaña."
@@ -169,6 +164,11 @@
    "fecha": "2026-12-31",
    "tipo": "Diario",
    "texto": "La campaña «Antes del cierre · Ene» entró hoy en su pausa programada del 31 dic y el 1 ene; el día anterior (30 dic) sumó $8,36 y 8 conversaciones a $1,05 cada una, levemente por encima del límite de $1, con el anuncio de verificación de maquinaria a $0,93 y el de envío a Venezuela a $1,24, mientras el reel de cierre de año del 30 dic abrió con 855 vistas en su primer día."
+  },
+  {
+   "fecha": "2027-01-01",
+   "tipo": "Diario",
+   "texto": "La campaña «Antes del cierre · Ene» sigue hoy en su pausa programada y vuelve a entregar el 2 ene; hasta la pausa sumó $19,12 y 18 conversaciones a $1,06 cada una, con el anuncio de verificación de maquinaria a $0,94 y el de envío a Venezuela a $1,25, mientras el reel de cierre de año del 30 dic llegó a 1.529 vistas en 48 horas, casi el triple de lo habitual."
   }
  ]
 }

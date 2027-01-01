@@ -1,13 +1,6 @@
 {
  "rows": [
   {
-   "fecha": "2026-12-18",
-   "nivel": "Info",
-   "tipo": "Reel nuevo del 17 dic",
-   "mensaje": "La lectura de @mingoguzman86 muestra un reel nuevo del 17 dic sobre los casos en que Urbantex no acepta un encargo: 146 vistas, 157 de alcance, 0 guardados y 0 comentarios en su primer día, con 7,9 s de reproducción promedio. No aparecen reels publicados el 15 ni el 16 dic.",
-   "accion": null
-  },
-  {
    "fecha": "2026-12-19",
    "nivel": "Info",
    "tipo": "Reel del 17 dic a 48 horas",
@@ -194,6 +187,34 @@
    "nivel": "Media",
    "tipo": "Embudo sin actualizar",
    "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (17 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente. La fila de «Antes del cierre · Ene» suma 17 conversaciones del 29 y 30 dic; calificados, llamadas, cotizaciones y clientes siguen vacíos.",
+   "accion": "Coordinación (PM): registrar en la hoja del embudo las llamadas, cotizaciones o clientes nuevos desde el 14 dic, completar la fila de «Antes del cierre · Ene» y cerrar las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial»)."
+  },
+  {
+   "fecha": "2027-01-01",
+   "nivel": "Info",
+   "tipo": "Pausa programada de campaña",
+   "mensaje": "«Antes del cierre · Ene» sigue en su pausa programada del 31 dic y el 1 ene; el 31 dic registró solo $0,53 y 1 conversación antes de pausarse. Vuelve a entregar el 2 ene.",
+   "accion": null
+  },
+  {
+   "fecha": "2027-01-01",
+   "nivel": "Info",
+   "tipo": "Reel que despega",
+   "mensaje": "El reel del 30 dic de cierre de año sobre el equipo detrás de cada búsqueda pasó de 855 a 1.529 vistas en sus primeras 48 horas, más del doble de la mediana de los últimos 10 reels (577 vistas). Suma 1.161 de alcance, 9 guardados, 4 compartidos y 3 comentarios, con 11,1 s de reproducción promedio.",
+   "accion": "Evaluar pautarlo como anuncio; requiere aprobación antes de publicar cualquier campaña."
+  },
+  {
+   "fecha": "2027-01-01",
+   "nivel": "Info",
+   "tipo": "Reel nuevo del 31 dic",
+   "mensaje": "La lectura de @mingoguzman86 muestra un reel nuevo del 31 dic con el balance de 2026 sobre el trabajo que casi nunca se ve: 172 vistas, 130 de alcance, 0 guardados, 0 compartidos y 0 comentarios en sus primeras horas, con 8,2 s de reproducción promedio; se revisará al cumplir 48 horas.",
+   "accion": null
+  },
+  {
+   "fecha": "2027-01-01",
+   "nivel": "Media",
+   "tipo": "Embudo sin actualizar",
+   "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (18 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente. La fila de «Antes del cierre · Ene» suma 18 conversaciones del 29 al 31 dic; calificados, llamadas, cotizaciones y clientes siguen vacíos.",
    "accion": "Coordinación (PM): registrar en la hoja del embudo las llamadas, cotizaciones o clientes nuevos desde el 14 dic, completar la fila de «Antes del cierre · Ene» y cerrar las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial»)."
   }
  ]
