@@ -216,6 +216,13 @@
    "tipo": "Embudo sin actualizar",
    "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (18 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente. La fila de «Antes del cierre · Ene» suma 18 conversaciones del 29 al 31 dic; calificados, llamadas, cotizaciones y clientes siguen vacíos.",
    "accion": "Coordinación (PM): registrar en la hoja del embudo las llamadas, cotizaciones o clientes nuevos desde el 14 dic, completar la fila de «Antes del cierre · Ene» y cerrar las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial»)."
+  },
+  {
+   "fecha": "2027-01-02",
+   "nivel": "Info",
+   "tipo": "Campaña reactivada",
+   "mensaje": "Campaña Antes del cierre · Ene activa de nuevo desde el 2 ene. Tras la pausa programada del 31 dic y el 1 ene, la campaña volvió a estado ACTIVE (verificado en Meta). Gasto de la cuenta desde el 1 oct: USD 566,47, por debajo del tope de USD 950 aprobado por Coordinación (PM).",
+   "accion": null
   }
  ]
 }
