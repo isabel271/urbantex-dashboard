@@ -1,13 +1,6 @@
 {
  "rows": [
   {
-   "fecha": "2026-12-19",
-   "nivel": "Info",
-   "tipo": "Reel del 17 dic a 48 horas",
-   "mensaje": "El reel del 17 dic sobre los casos en que Urbantex no acepta un encargo suma 248 vistas, 242 de alcance, 0 guardados y 0 comentarios en sus primeras 48 horas, por debajo de la mediana de los últimos 10 reels (418 vistas). No aparecen reels publicados el 18 dic.",
-   "accion": null
-  },
-  {
    "fecha": "2026-12-20",
    "nivel": "Info",
    "tipo": "Reel nuevo del 19 dic",
@@ -156,13 +149,6 @@
   },
   {
    "fecha": "2026-12-31",
-   "nivel": "Info",
-   "tipo": "Pausa programada de campaña",
-   "mensaje": "Campaña Antes del cierre · Ene en pausa programada el 31 dic y el 1 ene; vuelve sola el 2 ene",
-   "accion": null
-  },
-  {
-   "fecha": "2026-12-31",
    "nivel": "Alta",
    "tipo": "Costo por conversación alto",
    "mensaje": "El 30 dic, segundo día completo de «Antes del cierre · Ene», la campaña gastó $8,36 con 8 conversaciones: $1,05 por conversación, levemente por encima del límite de $1,00 (el 29 dic fue $1,14). Por conjunto: Verificación de proveedores (S-1219) $4,64 y 5 conversaciones ($0,93); Envío a Venezuela (S-1223) $3,72 y 3 conversaciones ($1,24). No supera el doble del promedio de los días previos.",
@@ -192,13 +178,6 @@
   {
    "fecha": "2027-01-01",
    "nivel": "Info",
-   "tipo": "Pausa programada de campaña",
-   "mensaje": "«Antes del cierre · Ene» sigue en su pausa programada del 31 dic y el 1 ene; el 31 dic registró solo $0,53 y 1 conversación antes de pausarse. Vuelve a entregar el 2 ene.",
-   "accion": null
-  },
-  {
-   "fecha": "2027-01-01",
-   "nivel": "Info",
    "tipo": "Reel que despega",
    "mensaje": "El reel del 30 dic de cierre de año sobre el equipo detrás de cada búsqueda pasó de 855 a 1.529 vistas en sus primeras 48 horas, más del doble de la mediana de los últimos 10 reels (577 vistas). Suma 1.161 de alcance, 9 guardados, 4 compartidos y 3 comentarios, con 11,1 s de reproducción promedio.",
    "accion": "Evaluar pautarlo como anuncio; requiere aprobación antes de publicar cualquier campaña."
@@ -223,6 +202,27 @@
    "tipo": "Campaña reactivada",
    "mensaje": "Campaña Antes del cierre · Ene activa de nuevo desde el 2 ene. Tras la pausa programada del 31 dic y el 1 ene, la campaña volvió a estado ACTIVE (verificado en Meta). Gasto de la cuenta desde el 1 oct: USD 566,47, por debajo del tope de USD 950 aprobado por Coordinación (PM).",
    "accion": null
+  },
+  {
+   "fecha": "2027-01-02",
+   "nivel": "Info",
+   "tipo": "Primeras horas tras la reactivación",
+   "mensaje": "En las primeras horas del 2 ene, «Antes del cierre · Ene» suma $5,27 y 5 conversaciones ($1,05 cada una). Por conjunto: Verificación de proveedores (S-1219) $2,44 y 4 conversaciones ($0,61); Envío a Venezuela (S-1223) $2,83 y 1 conversación ($2,83). Son datos parciales del día; el 1 ene no hubo gasto por la pausa programada. Frecuencia acumulada de la campaña: 1,49.",
+   "accion": "Sin cambios manuales: la regla aprobada para «Antes del cierre · Ene» evalúa los conjuntos desde el 4 ene con los datos desde el 2 ene."
+  },
+  {
+   "fecha": "2027-01-02",
+   "nivel": "Info",
+   "tipo": "Reel del 31 dic a 48 horas",
+   "mensaje": "El reel del 31 dic con el balance de 2026 sobre el trabajo que casi nunca se ve suma 460 vistas, 375 de alcance, 1 guardado, 0 compartidos y 0 comentarios en sus primeras 48 horas, con 9,9 s de reproducción promedio, por debajo de la mediana de los últimos 10 reels (644 vistas). No aparecen reels publicados el 1 ni el 2 ene.",
+   "accion": null
+  },
+  {
+   "fecha": "2027-01-02",
+   "nivel": "Media",
+   "tipo": "Embudo sin actualizar",
+   "mensaje": "Los calificados y las llamadas del embudo no cambian desde el 14 dic (19 días): «Feria · Dic» sigue en 11 calificados, 5 llamadas ofrecidas, 4 hechas, 5 cotizaciones y 0 clientes; «Orden cambia · Nov», en 3 calificados, 2 llamadas hechas, 1 cotización y 1 cliente. La fila de «Antes del cierre · Ene» suma 18 conversaciones del 29 dic al 1 ene; calificados, llamadas, cotizaciones y clientes siguen vacíos.",
+   "accion": "Coordinación (PM): registrar en la hoja del embudo las llamadas, cotizaciones o clientes nuevos desde el 14 dic, completar la fila de «Antes del cierre · Ene» y cerrar las filas de «Feria · Dic» y «Orden cambia · Nov» (quitar «parcial»)."
   }
  ]
 }

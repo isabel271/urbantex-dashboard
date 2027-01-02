@@ -1,66 +1,6 @@
 {
  "rows": [
   {
-   "fecha": "2026-12-19",
-   "tipo": "Anuncio",
-   "posicion": 1,
-   "contenido": "F1 · La feria correcta 29 nov · histórico",
-   "metrica": "29 nov–13 dic: $99,02 · 96 conversaciones · $1,03 por conversación · CTR 1,69 % · frecuencia 1,51 · 11 calificados · 4 llamadas agendadas/hechas (0,04 por conversación) · 5 cotizaciones",
-   "por_que": "Cerró su entrega el 13 dic con 96 conversaciones a $1,03 y 11 calificados a $9,00 cada uno, el mayor número de calificados registrado por campaña.",
-   "que_hacer": null,
-   "link": "https://www.instagram.com/reel/DgVwXx0MiTj/"
-  },
-  {
-   "fecha": "2026-12-19",
-   "tipo": "Anuncio",
-   "posicion": 2,
-   "contenido": "N1 · Orden cambia 9 nov · histórico",
-   "metrica": "17–30 nov: $92,50 · 52 conversaciones · $1,78 por conversación · frecuencia 1,29 · 3 calificados · 2 llamadas agendadas/hechas (0,04 por conversación) · 1 cotización · 1 cliente",
-   "por_que": "Es el único anuncio reciente con un cliente registrado, aunque su costo por conversación ($1,78) superó el límite de $1.",
-   "que_hacer": null,
-   "link": "https://www.instagram.com/reel/Dfif7CPxOX1/"
-  },
-  {
-   "fecha": "2026-12-19",
-   "tipo": "Anuncio",
-   "posicion": 3,
-   "contenido": "V2 · Juan Carlos MDF · histórico",
-   "metrica": "81 conv · $0,60 (19–26 oct)",
-   "por_que": "Sigue siendo el costo por conversación más bajo registrado en la cuenta ($0,60).",
-   "que_hacer": null,
-   "link": null
-  },
-  {
-   "fecha": "2026-12-19",
-   "tipo": "Reel",
-   "posicion": 1,
-   "contenido": "Ferias en China de diciembre a marzo · guarda esto (3 dic)",
-   "metrica": "2.199 vistas · 1.737 alcance · 56 guardados · 28 compartidos · 12 comentarios · 21 seguidores",
-   "por_que": "Suma 56 guardados, 28 compartidos, 12 comentarios y 21 seguidores, los valores más altos de los últimos 30 días.",
-   "que_hacer": null,
-   "link": "https://www.instagram.com/reel/DggRNw5B_Yy/"
-  },
-  {
-   "fecha": "2026-12-19",
-   "tipo": "Reel",
-   "posicion": 2,
-   "contenido": "Capítulo 3/3 · cierre del negocio (22 nov)",
-   "metrica": "1.434 vistas · 1.148 alcance · 7 guardados · 15 compartidos · 2 comentarios · 3 seguidores",
-   "por_que": "Es el segundo reel por interacciones de valor de los últimos 30 días: 15 compartidos, 7 guardados, 2 comentarios y 3 seguidores.",
-   "que_hacer": null,
-   "link": "https://www.instagram.com/reel/DgDRcjCRcz5/"
-  },
-  {
-   "fecha": "2026-12-19",
-   "tipo": "Reel",
-   "posicion": 3,
-   "contenido": "Clústeres: dónde se fabrica cada producto en China (26 nov)",
-   "metrica": "508 vistas · 401 alcance · 6 guardados · 2 compartidos · 0 comentarios · 2 seguidores",
-   "por_que": "Es el tercer reel por interacciones de valor de los últimos 30 días: 6 guardados, 2 compartidos, 0 comentarios y 2 seguidores con 508 vistas.",
-   "que_hacer": null,
-   "link": "https://www.instagram.com/reel/DgNzFDlSvC-/"
-  },
-  {
    "fecha": "2026-12-20",
    "tipo": "Anuncio",
    "posicion": 1,
@@ -837,6 +777,66 @@
    "contenido": "Gracias 2026: detrás de cada búsqueda hay personas (30 dic)",
    "metrica": "1.529 vistas · 1.161 alcance · 9 guardados · 4 compartidos · 3 comentarios · seguidores sin datos",
    "por_que": "En sus primeras 48 horas casi triplicó la mediana de los últimos 10 reels (577 vistas) y suma 9 guardados y 3 comentarios.",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/DhlytSNNJeY/"
+  },
+  {
+   "fecha": "2027-01-02",
+   "tipo": "Anuncio",
+   "posicion": 1,
+   "contenido": "S-1219 · Keramix: verificar la maquinaria",
+   "metrica": "29 dic–2 ene: $12,83 · 15 conversaciones · $0,86 por conversación · CTR 2,57 % · frecuencia 1,34",
+   "por_que": "Es el anuncio más eficiente de «Antes del cierre · Ene»: 15 conversaciones a $0,86 cada una, con 4 de ellas en las primeras horas del 2 ene a $0,61; aún no hay calificados ni llamadas registrados.",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/DhJdlUkzBK3/"
+  },
+  {
+   "fecha": "2027-01-02",
+   "tipo": "Anuncio",
+   "posicion": 2,
+   "contenido": "F1 · La feria correcta 29 nov · histórico",
+   "metrica": "29 nov–13 dic: $99,02 · 96 conversaciones · $1,03 por conversación · 11 calificados · 4 llamadas agendadas/hechas (0,04 por conversación) · 5 cotizaciones",
+   "por_que": "Sigue siendo la referencia reciente con más calificados (11) y cotizaciones (5), con $1,03 por conversación.",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/DgVwXx0MiTj/"
+  },
+  {
+   "fecha": "2027-01-02",
+   "tipo": "Anuncio",
+   "posicion": 3,
+   "contenido": "S-1223 · Envío marítimo puerta a puerta",
+   "metrica": "29 dic–2 ene: $11,56 · 8 conversaciones · $1,45 por conversación · CTR 1,87 % · frecuencia 1,39",
+   "por_que": "Subió a $1,45 por conversación porque en las primeras horas del 2 ene gastó $2,83 con una sola conversación, por encima del límite de $1 y del anuncio de verificación.",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/Dg8Ffelu95G/"
+  },
+  {
+   "fecha": "2027-01-02",
+   "tipo": "Reel",
+   "posicion": 1,
+   "contenido": "Ferias en China de diciembre a marzo · guarda esto (3 dic)",
+   "metrica": "2.255 vistas · 1.779 alcance · 60 guardados · 29 compartidos · 12 comentarios · 21 seguidores",
+   "por_que": "Mantiene los valores más altos de los últimos 30 días en guardados (60), compartidos (29), comentarios (12) y seguidores (21).",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/DggRNw5B_Yy/"
+  },
+  {
+   "fecha": "2027-01-02",
+   "tipo": "Reel",
+   "posicion": 2,
+   "contenido": "Llamada real con un proveedor en chino (28 dic)",
+   "metrica": "2.642 vistas · 2.104 alcance · 17 guardados · 12 compartidos · 0 comentarios · seguidores sin datos",
+   "por_que": "Es el reel con más vistas de los últimos 30 días (2.642), con 17 guardados, 12 compartidos y 17,3 s de reproducción promedio.",
+   "que_hacer": null,
+   "link": "https://www.instagram.com/reel/Dhgo5dYsQjF/"
+  },
+  {
+   "fecha": "2027-01-02",
+   "tipo": "Reel",
+   "posicion": 3,
+   "contenido": "Gracias 2026: detrás de cada búsqueda hay personas (30 dic)",
+   "metrica": "1.585 vistas · 1.214 alcance · 9 guardados · 4 compartidos · 3 comentarios · seguidores sin datos",
+   "por_que": "Casi duplica la mediana de los últimos 10 reels (644 vistas) y es uno de los pocos con comentarios (3), además de 9 guardados.",
    "que_hacer": null,
    "link": "https://www.instagram.com/reel/DhlytSNNJeY/"
   }

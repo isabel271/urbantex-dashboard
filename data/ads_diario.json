@@ -351,6 +351,17 @@
    "alcance": 155,
    "ctr": 1.89,
    "frecuencia_acumulada": 1.47
+  },
+  {
+   "fecha": "2027-01-02",
+   "campana": "Antes del cierre · Ene",
+   "gasto": 5.27,
+   "conversaciones": 5,
+   "costo_conv": 1.05,
+   "impresiones": 1417,
+   "alcance": 1288,
+   "ctr": 2.61,
+   "frecuencia_acumulada": 1.49
   }
  ]
 }
